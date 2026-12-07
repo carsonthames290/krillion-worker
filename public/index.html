@@ -3,17 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Krillion</title>
+  <title>Practice Room</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
-    <h1>Krillion</h1>
-    <a href="https://playdaily.org/krillion" target="_blank" rel="noopener">Open on PlayDaily ↗</a>
-  </header>
-  <main>
-    <iframe src="https://playdaily.org/krillion" title="Krillion Unlimited on PlayDaily"></iframe>
-  </main>
+  <div id="practice">
+    <header class="site-header">Practice Room</header>
+    <main class="lessons">
+      <h1>Choose a lesson</h1>
+      <a class="lesson" href="#krillion">
+        <span>
+          <strong>Vocabulary warm-up · Krillion</strong>
+          <small>Play the live rare-answer word game on PlayDaily.</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </main>
+  </div>
+
+  <section class="game" id="krillion" aria-label="Krillion" hidden>
+    <header class="game-header">
+      <a id="back" href="#">← Lessons</a>
+      <a id="playdaily" href="https://playdaily.org/krillion" target="_blank" rel="noopener">Open on PlayDaily ↗</a>
+    </header>
+    <iframe title="Krillion Unlimited on PlayDaily"></iframe>
+  </section>
+
+  <script>
+    const practice = document.querySelector('#practice');
+    const game = document.querySelector('#krillion');
+    const frame = game.querySelector('iframe');
+    const lessonLink = document.querySelector('.lesson');
+    const backLink = document.querySelector('#back');
+    const playDailyLink = document.querySelector('#playdaily');
+
+    function showCurrentPage(moveFocus = false) {
+      const playing = location.hash === '#krillion';
+      practice.hidden = playing;
+      game.hidden = !playing;
+      document.title = playing ? 'Krillion | Practice Room' : 'Practice Room';
+
+      if (playing && !frame.hasAttribute('src')) {
+        frame.src = playDailyLink.href;
+      }
+
+      if (moveFocus) {
+        const activeLink = playing ? backLink : lessonLink;
+        activeLink.focus();
+      }
+    }
+
+    window.addEventListener('hashchange', () => showCurrentPage(true));
+    showCurrentPage();
+  </script>
 </body>
 </html>

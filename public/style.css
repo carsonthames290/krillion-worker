@@ -1,50 +1,17 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100vh;
-  height: 100dvh;
-  margin: 0;
-  background: #081925;
-  color: #eefaff;
-  font: 1rem system-ui, sans-serif;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem clamp(0.75rem, 4vw, 2rem);
-  border-bottom: 1px solid #284c5e;
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-a {
-  display: inline-block;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.4rem;
-  background: #143b4d;
-  color: #bbf3ff;
-  text-decoration: none;
-}
-
-a:hover,
-a:focus-visible {
-  background: #20556b;
-  text-decoration: underline;
-}
-
-iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f8f5ef; color: #202f2d; font: 1rem/1.5 system-ui, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #387875; outline-offset: 5px; }
+.site-header { padding: 1rem max(1.25rem, calc((100% - 52rem) / 2)); border-bottom: 1px solid #dfdcd3; font-weight: 750; }
+.lessons { max-width: 54.5rem; margin: auto; padding: clamp(2.5rem, 9vw, 5.5rem) 1.25rem; }
+h1 { margin: 0 0 1.4rem; font: 500 clamp(2.6rem, 8vw, 4.4rem)/1.05 Georgia, serif; letter-spacing: -0.055em; }
+.lesson { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 38rem; padding: 1.4rem; border: 1px solid #b7cec2; border-radius: 0.9rem; background: #e6f2e9; text-decoration: none; }
+.lesson:hover { background: #dceee1; }
+.lesson strong { display: block; font-size: 1.25rem; }
+.lesson small { display: block; margin-top: 0.25rem; color: #3e5550; font-size: 0.95rem; }
+.lesson .arrow { font-size: 1.5rem; }
+.game { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; background: #081925; color: #eefaff; }
+.game-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1.25rem; }
+.game-header a { color: #bbf3ff; }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
