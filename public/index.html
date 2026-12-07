@@ -5,55 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Practice Room</title>
   <link rel="stylesheet" href="/style.css">
+  <style>
+    .option + .option { margin-top: 0.75rem; }
+    #game-view { background: #0b1d33; }
+    .game-content { display: flex; justify-content: center; overflow: auto; }
+    #game-view #krillion {
+      width: 100%;
+      max-width: 680px;
+      height: 640px;
+      margin-top: 0;
+      border: 0;
+      clip-path: none;
+    }
+  </style>
 </head>
 <body>
   <div id="practice">
     <header class="site-header">Practice Room</header>
     <main class="lessons">
       <h1>Choose a lesson</h1>
-      <a class="lesson" href="#krillion">
-        <span>
-          <strong>Vocabulary warm-up · Krillion</strong>
-          <small>Play the live rare-answer word game on PlayDaily.</small>
-        </span>
+      <a class="lesson option" href="/Deep-Dive.html">
+        <span><strong>File Krillion</strong><small>Deep Dive</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lesson option" href="#plain">
+        <span><strong>Plain</strong><small>Krillion Unlimited</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lesson option" href="#regular">
+        <span><strong>Regular</strong><small>Krillion Unlimited</small></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </main>
   </div>
 
-  <section class="game" id="krillion" aria-label="Krillion" hidden>
+  <section class="game" id="game-view" aria-label="Krillion" hidden>
     <header class="game-header">
       <a id="back" href="#">← Lessons</a>
-      <a id="playdaily" href="https://playdaily.org/krillion" target="_blank" rel="noopener">Open on PlayDaily ↗</a>
+      <a id="open-game" href="https://krillion.cc/embed/?mode=unlimited" target="_blank" rel="noopener">Open Krillion ↗</a>
     </header>
-    <iframe title="Krillion Unlimited on PlayDaily"></iframe>
+    <div class="game-content">
+      <iframe id="krillion" title="Krillion game" loading="lazy"></iframe>
+    </div>
   </section>
 
   <script>
     const practice = document.querySelector('#practice');
-    const game = document.querySelector('#krillion');
-    const frame = game.querySelector('iframe');
-    const lessonLink = document.querySelector('.lesson');
-    const backLink = document.querySelector('#back');
-    const playDailyLink = document.querySelector('#playdaily');
+    const game = document.querySelector('#game-view');
+    const frame = document.querySelector('#krillion');
+    const back = document.querySelector('#back');
+    const gameLink = document.querySelector('#open-game');
+    const gameOrigin = new URL(gameLink.href).origin;
+    const options = new Map([
+      ['#plain', document.querySelector('a[href="#plain"]')],
+      ['#regular', document.querySelector('a[href="#regular"]')],
+    ]);
+    let lastOption = options.get('#plain');
 
     function showCurrentPage(moveFocus = false) {
-      const playing = location.hash === '#krillion';
+      const option = options.get(location.hash);
+      const playing = Boolean(option) || location.hash === '#krillion';
       practice.hidden = playing;
       game.hidden = !playing;
-      document.title = playing ? 'Krillion | Practice Room' : 'Practice Room';
+      document.title = playing ? 'Krillion Unlimited | Practice Room' : 'Practice Room';
 
-      if (playing && !frame.hasAttribute('src')) {
-        frame.src = playDailyLink.href;
-      }
-
-      if (moveFocus) {
-        const activeLink = playing ? backLink : lessonLink;
-        activeLink.focus();
-      }
+      if (option) lastOption = option;
+      if (playing && !frame.hasAttribute('src')) frame.src = gameLink.href;
+      if (moveFocus) (playing ? back : lastOption).focus();
     }
 
     window.addEventListener('hashchange', () => showCurrentPage(true));
+    window.addEventListener('message', (event) => {
+      if (event.origin !== gameOrigin || event.source !== frame.contentWindow) return;
+      const data = event.data;
+      if (data?.source !== 'krillion' || data.type !== 'resize') return;
+      if (Number.isFinite(data.height) && data.height > 0) {
+        frame.style.height = data.height + 'px';
+      }
+    });
     showCurrentPage();
   </script>
 </body>
