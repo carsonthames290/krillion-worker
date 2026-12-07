@@ -16,109 +16,114 @@ const DEMO={format:'deep-dive',version:1,title:'Below the obvious',description:'
 
 // Demo scores use the six standard categories. Version 1 user imports retain their exact scores.
 DEMO.version=2;DEMO.categories=clone(DEFAULT_CATEGORIES);for(const q of DEMO.questions)for(const a of q.answers){a.category=DEFAULT_CATEGORIES.reduce((b,c)=>Math.abs(c.points-a.points)<Math.abs(b.points-a.points)?c:b).id;delete a.points}
-// Answers are ordered from more obvious to less obvious for local scoring.
-const UNLIMITED_BANK = [
-  ['Name a weekday.', 'Monday|Friday|Wednesday|Tuesday|Thursday'],
-  ['Name one of the four seasons.', 'Summer|Winter|Spring|Autumn/Fall'],
-  ['Name a month with exactly 31 days.', 'January/Jan|December/Dec|March/Mar|July/Jul|October/Oct|May|August/Aug'],
-  ['Name a cardinal compass direction.', 'North/N|South/S|East/E|West/W'],
-  ['Name a standard playing-card suit.', 'Hearts/Heart|Spades/Spade|Diamonds/Diamond|Clubs/Club'],
-  ['Name one of the four Galilean moons of Jupiter.', 'Europa|Io|Ganymede|Callisto'],
-  ['Name a continent.', 'North America|Europe|Africa|Asia|South America|Antarctica|Australia/Oceania'],
-  ['Name one of the five Great Lakes.', 'Lake Michigan/Michigan|Lake Superior/Superior|Lake Erie/Erie|Lake Ontario/Ontario|Lake Huron/Huron'],
-  ['Name one of the five oceans.', 'Pacific/Pacific Ocean|Atlantic/Atlantic Ocean|Indian/Indian Ocean|Arctic/Arctic Ocean|Southern/Southern Ocean/Antarctic Ocean'],
-  ['Name a U.S. state that borders Mississippi.', 'Louisiana/LA|Alabama/AL|Tennessee/TN|Arkansas/AR'],
-  ['Name a U.S. state that borders Florida.', 'Georgia/GA|Alabama/AL'],
-  ['Name a U.S. state that borders Texas.', 'Louisiana/LA|Oklahoma/OK|New Mexico/NM|Arkansas/AR'],
-  ['Name one of the six New England states.', 'Massachusetts/MA|Maine/ME|Connecticut/CT|Vermont/VT|Rhode Island/RI|New Hampshire/NH'],
-  ['Name one of the four countries of the United Kingdom.', 'England|Scotland|Wales|Northern Ireland'],
-  ['Name one of the four original Teenage Mutant Ninja Turtles.', 'Leonardo/Leo|Michelangelo/Mikey|Raphael/Raph|Donatello/Donnie'],
-  ['Name one of the three primary colors of light in RGB.', 'Red/R|Blue/B|Green/G'],
-  ['Name any color in the usual seven-color rainbow list.', 'Red|Blue|Yellow|Green|Orange|Violet/Purple|Indigo'],
-  ['Name one of the five vowels in the standard English alphabet.', 'A|E|I|O|U'],
-  ['Name one of the three sides of a right triangle relative to an acute angle.', 'Hypotenuse|Opposite/Opposite side|Adjacent/Adjacent side'],
-  ['Name a prime number less than 20.', '2/Two|3/Three|5/Five|7/Seven|11/Eleven|13/Thirteen|17/Seventeen|19/Nineteen'],
-  ['Name a positive perfect square below 100.', '4/Four|9/Nine|1/One|16/Sixteen|25/Twenty-five|36/Thirty-six|49/Forty-nine|64/Sixty-four|81/Eighty-one'],
-  ['Name a Roman numeral symbol.', 'I|V|X|L|C|D|M'],
-  ['Name a number that can appear on a standard six-sided die.', '6/Six|1/One|3/Three|2/Two|4/Four|5/Five'],
-  ['Name a whole-number angle in degrees that is a multiple of 45 between 0° and 360°, excluding the endpoints.', '90/90°|180/180°|45/45°|270/270°|135/135°|225/225°|315/315°'],
-  ['Name one of the four basic arithmetic operations.', 'Addition/Add/Plus|Subtraction/Subtract/Minus|Multiplication/Multiply/Times|Division/Divide'],
-  ['Name one of the three branches of the U.S. federal government.', 'Executive|Legislative|Judicial'],
-  ['Name one of the two chambers of the U.S. Congress.', 'Senate/US Senate|House of Representatives/House/US House'],
-  ['Name one of the four bases in DNA.', 'Adenine/A|Thymine/T|Guanine/G|Cytosine/C'],
-  ['Name one of the five senses traditionally taught in school.', 'Sight/Vision/Seeing|Hearing/Sound|Taste/Tasting|Smell/Smelling|Touch/Feeling'],
-  ['Name one of the three bones of the human middle ear.', 'Malleus/Hammer|Incus/Anvil|Stapes/Stirrup'],
-  ['Name one of the four chambers of the human heart.', 'Left ventricle/LV|Right ventricle/RV|Left atrium/LA|Right atrium/RA'],
-  ['Name one of the four sections of a standard orchestra.', 'Strings/String|Brass|Percussion|Woodwinds/Woodwind'],
-  ['Name a standard guitar string by its letter name.', 'E/Low E/High E|A|D|G|B'],
-  ['Name a non-sharp, non-flat note letter in Western music.', 'C|A|G|D|E|B|F'],
-  ['Name one of the four Grand Slam tennis tournaments.', 'Wimbledon|US Open/U.S. Open|French Open/Roland Garros|Australian Open'],
-  ['Name a fielding position in baseball.', 'Pitcher/P|Catcher/C|First base/First baseman/1B|Shortstop/SS|Third base/Third baseman/3B|Second base/Second baseman/2B|Center field/Center fielder/CF|Left field/Left fielder/LF|Right field/Right fielder/RF'],
-  ['Name a conventional position in a five-player basketball lineup.', 'Point guard/PG|Center/C|Shooting guard/SG|Power forward/PF|Small forward/SF'],
-  ['Name an apparatus in women’s artistic gymnastics.', 'Floor/Floor exercise|Balance beam/Beam|Vault|Uneven bars/Bars'],
-  ['Name a team in the NFC East.', 'Eagles/Philadelphia Eagles|Cowboys/Dallas Cowboys|Giants/New York Giants/NY Giants|Commanders/Washington Commanders'],
-  ['Name a current MLB team whose name contains a color.', 'Red Sox/Boston Red Sox|White Sox/Chicago White Sox|Blue Jays/Toronto Blue Jays|Reds/Cincinnati Reds'],
-  ['Name a game piece color in standard Connect Four.', 'Red|Yellow'],
-  ['Name an arrow-key direction.', 'Up/Up arrow|Down/Down arrow|Left/Left arrow|Right/Right arrow'],
-  ['Name a punctuation mark used to end a regular English sentence.', 'Period/Full stop/.|Question mark/?|Exclamation mark/Exclamation point/!'],
-  ['Name an SI base unit.', 'Second/s|Metre/Meter/m|Kilogram/kg|Kelvin/K|Ampere/Amp/A|Mole/mol|Candela/cd'],
-  ['Name a layer of Earth’s interior in the basic four-layer model.', 'Crust|Mantle|Outer core|Inner core'],
-  ['Name one of the three clouds in the common family of high cloud types.', 'Cirrus|Cirrostratus|Cirrocumulus'],
-].map(makeLocalQuestion);
+// Common guesses are listed first. Scores are local estimates.
+const OPEN_PROMPTS = [
+  ['Name a fluid your body produces.', 'Blood|Sweat/Perspiration|Tears|Saliva/Spit|Urine/Pee|Mucus/Snot|Stomach acid/Gastric acid/Gastric juice|Breast milk/Milk|Bile|Lymph|Cerebrospinal fluid/CSF'],
+  ['Name a food that gets all over your hands.', 'Ribs|Pizza|Chicken wings/Wings|Barbecue/BBQ|Tacos|Burgers/Burger|Sloppy joe|Nachos|Mango|Watermelon|Powdered doughnut/Powdered donut|Cotton candy|S’mores|Pomegranate'],
+  ['Name something that floats.', 'Boat|Wood|Leaf|Balloon|Ice|Cork|Rubber duck|Pool noodle|Feather|Life jacket|Ping-pong ball/Ping pong ball|Pumice|Foam|Empty bottle|Buoy|Raft'],
+  ['Name something that can be sticky.', 'Glue|Tape|Honey|Gum|Syrup|Candy|Jam|Sticker|Sap|Caramel|Duct tape|Molasses|Resin|Lint roller|Flypaper|Marshmallow'],
+  ['Name something that could wake you up.', 'Alarm clock/Alarm|Phone|Dog barking/Barking dog|Thunder|Sunlight|Someone talking|Doorbell|Baby crying/Crying baby|Rooster|Nightmare|Car horn|Leaf blower|Smoke alarm|Garbage truck|Cat jumping on the bed|Sprinkler'],
+  ['Name something small enough to lose in a couch.', 'Remote/Remote control|Coin|Key|Phone|Pen|Earbud|Hair tie|Lego brick/Lego|Crumb|Ring|Earring|Button|Dice/Die|Paper clip|Guitar pick|SD card'],
+  ['Name something you might do while waiting in line.', 'Check your phone/Look at your phone|Talk|Text|Listen to music|Look around|Read|Play a game|Take a photo|Check the time|Fix your hair|Count people|Stretch|Tie your shoes|Hum|Plan what to order|People-watch/People watch'],
+  ['Name something people fill with air.', 'Balloon|Tire/Tyre|Basketball|Soccer ball/Football|Air mattress|Pool float|Beach ball|Bike tire/Bicycle tire|Life raft|Bubble wrap|Inflatable kayak|Exercise ball|Bounce house|Life jacket|Whoopee cushion|Inflatable costume'],
+  ['Name something you can open with one hand.', 'Door|Drawer|Book|Fridge/Refrigerator|Phone|Umbrella|Water bottle|Notebook|Gate|Laptop|Mailbox|Wallet|Folding fan|Carabiner|Clothespin|Stapler'],
+  ['Name something that leaves a stain.', 'Blood|Coffee|Wine|Mud|Ink|Paint|Ketchup|Grass|Chocolate|Grease|Berry juice|Turmeric|Beet juice|Rust|Hair dye|Mustard'],
+  ['Name something you might tuck into a pocket.', 'Phone|Keys/Key|Wallet|Money/Cash|Pen|Tissue|Gum|Earbuds|Lip balm|Comb|Receipts/Receipt|Hand warmer|Lucky coin|Pocket notebook|Thimble|Ticket stub'],
+  ['Name something that makes a clicking sound.', 'Mouse/Computer mouse|Keyboard|Pen|Camera|Light switch|Mouse button|Seat belt/Seatbelt|Timer|Stapler|Remote control|Turn signal|Geiger counter|Ratchet|Metronome|Tap shoes|Bike freehub/Freehub'],
+  ['Name something you can roll up.', 'Paper|Rug|Mat|Blanket|Sleeves/Sleeve|Poster|Shirt|Towel|Sleeping bag|Yoga mat|Burrito|Extension cord|Garden hose|Sushi mat|Blueprint|Tent'],
+  ['Name something with holes in it.', 'Sponge|Cheese/Swiss cheese|Strainer|Net|Shoe|Sock|Belt|Colander|Grater|Waffle|Flute|Button|Pegboard|Perforated paper|Pumice|Showerhead/Shower head'],
+  ['Name something you might put on a wall.', 'Picture|Poster|Painting|Clock|Shelf|Mirror|Calendar|Photo|Wallpaper|Map|Coat hook|Thermostat|Tapestry|Medal rack|Pegboard|Acoustic panel'],
+  ['Name something you might want to keep dry.', 'Phone|Money|Books/Book|Clothes|Shoes|Passport|Matches|Paper|Laptop|Camera|Headphones|Medicine|Trading cards|Seed packets|Flour|Paper tickets'],
+  ['Name something with a handle.', 'Door|Cup|Bag|Suitcase|Mug|Pan|Umbrella|Shovel|Bucket|Scissors|Toolbox|Wheelbarrow|Rolling pin|Dustpan|Drawer|Adjustable wrench'],
+  ['Name something that comes in a tube.', 'Toothpaste|Glue|Paint|Lip balm|Sunscreen|Ointment|Caulk|Frosting/Icing|Tomato paste|Wasabi|Shaving cream|Hand cream|Pesto|Watercolor paint|Super glue|Denture cream'],
+  ['Name an animal that can climb a tree.', 'Monkey|Squirrel|Cat|Bear|Koala|Raccoon|Sloth|Leopard|Opossum/Possum|Chameleon|Iguana|Porcupine|Tree frog|Ant|Red panda|Goanna'],
+  ['Name an animal that has a hard shell.', 'Turtle|Snail|Crab|Lobster|Clam|Oyster|Tortoise|Mussel|Scallop|Hermit crab|Nautilus|Abalone|Barnacle|Armadillo|Horseshoe crab|Conch'],
+  ['Name something you could discover under a rock.', 'Bug/Insect|Worm|Ant|Spider|Dirt|Slug|Beetle|Pill bug/Roly poly/Woodlouse|Centipede|Millipede|Lizard|Salamander|Scorpion|Moss|Termite|Crayfish'],
+  ['Name something you might hear before you see it.', 'Car|Thunder|Dog|Airplane/Plane|Train|Siren|Bird|Fireworks|Motorcycle|Ice cream truck|Lawn mower|Helicopter|Woodpecker|Skateboard|Frog|Grocery cart'],
+  ['Name a food you peel before eating.', 'Banana|Orange|Potato|Apple|Carrot|Boiled egg/Egg|Cucumber|Kiwi|Mango|Pineapple|Grapefruit|Plantain|Lychee|Cassava|Jicama|Tamarind'],
+  ['Name something a person might collect.', 'Coins/Coin|Stamps/Stamp|Cards/Trading cards|Rocks/Rock|Shoes/Sneakers|Books/Book|Records/Vinyl|Comics/Comic books|Magnets/Magnet|Keychains/Keychain|Bottle caps/Bottle cap|Postcards/Postcard|License plates|Hotel keycards|Pressed flowers|Vintage lunchboxes'],
+  ['Name a reason you might turn around on a walk.', 'Forgot something|Rain|Wrong way/Wrong turn|Got lost|Tired|Saw a friend|Dog barking|Road closed|Dropped your keys/Dropped keys|Shoelace untied|Too hot|Trail flooded|Phone died|Smelled smoke|Stepped in mud|Saw a snake'],
+  ['Name something you would avoid stepping on barefoot.', 'Lego/Lego brick|Glass/Broken glass|Rock|Hot pavement|Nail|Thumbtack|Sticker burr/Burr|Thorn|Bee|Hot sand|Sea urchin|Ant hill|Broken shell|Slug|Pinecone/Pine cone|Crab'],
+  ['Name something that uses a remote control.', 'TV/Television|Car/RC car|Fan|Air conditioner/AC|Garage door|Streaming stick|Projector|Drone|Soundbar|DVD player|Electric fireplace|Motorized blinds|Adjustable bed|Robot vacuum|Camera shutter|LED strip'],
+  ['Name something people often do before taking a photo.', 'Smile|Pose|Set a timer|Fix their hair|Hold still|Say cheese|Turn on the flash|Zoom in|Wipe the lens|Check the light|Straighten their shirt|Find a background|Move closer|Count down|Take off sunglasses|Switch to portrait mode'],
+  ['Name something that can blow away in the wind.', 'Leaf|Paper|Hat|Umbrella|Balloon|Plastic bag|Trash|Napkin|Receipt|Beach towel|Lawn chair|Dry grass|Tent|Dandelion seed|Paper lantern|For-sale sign'],
+  ['Name a reason someone might take off their shoes.', 'Go inside|Go to bed|Take a shower|Go swimming|Shoes hurt|Shoes are dirty|Change shoes|Go through security|Walk on sand|Get a pedicure|Practice yoga|Enter a place of worship|Use a trampoline|Weigh themselves|Borrow socks|Shake out a pebble'],
+  ['Name something a family might pack for a road trip.', 'Snacks|Water|Suitcase|Clothes|Phone charger|Pillow|Headphones|Blanket|Map|Cooler|Sunglasses|First aid kit|Wet wipes|Trash bags|Neck pillow|Spare key'],
+  ['Name something made to fold.', 'Chair/Folding chair|Paper|Umbrella|Map|Table/Folding table|Towel|Clothes|Fan|Pocketknife/Pocket knife|Step stool|Camp cot|Travel crib|Room divider|Clothes drying rack|Windshield sunshade|Music stand'],
+];
+
+const SCENES = [
+  ['a park', 'Bench|Tree|Grass|Dog|Playground|People|Trash can/Bin|Picnic table|Swing|Bike|Water fountain|Jogger|Leash|Bird feeder|Trail marker|Squirrel'],
+  ['a beach', 'Sand|Water/Ocean/Sea|Towel|Umbrella|Shell|Cooler|Sunscreen|Beach ball|Sandcastle|Lifeguard|Seagull|Flip-flops/Flip flops|Wetsuit|Tide pool|Sand dollar|Driftwood'],
+  ['a grocery store', 'Food|Cart/Shopping cart|Cashier|Milk|Bread|Produce|Shelf|Checkout|Shopping basket|Price tag|Frozen pizza|Floral display|Coupon|Scale|Spray mister|Bagging station'],
+  ['a library', 'Books/Book|Shelves/Shelf|Librarian|Computer|Desk|Chair|Bookmark|Book cart|Library card|Printer|Newspaper|Globe|Reading lamp|Return slot|Microfilm reader|Bookend'],
+  ['a bike shop', 'Bike/Bicycle|Helmet|Tire/Tyre|Pump|Wheel|Handlebar|Chain|Lock|Pedals/Pedal|Seat/Saddle|Gloves|Chain lube|Spoke wrench|Repair stand|Derailleur|Valve cap'],
+  ['a stadium', 'Seats/Seat|Field|Scoreboard|Fans|Players|Referee|Concession stand|Goalpost|Tickets/Ticket|Jumbotron|Mascot|Press box|Turnstile|Chain crew|Yard marker|T-shirt cannon'],
+  ['a classroom', 'Desk|Chair|Teacher|Students/Student|Books/Book|Pencil|Whiteboard|Paper|Board marker|Clock|Backpack|Globe|Pencil sharpener|Attendance sheet|Document camera|Eraser dust'],
+  ['a kitchen', 'Fridge/Refrigerator|Stove|Sink|Oven|Plate|Food|Pan|Microwave|Spoon|Dish towel|Cutting board|Colander|Trivet|Basting brush|Zester|Bench scraper'],
+  ['a garage', 'Car|Tools/Tool|Bike/Bicycle|Ladder|Box|Workbench|Paint|Toolbox|Tire/Tyre|Extension cord|Shop vacuum|Socket|Jack stand|Stud finder|Pegboard|Oil drain pan'],
+  ['an aquarium', 'Fish|Water|Tank|Shark|Turtle|Glass|Coral|Jellyfish|Octopus|Ray|Filter|Kelp|Seahorse|Anemone|Touch pool|Feeding tongs'],
+  ['a movie theater', 'Screen|Popcorn|Seat|Tickets/Ticket|Soda|Candy|Projector|Speaker|Curtain|Cup holder|Poster|Concession counter|Ticket scanner|Booster seat|Exit sign|Velvet rope'],
+  ['a campground', 'Tent|Fire/Campfire|Sleeping bag|Cooler|Lantern|Picnic table|Trees/Tree|Flashlight|Backpack|Fire ring|Logs/Log|Hammock|Tent stakes/Tent stake|Bear locker|Rain fly|Ground tarp'],
+  ['a swimming pool', 'Water|Float|Swimsuit|Ladder|Towel|Goggles|Lifeguard|Kickboard|Lane rope|Pool noodle|Diving board|Pool skimmer|Depth marker|Starting block|Leaf net|Pool cover'],
+  ['an airport', 'Plane/Airplane|Luggage/Suitcase|Gate|Pilot|Passport|Runway|Escalator|Security line|Boarding pass|Arrival board|Baggage carousel|Jet bridge|Luggage cart|Deicing truck|Windsock|Luggage scale'],
+  ['a museum', 'Painting|Statue|Art|Display|Guide|Ticket|Label|Glass case|Bench|Map|Display pedestal|Audio guide|Restoration brush|Donor plaque|Archival box|Humidity gauge'],
+  ['a garden', 'Flowers/Flower|Dirt/Soil|Plants/Plant|Water|Shovel|Hose|Seeds/Seed|Weeds|Compost|Watering can|Wheelbarrow|Trellis|Birdbath|Plant label|Garden kneeler|Potting tray'],
+  ['a bakery', 'Bread|Cake|Cookies/Cookie|Flour|Oven|Dough|Mixer|Cupcake|Frosting/Icing|Apron|Baking sheet|Rolling pin|Pastry bag|Cooling rack|Proofing basket|Dough scraper'],
+  ['a skatepark', 'Skateboard|Ramp|Rail|Helmet|Scooter|Bike/Bicycle|Knee pads|Bowl|Half-pipe/Half pipe|Grind box|Wheels/Wheel|Wax|Quarter pipe|Truck/Skateboard truck|Coping|Deck grip tape'],
+  ['a fishing pier', 'Fish|Fishing rod/Rod|Water|Bait|Boat|Cooler|Bucket|Hook|Tackle box|Fishing line|Life ring|Cleat|Fish ruler|Crab trap|Landing net|Bait knife'],
+  ['a laundry room', 'Washing machine/Washer|Dryer|Clothes|Detergent|Laundry basket|Socks/Sock|Towels/Towel|Hangers/Hanger|Dryer sheets/Dryer sheet|Iron|Lint trap|Clothespins/Clothespin|Mesh laundry bag|Drying rack|Stain remover|Ironing board'],
+  ['a farm stand', 'Vegetables|Fruit|Eggs/Egg|Tomatoes/Tomato|Corn|Basket|Sign|Apples/Apple|Squash|Honey|Jam|Flower bouquet|Produce scale|Berry carton|Wooden crate|Handwritten price tag'],
+  ['a music studio', 'Microphone/Mic|Headphones|Guitar|Drums|Keyboard|Computer|Speakers/Speaker|Mixer|Music stand|Cables/Cable|Pop filter|Pedalboard|Isolation booth|Audio interface|Acoustic panel|Mic shock mount'],
+  ['a hardware store', 'Hammer|Nails/Nail|Screws/Screw|Paint|Wood|Tools/Tool|Drill|Tape measure|Wrench|Light bulb|Sandpaper|Hex key|Weather stripping|Caulk gun|Hinge pin|Wire ferrule'],
+  ['a rainy sidewalk', 'Puddle|Umbrella|Water|Rain boots|Leaves/Leaf|Car|Raincoat|Storm drain|Worm|Wet newspaper|Splash|Tire tracks|Raindrops/Raindrop|Reflection|Downspout|Mud streak'],
+  ['a picnic', 'Food|Blanket|Sandwich|Basket|Drinks/Drink|Chips|Fruit|Cooler|Paper plate|Napkin|Ant|Reusable cup|Tablecloth|Ice pack|Serving tongs|Wicker basket'],
+  ['a playroom', 'Toys/Toy|Blocks/Block|Books/Book|Doll|Stuffed animal|Toy car|Puzzle|Crayons/Crayon|Ball|Play mat|Dress-up costume|Magnetic tiles/Magnetic tile|Toy kitchen|Finger puppet|Sticker sheet|Toy bin'],
+  ['a hotel room', 'Bed|TV/Television|Pillow|Towels/Towel|Lamp|Desk|Phone|Suitcase|Hair dryer|Keycard/Key card|Coffee maker|Ice bucket|Luggage rack|Blackout curtains|Do-not-disturb sign|Shoe mitt'],
+  ['a campsite at night', 'Tent|Campfire|Flashlight|Lantern|Stars|Sleeping bag|Moon|Moths/Moth|Fireflies/Firefly|Headlamp|Smoke|Hot chocolate|Glow sticks/Glow stick|Reflective tent rope|Embers/Ember|Fog'],
+  ['a dog park', 'Dogs/Dog|Leash|Ball|Fence|Water bowl|Bench|Owners|Grass|Treats/Treat|Bag dispenser|Tennis ball|Dog tag|Double gate|Agility tunnel|Water dish|Mud prints'],
+  ['a science lab', 'Test tube|Microscope|Goggles|Lab coat|Beaker|Flask|Gloves|Bunsen burner|Pipette|Petri dish|Graduated cylinder|Scale|Glass slide|Fume hood|Tube rack|Wash bottle'],
+  ['a birthday party', 'Cake|Balloons/Balloon|Presents/Gifts|Candles/Candle|People|Ice cream|Party hats/Party hat|Confetti|Banners/Banner|Cupcakes/Cupcake|Goodie bag|Paper crown|Party blower|Photo backdrop|Pinata/Piñata|Cake server'],
+  ['a trailhead', 'Sign|Trail|Map|Trees/Tree|Backpack|Hiking boots/Boots|Bin|Water bottle|Parking lot|Information board|Walking stick|Boot brush|Trail register|Blaze/Trail blaze|Trail counter|Warning sign'],
+  ['a pet store', 'Dog food|Cat food|Fish|Toys/Toy|Leash|Cage|Collar|Treats/Treat|Aquarium|Pet bed|Hamster wheel|Bird perch|Litter scoop|Tank heater|Fish net|Grooming brush'],
+  ['a food truck', 'Food|Window|Menu|Cashier|Grill|Truck|Napkins/Napkin|Takeout box|Order ticket|Serving counter|Condiments/Condiment|Propane tank|Cash drawer|Ticket rail|Generator|Water jug'],
+  ['a garden shed', 'Shovel|Rake|Lawn mower|Gloves|Seeds/Seed|Hose|Watering can|Pot|Ladder|Garden shears|Potting soil|Twine|Seed tray|Pruning saw|Kneeling pad|Plant stakes/Plant stake'],
+  ['a skating rink', 'Skates/Skate|Ice|Helmet|Music|People|Rail|Skate rental|Cones/Cone|Bench|Hockey stick|Lockers/Locker|Laces/Lace|Skate guard|Zamboni/Ice resurfacer|Scorekeeper|Blade sharpener'],
+  ['a school gym', 'Basketball|Hoop|Bleachers|Scoreboard|Gym mat|Whistle|Volleyball|Cones/Cone|Jump rope|Dodgeball|Water fountain|Stopwatch|Equipment cart|Climbing rope|Pinnies/Pinnie|Floor tape'],
+  ['a tabletop game night', 'Cards/Card|Dice/Die|Board game|Table|Snacks|Score sheet|Pencil|Token|Timer|Game box|Rulebook|Play mat|Card sleeve|Dice tray|Score marker|Sand timer'],
+  ['a ferry', 'Water|Boat|People|Seats/Seat|Railing|Lifeboat|Life jacket|Life ring|Deck|Ramp|Life vest|Mooring rope|Cleat|Foghorn|Gangway|Wake'],
+  ['a photography studio', 'Camera|Lights/Light|Tripod|Backdrop|Lens|Photographer|Reflector|Flash|Memory card|Battery|Light stand|Sandbag|Softbox|Color chart|Tether cable|Seamless paper'],
+];
+
+const STARTER_SIZE = 36;
+const QUESTIONS_PER_REFILL = 12;
+const sceneQuestions = SCENES.map(([place, choices]) =>
+  makeLocalQuestion([`Name something you might see at ${place}.`, choices])
+);
+const standaloneQuestions = [...OPEN_PROMPTS.map(makeLocalQuestion), ...sceneQuestions];
+const scenePairs = [];
+for (let distance = 1; distance <= Math.floor(SCENES.length / 2); distance++) {
+  for (let first = 0; first < SCENES.length; first++) {
+    const second = (first + distance) % SCENES.length;
+    if (distance * 2 === SCENES.length && first > second) continue;
+    scenePairs.push([first, second]);
+  }
+}
+
+const questionCount = standaloneQuestions.length + scenePairs.length;
+const deckStorageKey = 'deep-dive-unlimited-deck-v3';
+let deckState;
 
 function makeLocalQuestion([prompt, choices]) {
   const ordered = choices.split('|');
   const answers = ordered.map((choice, index) => {
     const [text, ...aliases] = choice.split('/');
-    const rank = ordered.length > 1 ? index / (ordered.length - 1) : 0;
-    return {text, aliases, category: DEFAULT_CATEGORIES[Math.round(rank * 5)].id};
+    const rank = index / (ordered.length - 1);
+    const tier = DEFAULT_CATEGORIES[Math.round(rank * (DEFAULT_CATEGORIES.length - 1))].id;
+    return {text, aliases, category: tier};
   });
   return {prompt, answers};
 }
-
-const REFILL_PROMPTS = [
-  ['Name a state that touches the Pacific Ocean.', 'California/CA|Hawaii/HI|Alaska/AK|Washington/WA|Oregon/OR'],
-  ['Name a weekday with exactly six letters.', 'Monday|Friday'],
-  ['Name a month that starts with J.', 'January/Jan|June|July'],
-  ['Name an odd positive divisor of 45.', '1|3|5|9|15|45'],
-  ['Name a U.S. state with a two-word name starting with New.', 'New York/NY|New Jersey/NJ|New Mexico/NM|New Hampshire/NH'],
-  ['Name one of the four bordering U.S. states that meet at Four Corners.', 'Colorado/CO|Arizona/AZ|Utah/UT|New Mexico/NM'],
-  ['Name a state that borders Georgia.', 'Florida/FL|Alabama/AL|Tennessee/TN|South Carolina/SC|North Carolina/NC'],
-  ['Name a U.S. state whose name ends with Carolina or Dakota.', 'North Carolina/NC|South Carolina/SC|North Dakota/ND|South Dakota/SD'],
-  ['Name a major U.S. time zone in the contiguous 48 states.', 'Eastern/Eastern Time|Central/Central Time|Pacific/Pacific Time|Mountain/Mountain Time'],
-  ['Name a U.S. coin in the standard cents-only lineup of 1, 5, 10, 25, and 50 cents.', 'Penny/Cent|Quarter|Dime|Nickel|Half dollar/Fifty cent piece'],
-  ['Name a chess piece that can promote in standard chess.', 'Pawn'],
-  ['Name a square on a standard chessboard with the number 8 in its coordinate.', 'A8|H8|E8|D8|B8|G8|C8|F8'],
-  ['Name a playing-card rank written as a letter rather than a number.', 'Ace/A|King/K|Queen/Q|Jack/J'],
-  ['Name a playing-card rank between five and nine, including both ends.', 'Seven/7|Five/5|Nine/9|Six/6|Eight/8'],
-  ['Name a whole number that can be read from a standard domino end in a double-six set.', 'Six/6|One/1|Three/3|Zero/0/Blank|Two/2|Four/4|Five/5'],
-  ['Name a conventional score call in tennis before either side reaches 40.', 'Love/0|Fifteen/15|Thirty/30'],
-  ['Name an Olympic race distance from the outdoor 100, 200, and 400 metre individual sprints.', '100/100m/100 metres/100 meters|200/200m/200 metres/200 meters|400/400m/400 metres/400 meters'],
-  ['Name a surface of the three played on at the Grand Slam tennis tournaments.', 'Grass|Clay|Hard court/Hard/Hardcourt'],
-  ['Name one of the four strings on a standard violin.', 'E|A|G|D'],
-  ['Name a note in a C major triad.', 'C|E|G'],
-  ['Name one of the two markings that raise or lower a note by one semitone.', 'Sharp/#|Flat/b'],
-  ['Name one of the first five chemical elements.', 'Hydrogen/H|Helium/He|Lithium/Li|Beryllium/Be|Boron/B'],
-  ['Name a standard state of matter from the usual four-state school model.', 'Solid|Liquid|Gas|Plasma'],
-  ['Name a stage in the four-stage life cycle of a butterfly.', 'Egg|Caterpillar/Larva|Chrysalis/Pupa|Adult/Butterfly'],
-  ['Name one of the four adult human tooth types.', 'Canine/Canines|Molar/Molars|Incisor/Incisors|Premolar/Premolars/Bicuspid'],
-  ['Name one of the four blood groups in the ABO system.', 'O|A|B|AB'],
-  ['Name any of the four basic types of animal tissue.', 'Muscle/Muscular|Nervous/Neural|Connective|Epithelial/Epithelium'],
-  ['Name a sphere in the common atmosphere, hydrosphere, geosphere, biosphere Earth-system model.', 'Atmosphere|Hydrosphere|Geosphere|Biosphere'],
-  ['Name an integer that is both positive and a multiple of 10 below 100.', '10|50|20|90|30|40|60|70|80'],
-  ['Name a Greek letter used to name the angles of a triangle in a typical geometry problem, from alpha, beta, or gamma.', 'Alpha/α|Beta/β|Gamma/γ'],
-  ['Name a directional term for the front, back, left, or right of a boat.', 'Port|Starboard|Bow|Stern'],
-  ['Name a possible month length in days in a non-leap year.', '31/Thirty-one|30/Thirty|28/Twenty-eight'],
-  ['Name a digit that can end a square in base ten.', '0|1|4|9|5|6'],
-  ['Name a number from 1 to 10 that is a factor of 24.', '2|4|6|1|3|8'],
-  ['Name a traditional stoplight color.', 'Red|Green|Yellow/Amber'],
-  ['Name a body part in the phrase “head, shoulders, knees, and toes.”', 'Head|Shoulders/Shoulder|Knees/Knee|Toes/Toe'],
-];
-
-const QUESTIONS_PER_REFILL = 12;
-const deckStorageKey = 'deep-dive-unlimited-deck-v2';
-const legacyDeckStorageKey = 'deep-dive-unlimited-deck-v1';
-let deckState;
 
 function shuffle(values) {
   for (let index = values.length - 1; index > 0; index--) {
@@ -128,32 +133,46 @@ function shuffle(values) {
   return values;
 }
 
-function generatedQuestion(id) {
-  const next = id - UNLIMITED_BANK.length;
-  if (next < REFILL_PROMPTS.length) return makeLocalQuestion(REFILL_PROMPTS[next]);
-
-  const number = next - REFILL_PROMPTS.length;
-  const divisors = [2, 3, 5, 4, 6, 7];
-  const type = number % divisors.length;
-  const divisor = divisors[type];
-  const minimum = (Math.floor(number / divisors.length) + 1) * 20;
-  const maximum = minimum + Math.max(17, divisor * 5);
-  const remainder = type === 0 ? 1 : 0;
-  const choices = [];
-  for (let value = minimum; value <= maximum; value++) {
-    if (value % divisor === remainder) choices.push(value);
+function questionById(id) {
+  if (id < standaloneQuestions.length) return standaloneQuestions[id];
+  const [first, second] = scenePairs[id - standaloneQuestions.length];
+  const answers = new Map();
+  for (const index of [first, second]) {
+    for (const answer of sceneQuestions[index].answers) {
+      const key = normalize(answer.text);
+      const previous = answers.get(key);
+      if (previous) {
+        const easier = categoryRank(previous.category) <= categoryRank(answer.category) ? previous : answer;
+        answers.set(key, {...easier, aliases: [...new Set([...previous.aliases, ...answer.aliases])]});
+      } else {
+        answers.set(key, answer);
+      }
+    }
   }
-  const condition = remainder === 1 ? 'an odd number' : `a multiple of ${divisor}`;
-  return makeLocalQuestion([
-    `Name ${condition} from ${minimum} through ${maximum}.`,
-    choices.join('|')
-  ]);
+  return {
+    prompt: `Name something you might see at ${SCENES[first][0]} or ${SCENES[second][0]}.`,
+    answers: [...answers.values()]
+  };
+}
+
+function categoryRank(id) {
+  return DEFAULT_CATEGORIES.findIndex(category => category.id === id);
+}
+
+function newDeck(last = -1) {
+  const remaining = shuffle(Array.from({length: STARTER_SIZE}, (_, index) => index));
+  const first = remaining.length - 1;
+  if (remaining[first] === last) {
+    [remaining[0], remaining[first]] = [remaining[first], remaining[0]];
+  }
+  return {remaining, drawn: 0, nextId: STARTER_SIZE, last};
 }
 
 function addFreshBatch(state) {
-  const fresh = shuffle(Array.from({length: QUESTIONS_PER_REFILL}, (_, index) => state.nextId + index));
-  state.nextId += fresh.length;
-  // Draw a new question first while mixing the others with the remaining bank.
+  const count = Math.min(QUESTIONS_PER_REFILL, questionCount - state.nextId);
+  if (!count) return;
+  const fresh = shuffle(Array.from({length: count}, (_, index) => state.nextId + index));
+  state.nextId += count;
   const first = fresh.pop();
   state.remaining = shuffle([...state.remaining, ...fresh]);
   state.remaining.push(first);
@@ -163,46 +182,34 @@ function readDeckState() {
   try {
     const saved = JSON.parse(localStorage.getItem(deckStorageKey));
     if (saved && Number.isSafeInteger(saved.drawn) && saved.drawn >= 0 &&
-        Number.isSafeInteger(saved.nextId) && saved.nextId >= UNLIMITED_BANK.length &&
-        validDeckOrder(saved.remaining, saved.nextId)) return saved;
-    if (deckState) return deckState;
-    const legacy = JSON.parse(localStorage.getItem(legacyDeckStorageKey));
-    if (legacy && validDeckOrder(legacy.remaining, UNLIMITED_BANK.length) &&
-        (legacy.remaining.length || legacy.last >= 0)) {
-      return {
-        remaining: legacy.remaining,
-        drawn: UNLIMITED_BANK.length - legacy.remaining.length,
-        nextId: UNLIMITED_BANK.length
-      };
-    }
+        Number.isSafeInteger(saved.nextId) && saved.nextId >= STARTER_SIZE && saved.nextId <= questionCount &&
+        Number.isInteger(saved.last) && saved.last >= -1 && saved.last < saved.nextId &&
+        Array.isArray(saved.remaining) && new Set(saved.remaining).size === saved.remaining.length &&
+        saved.remaining.every(id => Number.isInteger(id) && id >= 0 && id < saved.nextId)) return saved;
   } catch {
-    // Fall back to this tab's progress when browser storage is unavailable.
+    // Use the in-memory deck when browser storage is unavailable.
   }
-  return deckState || {
-    remaining: shuffle(UNLIMITED_BANK.map((_, index) => index)),
-    drawn: 0,
-    nextId: UNLIMITED_BANK.length
-  };
-}
-
-function validDeckOrder(order, limit) {
-  return Array.isArray(order) && new Set(order).size === order.length &&
-    order.every(id => Number.isSafeInteger(id) && id >= 0 && id < limit);
+  return deckState || newDeck();
 }
 
 function drawUnlimitedQuestion() {
   deckState = readDeckState();
-  if (deckState.remaining.length === 0) addFreshBatch(deckState);
+  if (!deckState.remaining.length) deckState = newDeck(deckState.last);
   const id = deckState.remaining.pop();
+  deckState.last = id;
   deckState.drawn++;
   if (deckState.drawn % QUESTIONS_PER_REFILL === 0) addFreshBatch(deckState);
-
   try {
     localStorage.setItem(deckStorageKey, JSON.stringify(deckState));
   } catch {
-    // This session can still continue with its in-memory deck.
+    // The in-memory deck still works for this session.
   }
-  return id < UNLIMITED_BANK.length ? UNLIMITED_BANK[id] : generatedQuestion(id);
+  return questionById(id);
+}
+
+function normalizeGuess(text) {
+  const guess = normalize(text);
+  return run.unlimited ? guess.replace(/^(?:a|an|the)\s+/, '').replace(/[.!?]+$/, '') : guess;
 }
 
 let pack=clone(DEMO),draft=null,selected=0,screen='home',dirty=false,sound=true,ctx=null,run=null,timer=null,visualDepth=0,targetDepth=0,visualSurface=0,toastTimer=null,readTimer=null,descentPulse=0;
@@ -221,7 +228,7 @@ function setScreen(s){screen=s;document.body.dataset.screen=s}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
 function home(){stop();if(run&&run.phase!=='done')run.phase='abandoned';setScreen('home');targetDepth=0;app.innerHTML=`<section class="home"><div class="masthead"><h1>DEEP DIVE</h1><div class="subtitle">THE CUSTOM DESCENT</div><div class="desc">${pack.questions.length} prompts · ${pack.seconds} seconds each · rarer answers sink deeper</div></div><div class="launch-pad"><h2 class="game-title">${esc(pack.title)}</h2><p class="pack-desc">${esc(pack.description)}</p><button class="primary begin" id="start">▼ BEGIN DESCENT ▼</button><div class="launch-tools"><button id="unlimited">PLAY UNLIMITED</button><button id="edit">EDIT GAME</button><button id="import">IMPORT PACK ↑</button><button id="share">EXPORT / SHARE ↗</button></div><div class="row small-tools"><button id="new">＋ New game</button><button id="restore">Restore draft</button><button id="help">▸ How to play</button></div><div class="standalone-note">ONE FILE · NO ACCOUNTS · NO INTERNET NEEDED</div></div></section>`;$('#start').onclick=()=>start();$('#unlimited').onclick=()=>start(true);$('#edit').onclick=()=>editor(false);$('#new').onclick=()=>editor(true);$('#import').onclick=()=>$('#fileInput').click();$('#share').onclick=share;$('#restore').onclick=restoreDraft;$('#help').onclick=help}
-function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>Unlimited adds a batch of fresh questions after every 12 prompts. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Category scores are creator-defined, not live popularity statistics. Files contain their answer lists; this is a friendly, offline game.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
+function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>In Unlimited, think of a less obvious answer to an everyday prompt. A fresh batch is added after every 12 prompts. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Category scores are creator-defined, not live popularity statistics. Files contain their answer lists; this is a friendly, offline game.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
 function restoreDraft(){try{let s=localStorage.getItem('deep-dive-draft-v2')||localStorage.getItem('deep-dive-draft');if(!s)return toast('No saved draft in this browser.');draft=migrate(JSON.parse(s));if(!Array.isArray(draft.questions)||!draft.questions.length||!Array.isArray(draft.categories)||!draft.categories.length)throw Error();selected=0;dirty=false;setScreen('editor');renderEditor();toast('Draft restored.')}catch{toast('Could not restore this draft. Import a saved pack instead.')}}
 function saveDraft(){dirty=true;try{localStorage.setItem('deep-dive-draft-v2',JSON.stringify(draft));$('#saveState').textContent='Draft saved in this browser. Export a copy to keep it.'}catch{$('#saveState').textContent='Browser saving unavailable — export to keep your work.'}}
 function blankAnswer(){return{text:'',category:draft.categories.find(c=>c.id==='schooler')?.id||draft.categories[0].id,aliases:[]}}
@@ -261,7 +268,7 @@ function question(){stop();run.phase='reading';run.attempts=0;const q=run.game.q
 function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
 function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0)finish(null,'Time ran out')}
 function invalid(raw){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
-function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalize(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(s=>normalize(s)===n));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalize(s))));if(!matches.length)return invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>invalid(raw)}
+function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(s=>normalizeGuess(s)===n));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>invalid(raw)}
 function resume(){closeDialog();if(run?.phase==='confirm'){run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80);$('#guess').focus()}}
 $('#modal').addEventListener('cancel',e=>{if(run?.phase==='confirm'){e.preventDefault();resume()}});
 function icon(c){return `<div class="glyph-icon" aria-hidden="true">${c?.id==='plankton'?'·°·':c?.id==='too-clever'?'¿?':c?.id==='schooler'?'≋':c?.id==='deep-cut'?'✦':c?'◈':'×'}</div>`}
