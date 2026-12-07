@@ -64,7 +64,9 @@ const UNLIMITED_BANK = [
   ['Name an SI base unit.', 'Second/s|Metre/Meter/m|Kilogram/kg|Kelvin/K|Ampere/Amp/A|Mole/mol|Candela/cd'],
   ['Name a layer of Earth’s interior in the basic four-layer model.', 'Crust|Mantle|Outer core|Inner core'],
   ['Name one of the three clouds in the common family of high cloud types.', 'Cirrus|Cirrostratus|Cirrocumulus'],
-].map(([prompt, choices]) => {
+].map(makeLocalQuestion);
+
+function makeLocalQuestion([prompt, choices]) {
   const ordered = choices.split('|');
   const answers = ordered.map((choice, index) => {
     const [text, ...aliases] = choice.split('/');
@@ -72,42 +74,135 @@ const UNLIMITED_BANK = [
     return {text, aliases, category: DEFAULT_CATEGORIES[Math.round(rank * 5)].id};
   });
   return {prompt, answers};
-});
+}
 
-const deckStorageKey = 'deep-dive-unlimited-deck-v1';
-let deckState = {remaining: [], last: -1};
+const REFILL_PROMPTS = [
+  ['Name a state that touches the Pacific Ocean.', 'California/CA|Hawaii/HI|Alaska/AK|Washington/WA|Oregon/OR'],
+  ['Name a weekday with exactly six letters.', 'Monday|Friday'],
+  ['Name a month that starts with J.', 'January/Jan|June|July'],
+  ['Name an odd positive divisor of 45.', '1|3|5|9|15|45'],
+  ['Name a U.S. state with a two-word name starting with New.', 'New York/NY|New Jersey/NJ|New Mexico/NM|New Hampshire/NH'],
+  ['Name one of the four bordering U.S. states that meet at Four Corners.', 'Colorado/CO|Arizona/AZ|Utah/UT|New Mexico/NM'],
+  ['Name a state that borders Georgia.', 'Florida/FL|Alabama/AL|Tennessee/TN|South Carolina/SC|North Carolina/NC'],
+  ['Name a U.S. state whose name ends with Carolina or Dakota.', 'North Carolina/NC|South Carolina/SC|North Dakota/ND|South Dakota/SD'],
+  ['Name a major U.S. time zone in the contiguous 48 states.', 'Eastern/Eastern Time|Central/Central Time|Pacific/Pacific Time|Mountain/Mountain Time'],
+  ['Name a U.S. coin in the standard cents-only lineup of 1, 5, 10, 25, and 50 cents.', 'Penny/Cent|Quarter|Dime|Nickel|Half dollar/Fifty cent piece'],
+  ['Name a chess piece that can promote in standard chess.', 'Pawn'],
+  ['Name a square on a standard chessboard with the number 8 in its coordinate.', 'A8|H8|E8|D8|B8|G8|C8|F8'],
+  ['Name a playing-card rank written as a letter rather than a number.', 'Ace/A|King/K|Queen/Q|Jack/J'],
+  ['Name a playing-card rank between five and nine, including both ends.', 'Seven/7|Five/5|Nine/9|Six/6|Eight/8'],
+  ['Name a whole number that can be read from a standard domino end in a double-six set.', 'Six/6|One/1|Three/3|Zero/0/Blank|Two/2|Four/4|Five/5'],
+  ['Name a conventional score call in tennis before either side reaches 40.', 'Love/0|Fifteen/15|Thirty/30'],
+  ['Name an Olympic race distance from the outdoor 100, 200, and 400 metre individual sprints.', '100/100m/100 metres/100 meters|200/200m/200 metres/200 meters|400/400m/400 metres/400 meters'],
+  ['Name a surface of the three played on at the Grand Slam tennis tournaments.', 'Grass|Clay|Hard court/Hard/Hardcourt'],
+  ['Name one of the four strings on a standard violin.', 'E|A|G|D'],
+  ['Name a note in a C major triad.', 'C|E|G'],
+  ['Name one of the two markings that raise or lower a note by one semitone.', 'Sharp/#|Flat/b'],
+  ['Name one of the first five chemical elements.', 'Hydrogen/H|Helium/He|Lithium/Li|Beryllium/Be|Boron/B'],
+  ['Name a standard state of matter from the usual four-state school model.', 'Solid|Liquid|Gas|Plasma'],
+  ['Name a stage in the four-stage life cycle of a butterfly.', 'Egg|Caterpillar/Larva|Chrysalis/Pupa|Adult/Butterfly'],
+  ['Name one of the four adult human tooth types.', 'Canine/Canines|Molar/Molars|Incisor/Incisors|Premolar/Premolars/Bicuspid'],
+  ['Name one of the four blood groups in the ABO system.', 'O|A|B|AB'],
+  ['Name any of the four basic types of animal tissue.', 'Muscle/Muscular|Nervous/Neural|Connective|Epithelial/Epithelium'],
+  ['Name a sphere in the common atmosphere, hydrosphere, geosphere, biosphere Earth-system model.', 'Atmosphere|Hydrosphere|Geosphere|Biosphere'],
+  ['Name an integer that is both positive and a multiple of 10 below 100.', '10|50|20|90|30|40|60|70|80'],
+  ['Name a Greek letter used to name the angles of a triangle in a typical geometry problem, from alpha, beta, or gamma.', 'Alpha/α|Beta/β|Gamma/γ'],
+  ['Name a directional term for the front, back, left, or right of a boat.', 'Port|Starboard|Bow|Stern'],
+  ['Name a possible month length in days in a non-leap year.', '31/Thirty-one|30/Thirty|28/Twenty-eight'],
+  ['Name a digit that can end a square in base ten.', '0|1|4|9|5|6'],
+  ['Name a number from 1 to 10 that is a factor of 24.', '2|4|6|1|3|8'],
+  ['Name a traditional stoplight color.', 'Red|Green|Yellow/Amber'],
+  ['Name a body part in the phrase “head, shoulders, knees, and toes.”', 'Head|Shoulders/Shoulder|Knees/Knee|Toes/Toe'],
+];
 
-function drawUnlimitedQuestion() {
+const QUESTIONS_PER_REFILL = 12;
+const deckStorageKey = 'deep-dive-unlimited-deck-v2';
+const legacyDeckStorageKey = 'deep-dive-unlimited-deck-v1';
+let deckState;
+
+function shuffle(values) {
+  for (let index = values.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [values[index], values[other]] = [values[other], values[index]];
+  }
+  return values;
+}
+
+function generatedQuestion(id) {
+  const next = id - UNLIMITED_BANK.length;
+  if (next < REFILL_PROMPTS.length) return makeLocalQuestion(REFILL_PROMPTS[next]);
+
+  const number = next - REFILL_PROMPTS.length;
+  const divisors = [2, 3, 5, 4, 6, 7];
+  const type = number % divisors.length;
+  const divisor = divisors[type];
+  const minimum = (Math.floor(number / divisors.length) + 1) * 20;
+  const maximum = minimum + Math.max(17, divisor * 5);
+  const remainder = type === 0 ? 1 : 0;
+  const choices = [];
+  for (let value = minimum; value <= maximum; value++) {
+    if (value % divisor === remainder) choices.push(value);
+  }
+  const condition = remainder === 1 ? 'an odd number' : `a multiple of ${divisor}`;
+  return makeLocalQuestion([
+    `Name ${condition} from ${minimum} through ${maximum}.`,
+    choices.join('|')
+  ]);
+}
+
+function addFreshBatch(state) {
+  const fresh = shuffle(Array.from({length: QUESTIONS_PER_REFILL}, (_, index) => state.nextId + index));
+  state.nextId += fresh.length;
+  // Draw a new question first while mixing the others with the remaining bank.
+  const first = fresh.pop();
+  state.remaining = shuffle([...state.remaining, ...fresh]);
+  state.remaining.push(first);
+}
+
+function readDeckState() {
   try {
     const saved = JSON.parse(localStorage.getItem(deckStorageKey));
-    if (saved && Array.isArray(saved.remaining) && new Set(saved.remaining).size === saved.remaining.length &&
-        saved.remaining.every(index => Number.isInteger(index) && index >= 0 && index < UNLIMITED_BANK.length)) {
-      deckState = saved;
+    if (saved && Number.isSafeInteger(saved.drawn) && saved.drawn >= 0 &&
+        Number.isSafeInteger(saved.nextId) && saved.nextId >= UNLIMITED_BANK.length &&
+        validDeckOrder(saved.remaining, saved.nextId)) return saved;
+    if (deckState) return deckState;
+    const legacy = JSON.parse(localStorage.getItem(legacyDeckStorageKey));
+    if (legacy && validDeckOrder(legacy.remaining, UNLIMITED_BANK.length) &&
+        (legacy.remaining.length || legacy.last >= 0)) {
+      return {
+        remaining: legacy.remaining,
+        drawn: UNLIMITED_BANK.length - legacy.remaining.length,
+        nextId: UNLIMITED_BANK.length
+      };
     }
   } catch {
-    // Keep playing when browser storage is unavailable.
+    // Fall back to this tab's progress when browser storage is unavailable.
   }
+  return deckState || {
+    remaining: shuffle(UNLIMITED_BANK.map((_, index) => index)),
+    drawn: 0,
+    nextId: UNLIMITED_BANK.length
+  };
+}
 
-  if (!deckState.remaining.length) {
-    const order = UNLIMITED_BANK.map((_, index) => index);
-    for (let index = order.length - 1; index > 0; index--) {
-      const other = Math.floor(Math.random() * (index + 1));
-      [order[index], order[other]] = [order[other], order[index]];
-    }
-    const lastIndex = order.length - 1;
-    if (order[lastIndex] === deckState.last) {
-      [order[0], order[lastIndex]] = [order[lastIndex], order[0]];
-    }
-    deckState.remaining = order;
-  }
+function validDeckOrder(order, limit) {
+  return Array.isArray(order) && new Set(order).size === order.length &&
+    order.every(id => Number.isSafeInteger(id) && id >= 0 && id < limit);
+}
 
-  deckState.last = deckState.remaining.pop();
+function drawUnlimitedQuestion() {
+  deckState = readDeckState();
+  if (deckState.remaining.length === 0) addFreshBatch(deckState);
+  const id = deckState.remaining.pop();
+  deckState.drawn++;
+  if (deckState.drawn % QUESTIONS_PER_REFILL === 0) addFreshBatch(deckState);
+
   try {
     localStorage.setItem(deckStorageKey, JSON.stringify(deckState));
   } catch {
-    // The in-memory order still prevents repeats in this tab.
+    // This session can still continue with its in-memory deck.
   }
-  return UNLIMITED_BANK[deckState.last];
+  return id < UNLIMITED_BANK.length ? UNLIMITED_BANK[id] : generatedQuestion(id);
 }
 
 let pack=clone(DEMO),draft=null,selected=0,screen='home',dirty=false,sound=true,ctx=null,run=null,timer=null,visualDepth=0,targetDepth=0,visualSurface=0,toastTimer=null,readTimer=null,descentPulse=0;
@@ -126,7 +221,7 @@ function setScreen(s){screen=s;document.body.dataset.screen=s}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
 function home(){stop();if(run&&run.phase!=='done')run.phase='abandoned';setScreen('home');targetDepth=0;app.innerHTML=`<section class="home"><div class="masthead"><h1>DEEP DIVE</h1><div class="subtitle">THE CUSTOM DESCENT</div><div class="desc">${pack.questions.length} prompts · ${pack.seconds} seconds each · rarer answers sink deeper</div></div><div class="launch-pad"><h2 class="game-title">${esc(pack.title)}</h2><p class="pack-desc">${esc(pack.description)}</p><button class="primary begin" id="start">▼ BEGIN DESCENT ▼</button><div class="launch-tools"><button id="unlimited">PLAY UNLIMITED</button><button id="edit">EDIT GAME</button><button id="import">IMPORT PACK ↑</button><button id="share">EXPORT / SHARE ↗</button></div><div class="row small-tools"><button id="new">＋ New game</button><button id="restore">Restore draft</button><button id="help">▸ How to play</button></div><div class="standalone-note">ONE FILE · NO ACCOUNTS · NO INTERNET NEEDED</div></div></section>`;$('#start').onclick=()=>start();$('#unlimited').onclick=()=>start(true);$('#edit').onclick=()=>editor(false);$('#new').onclick=()=>editor(true);$('#import').onclick=()=>$('#fileInput').click();$('#share').onclick=share;$('#restore').onclick=restoreDraft;$('#help').onclick=help}
-function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>Unlimited plays shuffled questions from a built-in bank. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Category scores are creator-defined, not live popularity statistics. Files contain their answer lists; this is a friendly, offline game.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
+function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>Unlimited adds a batch of fresh questions after every 12 prompts. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Category scores are creator-defined, not live popularity statistics. Files contain their answer lists; this is a friendly, offline game.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
 function restoreDraft(){try{let s=localStorage.getItem('deep-dive-draft-v2')||localStorage.getItem('deep-dive-draft');if(!s)return toast('No saved draft in this browser.');draft=migrate(JSON.parse(s));if(!Array.isArray(draft.questions)||!draft.questions.length||!Array.isArray(draft.categories)||!draft.categories.length)throw Error();selected=0;dirty=false;setScreen('editor');renderEditor();toast('Draft restored.')}catch{toast('Could not restore this draft. Import a saved pack instead.')}}
 function saveDraft(){dirty=true;try{localStorage.setItem('deep-dive-draft-v2',JSON.stringify(draft));$('#saveState').textContent='Draft saved in this browser. Export a copy to keep it.'}catch{$('#saveState').textContent='Browser saving unavailable — export to keep your work.'}}
 function blankAnswer(){return{text:'',category:draft.categories.find(c=>c.id==='schooler')?.id||draft.categories[0].id,aliases:[]}}
