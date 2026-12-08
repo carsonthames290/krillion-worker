@@ -228,7 +228,7 @@ function setScreen(s){screen=s;document.body.dataset.screen=s}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
 function home(){stop();if(run&&run.phase!=='done')run.phase='abandoned';setScreen('home');targetDepth=0;app.innerHTML=`<section class="home"><div class="masthead"><h1>DEEP DIVE</h1><div class="subtitle">THE CUSTOM DESCENT</div><div class="desc">${pack.questions.length} prompts · ${pack.seconds} seconds each · rarer answers sink deeper</div></div><div class="launch-pad"><h2 class="game-title">${esc(pack.title)}</h2><p class="pack-desc">${esc(pack.description)}</p><button class="primary begin" id="start">▼ BEGIN DESCENT ▼</button><div class="launch-tools"><button id="unlimited">PLAY UNLIMITED</button><button id="edit">EDIT GAME</button><button id="import">IMPORT PACK ↑</button><button id="share">EXPORT / SHARE ↗</button></div><div class="row small-tools"><button id="new">＋ New game</button><button id="restore">Restore draft</button><button id="help">▸ How to play</button></div><div class="standalone-note">ONE FILE · NO ACCOUNTS · NO INTERNET NEEDED</div></div></section>`;$('#start').onclick=()=>start();$('#unlimited').onclick=()=>start(true);$('#edit').onclick=()=>editor(false);$('#new').onclick=()=>editor(true);$('#import').onclick=()=>$('#fileInput').click();$('#share').onclick=share;$('#restore').onclick=restoreDraft;$('#help').onclick=help}
-function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>In Unlimited, think of a less obvious answer to an everyday prompt. A fresh batch is added after every 12 prompts. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Category scores are creator-defined, not live popularity statistics. Files contain their answer lists; this is a friendly, offline game.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
+function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>In Unlimited, think of a less obvious answer to an everyday prompt. A fresh batch is added after every 12 prompts. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Rarity scores are estimates. On the Worker, unlisted Unlimited guesses can be checked online when AI is available. Offline, you can count a fitting guess manually for 30 points.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
 function restoreDraft(){try{let s=localStorage.getItem('deep-dive-draft-v2')||localStorage.getItem('deep-dive-draft');if(!s)return toast('No saved draft in this browser.');draft=migrate(JSON.parse(s));if(!Array.isArray(draft.questions)||!draft.questions.length||!Array.isArray(draft.categories)||!draft.categories.length)throw Error();selected=0;dirty=false;setScreen('editor');renderEditor();toast('Draft restored.')}catch{toast('Could not restore this draft. Import a saved pack instead.')}}
 function saveDraft(){dirty=true;try{localStorage.setItem('deep-dive-draft-v2',JSON.stringify(draft));$('#saveState').textContent='Draft saved in this browser. Export a copy to keep it.'}catch{$('#saveState').textContent='Browser saving unavailable — export to keep your work.'}}
 function blankAnswer(){return{text:'',category:draft.categories.find(c=>c.id==='schooler')?.id||draft.categories[0].id,aliases:[]}}
@@ -247,6 +247,138 @@ function slug(){return pack.title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'
 function portableHTML(){const safe=JSON.stringify(pack).replace(/</g,'\\u003c');return originalHTML.replace(/(<script id="embedded-pack" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+safe+b)}
 function share(){dialog(`<div class="eyebrow">SEND AN EXPEDITION</div><h2>GOOD QUESTIONS TRAVEL.</h2><p><b>Portable HTML</b> includes your game, editor, art, font, and sound. Your friend downloads the file and opens it in a desktop browser.</p><button class="primary" id="htmlExport">DOWNLOAD PORTABLE HTML</button><p><b>Game pack</b> is a small JSON file containing your prompts, answers, and custom categories. Import it into this version of Deep Dive.</p><button id="jsonExport">DOWNLOAD GAME PACK</button><p><small>Older packs still import with their original points. If a service blocks HTML attachments, ZIP the file first. Exported packs include answer lists.</small></p><button class="quiet" id="closeShare">DONE</button>`);$('#closeShare').onclick=closeDialog;$('#jsonExport').onclick=()=>download(JSON.stringify(pack,null,2),slug()+'.deepdive.json','application/json');$('#htmlExport').onclick=()=>{download(portableHTML(),slug()+'.html','text/html');toast('Portable game exported.')}}
 $('#fileInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>5*1024*1024)return toast('Choose a game pack smaller than 5 MB.');try{pack=validate(JSON.parse(await f.text()));dirty=false;home();toast('Imported: '+pack.title)}catch(err){toast('Import failed: '+err.message)}};
+const SELF_CHECKED = {id:'self-checked', name:'Self-checked', points:30, color:'#bdb3ff'};
+const AI_CATEGORY = {common:'plankton', uncommon:'schooler', rare:'rare', obscure:'deep-cut'};
+
+const LOCAL_SYNONYMS = [
+  'sweat|perspiration', 'saliva|spit', 'stomach acid|gastric acid|gastric juice',
+  'telephone|mobile|mobile phone|cell|cellphone|cell phone|smartphone|phone',
+  'headphones|earphones|headset', 'earbud|earbuds|earpiece|earpieces',
+  'sneaker|sneakers|trainer|trainers|tennis shoe|tennis shoes',
+  'airplane|aeroplane|plane|aircraft', 'garbage can|trash can|rubbish bin|trash bin|wastebasket',
+  'flashlight|torch', 'refrigerator|fridge', 'keycard|key card', 'water bottle|drink bottle|bottle of water',
+  'takeout box|take-out box|takeaway container|to go box', 'coin|change|loose change',
+  'hair tie|hair elastic|ponytail holder', 'piece of paper|sheet of paper|paper',
+  'couch|sofa|settee', 'car|automobile', 'garbage truck|trash truck|bin lorry',
+  'rain boots|rainboots|wellies|wellington boots', 'flip flops|flip-flops|thongs',
+  'swimsuit|swimming suit|bathing suit|swimwear',
+  'handbag|purse', 'wallet|billfold', 'pen|ballpoint|ballpoint pen',
+  'sticky tape|adhesive tape|tape', 'grocery cart|shopping cart|shopping trolley|cart',
+  'first aid kit|first-aid kit|medical kit', 'seashell|sea shell|shell',
+  'backpack|rucksack|knapsack|school bag', 'notepad|notebook',
+  'glasses|eyeglasses|spectacles', 'power cord|power cable|power lead',
+  'windshield|windscreen', 'hair dryer|hairdryer|blow dryer',
+  'soft drink|soda|fizzy drink|pop', 'chessman|chess piece',
+  'television|tv|tv set', 'candy|sweets|sugar candy', 'cookie|biscuit',
+  'pencil eraser|eraser|rubber', 'garbage|trash|rubbish', 'lamp|light fixture',
+  'swim goggles|goggles|swimming goggles', 'wet wipes|wet towels|moist towelettes',
+  'yard chair|lawn chair|outdoor chair', 'fire extinguisher|extinguisher',
+  'sun block|sunblock|sunscreen|sun cream', 'ping pong ball|table tennis ball',
+  'mobile charger|phone charger|cell phone charger', 'bike|bicycle|pushbike',
+  'tire|tyre', 'garden hose|hose pipe|hosepipe', 'newspaper|newsprint',
+  'lip balm|chapstick|lip salve', 'skillet|frying pan|fry pan', 'pantry|larder',
+  'roly poly|rollie pollie|pill bug|woodlouse', 'sidewalk|pavement|footpath',
+  'goosebumps|goose bumps|goose pimples', 'eyelash|lash'
+];
+const synonymLookup = new Map();
+for (const group of LOCAL_SYNONYMS) {
+  const words = group.split('|');
+  for (const word of words) synonymLookup.set(unlimitedWords(word), unlimitedWords(words[0]));
+}
+
+function unlimitedWords(text) {
+  return normalize(text).replace(/^(?:a|an|the)\s+/, '')
+    .replace(/[’']/g, '').replace(/[-–—]/g, ' ')
+    .replace(/[.!?,]+$/, '').replace(/\s+/g, ' ').trim();
+}
+
+function answerForms(text) {
+  const words = unlimitedWords(text);
+  const forms = new Set([words]);
+  const singular = words.endsWith('ies') ? words.slice(0, -3) + 'y' :
+    /(?:[sxz]es|ches|shes)$/.test(words) ? words.slice(0, -2) :
+    /[^sui]s$/.test(words) ? words.slice(0, -1) : words;
+  forms.add(singular);
+  for (const form of [...forms]) forms.add(synonymLookup.get(form) || form);
+  return forms;
+}
+
+function matchesAnswer(guess, answer) {
+  if (!run.unlimited) return [answer.text, ...answer.aliases].some(word => normalize(word) === guess);
+  const forms = answerForms(guess);
+  return [answer.text, ...answer.aliases].some(word =>
+    [...answerForms(word)].some(form => forms.has(form))
+  );
+}
+
+function giveGuessMoreTime(current) {
+  current.phase = 'answer';
+  current.deadline = performance.now() + current.remaining;
+  timer = setInterval(tick, 80);
+  $('#guess').disabled = false;
+  $('#submitAnswer').disabled = false;
+}
+
+function askForSelfCheck(current, raw, message) {
+  current.phase = 'confirm';
+  dialog(`<h2>DOES IT FIT?</h2><p>${esc(message)}</p><p>Count “${esc(raw)}” for 30 self-checked points if it fits the prompt.</p><div class="row"><button class="primary" id="countGuess">COUNT MY ANSWER</button><button id="tryAgain">TRY AGAIN</button></div>`);
+  $('#countGuess').onclick = () => {
+    closeDialog();
+    finish({text:raw, category:SELF_CHECKED.id}, raw);
+  };
+  $('#tryAgain').onclick = resume;
+}
+
+async function checkUnknownGuess(raw, fromSuggestion=false) {
+  const current = run;
+  if (!fromSuggestion) current.remaining = Math.max(0, current.deadline - performance.now());
+  clearInterval(timer);
+  timer = null;
+  current.phase = 'checking';
+  $('#guess').disabled = true;
+  $('#submitAnswer').disabled = true;
+
+  const unavailable = "This answer isn’t in the offline list.";
+  if (!/^https?:$/.test(location.protocol) || !navigator.onLine || current.answerChecks >= 3) {
+    askForSelfCheck(current, raw, unavailable);
+    return;
+  }
+
+  current.answerChecks++;
+  $('#answerError').textContent = 'Checking your answer…';
+  try {
+    const response = await fetch('/api/check-answer', {
+      method:'POST',
+      credentials:'omit',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        prompt:current.game.questions[current.index].prompt,
+        answer:raw
+      }),
+      signal:AbortSignal.timeout(6500)
+    });
+    if (run !== current || current.phase !== 'checking') return;
+    if (!response.ok) {
+      askForSelfCheck(current, raw, unavailable);
+      return;
+    }
+    const judgment = await response.json();
+    if (run !== current || current.phase !== 'checking') return;
+    const category = AI_CATEGORY[judgment.rarity];
+    if (judgment.fits === true && Object.hasOwn(AI_CATEGORY, judgment.rarity)) {
+      current.phase = 'confirm';
+      finish({text:raw, category}, raw);
+    } else if (judgment.fits === false) {
+      giveGuessMoreTime(current);
+      invalid(raw, 'The answer check didn’t think this fit the prompt. Try another.');
+    } else {
+      askForSelfCheck(current, raw, unavailable);
+    }
+  } catch {
+    if (run === current && current.phase === 'checking') askForSelfCheck(current, raw, unavailable);
+  }
+}
+
 function oneOff(a,b){a=Array.from(a);b=Array.from(b);if(Math.abs(a.length-b.length)>1)return false;if(a.length===b.length){const dif=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])dif.push(i);return dif.length===1||(dif.length===2&&dif[1]===dif[0]+1&&a[dif[0]]===b[dif[1]]&&a[dif[1]]===b[dif[0]])}if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,miss=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{miss++;j++;if(miss>1)return false}}return true}
 function roundLabel(){
   const round = run.index + 1;
@@ -256,7 +388,7 @@ function hud(){const n=run.game.questions.length;return `<div class="hud"><div c
 function start(unlimited=false){
   stop();
   const game = unlimited
-    ? {...DEMO, title:'Unlimited Descent', questions:[drawUnlimitedQuestion()]}
+    ? {...DEMO, title:'Unlimited Descent', categories:[...DEMO.categories.map(item=>item.id==='too-clever'?{...item,name:'Familiar'}:item),SELF_CHECKED], questions:[drawUnlimitedQuestion()]}
     : pack;
   run={game,unlimited,index:0,total:0,results:[],phase:'reading',attempts:0};
   targetDepth=0;
@@ -264,12 +396,12 @@ function start(unlimited=false){
   splash();
   question();
 }
-function question(){stop();run.phase='reading';run.attempts=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div><h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">descending · the clock starts in <b id="readCount">3</b></div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p><div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');let readEnd=performance.now()+3000;readTimer=setInterval(()=>{const left=Math.ceil((readEnd-performance.now())/1000);if(left<=0){clearInterval(readTimer);readTimer=null;beginAnswer()}else $('#readCount').textContent=left},80)}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div><h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">descending · the clock starts in <b id="readCount">3</b></div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p><div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');let readEnd=performance.now()+3000;readTimer=setInterval(()=>{const left=Math.ceil((readEnd-performance.now())/1000);if(left<=0){clearInterval(readTimer);readTimer=null;beginAnswer()}else $('#readCount').textContent=left},80)}
 function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
 function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0)finish(null,'Time ran out')}
-function invalid(raw){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
-function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(s=>normalizeGuess(s)===n));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>invalid(raw)}
-function resume(){closeDialog();if(run?.phase==='confirm'){run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80);$('#guess').focus()}}
+function invalid(raw,message){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=message||`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
+function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.unlimited?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(!run.unlimited)return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
+function resume(){closeDialog();if(run?.phase==='confirm'){giveGuessMoreTime(run);$('#answerError').textContent='';$('#guess').focus()}}
 $('#modal').addEventListener('cancel',e=>{if(run?.phase==='confirm'){e.preventDefault();resume()}});
 function icon(c){return `<div class="glyph-icon" aria-hidden="true">${c?.id==='plankton'?'·°·':c?.id==='too-clever'?'¿?':c?.id==='schooler'?'≋':c?.id==='deep-cut'?'✦':c?'◈':'×'}</div>`}
 function finish(answer,raw,corrected=false){if(!run||!['answer','confirm'].includes(run.phase))return;stop();run.phase='result';const cat=answer?category(answer.category,run.game):null,points=cat?.points||0;run.total+=points;targetDepth=run.total*10;descentPulse=1;run.results.push({prompt:run.game.questions[run.index].prompt,raw,answer:answer?.text||null,category:cat?.id||null,points,corrected,attempts:run.attempts});if(answer){chime(points);splash()}else tone(110,.45,0,'triangle');app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="reward pixel-panel" style="--tier:${cat?.color||'#8ea5c2'}">${icon(cat)}<div class="tier-name">${esc(cat?.name||'DRIFTING')}</div><div class="locked-answer">${answer?'“'+esc(answer.text)+'”':esc(raw)}</div><div class="gain">${answer?'+'+points+' PTS · SINK '+(points*10).toLocaleString()+'m':'NO DESCENT THIS ROUND'}</div><p>${corrected?'Typo corrected. Answer locked.':answer?'Answer locked. Down we go.':'Another question waits below.'}</p></div><div class="descend-action"><button id="next" class="primary">${!run.unlimited&&run.index+1===run.game.questions.length?'▲ SURFACE & VIEW RESULTS':'DESCEND ▼'}</button>${run.unlimited?'<button id="surface">▲ SURFACE &amp; VIEW RESULTS</button>':''}</div></div></section>`;
@@ -281,7 +413,7 @@ function finish(answer,raw,corrected=false){if(!run||!['answer','confirm'].inclu
   if(run.unlimited)$('#surface').onclick=results;
   $('#next').focus();
 }
-function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game))),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p><div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore every possible answer ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
+function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game))),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p><div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore built-in answers ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
 app.querySelectorAll('.log-question').forEach(el=>{const i=+el.dataset.question,q=run.game.questions[i],r=run.results[i];function reveal(filter=''){const n=normalize(filter);const groups=run.game.categories.slice().sort((a,b)=>b.points-a.points).map(cat=>{const list=q.answers.filter(a=>a.category===cat.id&&[a.text,...a.aliases].some(s=>normalize(s).includes(n))).sort((a,b)=>a.text.localeCompare(b.text));if(!list.length)return '';return `<section class="reveal-category" style="--tier:${cat.color}"><h3><span>${esc(cat.name)} (${list.length})</span><span>${cat.points} pts</span></h3>${list.map(a=>`<div class="reveal-answer ${r.answer===a.text?'mine':''}"><span>${esc(a.text)}</span>${r.answer===a.text?'<small>YOUR ANSWER ✓</small>':''}</div>`).join('')}</section>`}).join('');el.querySelector('.answer-scroll').innerHTML=groups||'<p>No matching answers.</p>'}el.addEventListener('toggle',()=>{if(el.open&&!el.dataset.loaded){reveal();el.dataset.loaded='true'}});el.querySelector('input').oninput=e=>reveal(e.target.value)});
 $('#replay').onclick=()=>start(run.unlimited);$('#back').onclick=home;const txt=()=>`DEEP DIVE — ${run.game.title}\n${run.total*10} m • ${run.total}/${max} points\n`+run.results.map((r,i)=>`${i+1}. ${r.answer?'◆':'◇'} ${r.points} pts${r.category?' · '+category(r.category,run.game).name:''}`).join('\n');$('#saveResults').onclick=()=>download(txt(),slug()+'-results.txt','text/plain');$('#copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Results copied.')}catch{dialog(`<h2>COPY YOUR RESULTS</h2><textarea id="copyText" rows="12" readonly>${esc(txt())}</textarea><p>Press Ctrl+C (or Cmd+C).</p><button id="copyDone">DONE</button>`);$('#copyText').select();$('#copyDone').onclick=closeDialog}}}
 $('#homeBtn').onclick=()=>{if(screen==='play'&&!confirm('Leave this dive? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent, offline custom-game player inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
