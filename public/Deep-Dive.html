@@ -29,24 +29,42 @@ button.begin:hover { background:#bbffed; }
 .air i { height:12px; width:7px; border:1px solid #73b0c5; border-radius:4px 4px 2px 2px; opacity:.55; }
 .air i.full { background:#87f5e2; border-color:#b7fbee; box-shadow:0 0 7px #75f3e190; opacity:1; }
 .air b { font-weight:normal; padding-left:3px; }
-.crew-panel { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center; margin:4px auto 12px; color:#b7dae5; }
-.crew-panel small { font-size:15px; }
-.crew-panel span { white-space:nowrap; border:1px solid #4b6b8188; border-radius:7px; padding:3px 9px; background:#071e2fe8; color:var(--crew-color); }
-.crew-reveal { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px auto 2px; }
-.crew-reveal div { padding:12px 8px; display:grid; gap:4px; text-align:center; border:1px solid #4b6b8188; border-radius:10px; background:#0b2235f2; color:#e5f9ff; overflow-wrap:anywhere; }
-.crew-reveal strong { color:#7cf2ce; }
-.crew-standings { list-style:none; padding:0; margin:16px auto; max-width:380px; }
-.crew-standings li { display:flex; justify-content:space-between; gap:12px; background:#102d41; border-radius:8px; margin:6px 0; padding:8px 13px; }
+.rally { width:min(100%,640px); margin:clamp(12px,6vh,55px) auto 28px; }
+.rally-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px 12px; flex-wrap:wrap; margin-bottom:14px; }
+.rally-heading h1 { margin:0; font-size:clamp(32px,7vw,52px); color:#eafff9; }
+.rally-heading span { color:#c9e6ef; }
+.rally-seats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:12px; }
+.rally-seat { display:grid; gap:4px; text-align:center; padding:8px 3px; background:#0a2034e8; border:1px solid #6393a774; border-radius:8px; font-size:20px; }
+.rally-seat b { color:var(--rival); font-weight:normal; }
+.rally-seat span { color:#ffd19c; font-size:18px; white-space:nowrap; }
+.rally-seat.out { opacity:.55; }
+.rally-seat[aria-current=true] { border:1px solid var(--rival); box-shadow:0 0 15px #67d7ed52; }
+.rally-seat progress { width:73%; height:5px; justify-self:center; accent-color:var(--rival); }
+.rally-stage { text-align:center; padding:16px; background:radial-gradient(ellipse at 50% 24%,#10455b,#091a2c 67%); border:1px solid #6e9eb17d; border-radius:14px; }
+.rally-stage h2 { font-size:clamp(25px,5.7vw,37px); margin:8px auto 3px; color:#e9faff; }
+#rallyTurn { color:#a7ffe5; font-size:22px; }
+.rally-lantern { --pressure:0; width:45px; height:48px; margin:4px auto 12px; position:relative; border:2px solid #b9f9e6; border-radius:39% 39% 45% 45%; background:radial-gradient(circle at 44% 40%,#e9ffe6,#5fe5c7 53%,#247fa7); box-shadow:0 0 22px 5px #6af8cf70; transform:scale(calc(1 + var(--pressure)*.22)); }
+.rally-lantern::before,.rally-lantern::after { content:''; position:absolute; background:#44758a; border:1px solid #c7eef4; left:7px; right:7px; height:5px; border-radius:4px; top:-4px; }
+.rally-lantern::after { top:auto; bottom:-3px; }
+.rally-lantern.warning,.rally-lantern.burst { background:radial-gradient(circle,#fff3ab,#ec9f51 53%,#a74456); box-shadow:0 0 32px 6px #ffa96670; }
+.rally-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:12px; }
+.rally-form input { width:100%; min-width:0; }
+#rallyFeedback { margin:8px 0; color:#ffe0a5; min-height:1.2em; }
+.rally-used { margin-top:8px; padding:10px 12px; background:#091c2ff0; border:1px solid #6393a774; border-radius:10px; }
+.rally-used h3 { margin:0 0 6px; font-size:20px; }
+.rally-used ul { display:flex; flex-wrap:wrap; gap:5px; list-style:none; padding:0; margin:0; max-height:145px; overflow:auto; }
+.rally-used li { padding:4px 8px; border:1px solid #547f91; border-radius:5px; color:#e1f5fe; overflow-wrap:anywhere; }
+.rally-used small { color:#9ecbd8; }
+.rally-actions { margin-top:16px; }
 .daily-best { color:#a4f8dc; }
 #scanlines { opacity:.075; }
 #ocean { image-rendering:auto; }
-.play .rounds,.crew-panel small { text-shadow:0 1px 3px #041525,0 1px 6px #041525; color:#dcf6ff; }
+.play .rounds { text-shadow:0 1px 3px #041525,0 1px 6px #041525; color:#dcf6ff; }
 .hud .hud-box { border-radius:9px; }
 body[data-screen=home] .desc { text-wrap:balance; }
 @media (max-width:480px) {
   .mode-grid { gap:8px; }
   .mode-card { padding:8px 10px; }
-  .crew-reveal div { padding:8px 4px; }
 }
 </style></head><body data-screen="home"><canvas id="ocean" aria-hidden="true"></canvas><div id="scanlines" aria-hidden="true"></div><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),clone=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -427,6 +445,7 @@ function closeDialog(){$('#modal').close()}
 function home() {
   stop();
   if (run && run.phase !== 'done') run.phase = 'abandoned';
+  rally = null;
   setScreen('home');
   targetDepth = 0;
   const day = diveDay();
@@ -441,7 +460,7 @@ function home() {
       <p class="mode-detail">3 lives · Fresh deck each day · Harder prompts at depth</p>
       <div class="mode-grid">
         <button class="mode-card" id="daily"><strong>Daily Dive</strong><small>${esc(date)} · 7 questions${best ? ' · Best '+best+' pts' : ''}</small></button>
-        <button class="mode-card" id="party"><strong>Reef Rally</strong><small>5 rounds · 3 AI rivals</small></button>
+        <button class="mode-card" id="party"><strong>Reef Rally</strong><small>Pass the lantern · 3 AI rivals</small></button>
         <button class="mode-card" id="practice"><strong>Practice</strong><small>Unlimited lives · See examples after each round</small></button>
       </div>
       <details class="workshop-menu"><summary>Custom games</summary>
@@ -452,7 +471,7 @@ function home() {
     </div></section>`;
   $('#start').onclick=()=>start('unlimited');
   $('#daily').onclick=()=>start('daily');
-  $('#party').onclick=()=>start('party');
+  $('#party').onclick=startRally;
   $('#practice').onclick=()=>start('practice');
   $('#classic').onclick=()=>start();
   $('#edit').onclick=()=>editor(false);
@@ -469,7 +488,7 @@ function help() {
     <p><b>Unlimited</b> starts with three air tanks. Skipping or running out of time without an accepted answer costs one. Invalid guesses can be retried while there’s time. After a rejected guess you can use one Freebie per run for 10 points.</p>
     <p><b>Practice</b> lets you keep going after any number of skips or timeouts. Each round shows a few possible answers so you can see what scores well.</p>
     <p><b>Daily Dive</b> gives everyone the same seven prompts. Daily and Unlimited decks refresh at midnight Central.</p>
-    <p><b>Reef Rally</b> pits you against three computer rivals. Play five rounds and get 15 bonus points whenever nobody else gives your answer. Rarity points still count when guesses overlap.</p>
+    <p><b>Reef Rally</b> is a turn-based game against three computer rivals. Give a valid answer no one has used in the category to pass the lantern. Its hidden clock carries across turns. If it bursts on you, you lose a life. Rarer answers charge an extra life. The last diver standing wins.</p>
     <p><b>Custom games</b> lets you play, edit or export a standalone question pack.</p>
     <p><small>Rarity is estimated. When online, the game can check guesses outside its answer bank with AI.</small></p>
     <button id="helpDone" class="primary">GOT IT</button>`);
@@ -608,6 +627,18 @@ function useFreebie() {
   finish({text:answer.text, category:FREEBIE.id}, answer.text);
 }
 
+async function fetchJudgment(question, answer, timeout = 6500) {
+  const anchors = Object.fromEntries(Object.entries(AI_CATEGORY).map(([rarity,tier]) => [
+    rarity,question.answers.find(item => item.category === tier)?.text ?? null
+  ]));
+  const response = await fetch('/api/check-answer',{
+    method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt:question.prompt,answer,anchors}), signal:AbortSignal.timeout(timeout)
+  });
+  if (!response.ok) throw new Error('Answer check failed');
+  return response.json();
+}
+
 async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
   const current = run;
   if (!fromSuggestion) current.remaining = Math.max(0, current.deadline - performance.now());
@@ -627,26 +658,7 @@ async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
   $('#answerError').textContent = 'Checking your answer with AI…';
   try {
     const question = current.game.questions[current.index];
-    const anchors = Object.fromEntries(Object.entries(AI_CATEGORY).map(([rarity, tier]) => [
-      rarity, question.answers.find(answer => answer.category === tier)?.text ?? null
-    ]));
-    const response = await fetch('/api/check-answer', {
-      method:'POST',
-      credentials:'omit',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        prompt:question.prompt,
-        answer:raw,
-        anchors
-      }),
-      signal:AbortSignal.timeout(6500)
-    });
-    if (run !== current || current.phase !== 'checking') return;
-    if (!response.ok) {
-      retryUnmatchedGuess(current, raw, unavailable, lastChance);
-      return;
-    }
-    const judgment = await response.json();
+    const judgment = await fetchJudgment(question,raw);
     if (run !== current || current.phase !== 'checking') return;
     const category = AI_CATEGORY[judgment.rarity];
     if (judgment.fits === true && Object.hasOwn(AI_CATEGORY, judgment.rarity)) {
@@ -663,100 +675,259 @@ async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
 }
 
 function oneOff(a,b){a=Array.from(a);b=Array.from(b);if(Math.abs(a.length-b.length)>1)return false;if(a.length===b.length){const dif=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])dif.push(i);return dif.length===1||(dif.length===2&&dif[1]===dif[0]+1&&a[dif[0]]===b[dif[1]]&&a[dif[1]]===b[dif[0]])}if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,miss=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{miss++;j++;if(miss>1)return false}}return true}
-const PARTY_CREW = [
-  {name:'Scout', color:'#6cdfff'},
-  {name:'Drift', color:'#ffd295'},
-  {name:'Glint', color:'#e8adff'}
+const RALLY_PLAYERS = [
+  {name:'You', color:'#a3ffe0'},
+  {name:'Scout', color:'#6cdfff', approach:1},
+  {name:'Drift', color:'#ffd295', approach:2},
+  {name:'Glint', color:'#e8adff', approach:3}
 ];
+const RALLY_HEARTS = 2;
+const RALLY_CHARGE = 100;
+const RALLY_GRACE_MS = 8000;
+let rally;
 
-function selectPartyRounds() {
-  const groups = Object.fromEntries(Object.keys(QUESTION_GROUPS).map(difficulty => [
-    difficulty,shuffle(questionBank.filter(q => q.difficulty === difficulty))
-  ]));
-  return ['easy','easy','medium','medium','challenge'].map(difficulty => groups[difficulty].pop());
+function startRally() {
+  stop();
+  const current = {
+    players:RALLY_PLAYERS.map(player => ({...player, hearts:RALLY_HEARTS, charge:0})),
+    round:0, holder:0, passes:0, deck:[], used:new Set(), source:'local'
+  };
+  rally = current;
+  setScreen('party');
+  targetDepth = 550;
+  nextRallyCategory(current);
 }
 
-function botOptions(question) {
-  return UNLIMITED_CATEGORIES.slice(0,6).map(tier => {
-    const tierAnswers = question.answers.filter(a => a.category === tier.id);
-    const answer = tierAnswers[Math.floor(Math.random() * tierAnswers.length)];
-    return answer || question.answers[0];
-  });
+function refillRallyDeck(current) {
+  const pool = shuffle(questionBank.filter(q => q.answers.length >= 10 && !current.used.has(q)));
+  if (pool.length < 5) {
+    current.used.clear();
+    pool.push(...shuffle(questionBank.filter(q => q.answers.length >= 10 && q !== current.card?.question && !pool.includes(q))));
+  }
+  const cards = pool.slice(0,5).map(question => ({
+    question,
+    options:UNLIMITED_CATEGORIES.slice(0,6).map(tier => {
+      const options = question.answers.filter(answer => answer.category === tier.id);
+      return options[Math.floor(Math.random()*options.length)] || question.answers[0];
+    })
+  }));
+  current.deck = cards.slice();
+  if (/^https?:$/.test(location.protocol) && navigator.onLine) prepareRallyBots(current,cards);
 }
 
-function defaultCrewChoices() {
-  const styles = [[0,1,1,2,3],[0,1,2,2,3,4],[1,1,2,3,3,4,5]];
-  return Array.from({length:5}, () => styles.map(style => style[Math.floor(Math.random() * style.length)]));
-}
-
-async function loadCrew(current) {
-  const party = current.party;
-  if (!/^https?:$/.test(location.protocol) || !navigator.onLine) return;
+async function prepareRallyBots(current, cards) {
   try {
     const response = await fetch('/api/party-players', {
       method:'POST', credentials:'omit', signal:AbortSignal.timeout(6000),
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        rounds:party.options.map((options,index) => ({
-          prompt:current.game.questions[index].prompt,
-          options:options.map(a => a.text)
-        }))
-      })
+      body:JSON.stringify({rounds:cards.map(({question,options}) => ({
+        prompt:question.prompt, options:options.map(answer => answer.text)
+      }))})
     });
     if (!response.ok) return;
     const {choices} = await response.json();
-    if (run !== current || current.phase === 'abandoned' || current.phase === 'done' ||
-        !Array.isArray(choices) || choices.length !== 5 ||
-        !choices.every(row => Array.isArray(row) && row.length === 3 &&
-          row.every(choice => Number.isInteger(choice) && choice >= 0 && choice < 6))) return;
-    // Previously revealed answers stay locked even if the model was slow.
-    for (let index = current.results.length; index < choices.length; index++) party.choices[index] = choices[index];
-    party.source = 'AI';
-    const label = $('#crewSource');
-    if (label) label.textContent = 'AI CREW';
+    if (!Array.isArray(choices) || choices.length !== cards.length || !choices.every(row =>
+      Array.isArray(row) && row.length === RALLY_PLAYERS.length-1 &&
+      row.every(choice => Number.isInteger(choice) && choice >= 0 && choice < 6)
+    )) return;
+    cards.forEach((card,index) => {card.choices = choices[index]});
+    current.source = 'AI';
+    if (screen === 'party' && rally === current && $('#rallyCrew')) $('#rallyCrew').textContent = 'AI rivals';
   } catch {
-    // Local competitors keep the round playable when the service is unavailable.
+    // Local bots can finish the match when the AI service is unreachable.
   }
 }
 
-function settleParty(answer) {
-  const {party,index,game} = run;
-  const picks = party.choices[index].map(choice => party.options[index][choice]);
-  const entries = [answer,...picks];
-  const counts = new Map();
-  const identities = entries.map(entry => {
-    if (!entry) return null;
-    const builtIn = game.questions[index].answers.find(a => matchesAnswer(normalizeGuess(entry.text),a));
-    return [...answerForms(builtIn?.text || entry.text)].at(-1);
-  });
-  for (const key of identities) if (key) counts.set(key,(counts.get(key) || 0) + 1);
-  const bonuses = identities.map(key => key && counts.get(key) === 1 ? 15 : 0);
-  party.last = picks.map((pick,i) => {
-    const points = pointsOf(pick,game) + bonuses[i+1];
-    party.scores[i] += points;
-    return {name:PARTY_CREW[i].name, answer:pick.text, points, bonus:bonuses[i+1]};
-  });
-  return bonuses[0];
+function nextRallyCategory(current) {
+  if (!current.deck.length) refillRallyDeck(current);
+  current.card = current.deck.shift();
+  current.used.add(current.card.question);
+  current.round++;
+  current.answers = [];
+  current.deadline = performance.now() + 17000 + Math.random()*14000;
+  showRallyTurn(current);
 }
 
-function crewScores() {
-  if (!run.party) return '';
-  return `<div class="crew-panel"><small id="crewSource">${run.party.source === 'AI' ? 'AI CREW' : 'LOCAL CREW'}</small>${PARTY_CREW.map((bot,i) =>
-    `<span style="--crew-color:${bot.color}">${bot.name} <b>${run.party.scores[i]}</b></span>`).join('')}</div>`;
+function nextRallyPlayer(current) {
+  let seat = current.holder;
+  do {
+    seat = (seat+1) % current.players.length;
+  } while (!current.players[seat].hearts);
+  return seat;
 }
 
-function crewRound() {
-  if (!run.party) return '';
-  return `<div class="crew-reveal" aria-label="Opponent answers">${run.party.last.map(bot =>
-    `<div><b>${bot.name}</b><span>${esc(bot.answer)}</span><strong>+${bot.points}</strong></div>`).join('')}</div>`;
+function rallySeats(current) {
+  return `<div class="rally-seats" aria-label="Divers">${current.players.map((player,index) => `
+    <div class="rally-seat ${player.hearts ? '' : 'out'}" ${current.phase === 'turn' && current.holder === index ? 'aria-current="true"' : ''} style="--rival:${player.color}">
+      <b>${player.name}</b>
+      <span aria-label="${player.hearts} lives">${'♥'.repeat(player.hearts)}${'♡'.repeat(RALLY_HEARTS-player.hearts)}</span>
+      ${player.hearts ? `<progress value="${player.charge}" max="${RALLY_CHARGE}" aria-label="${player.name} extra life progress"></progress>` : '<small>Out</small>'}
+    </div>`).join('')}</div>`;
 }
 
-function partyStandings() {
-  const scores = [{name:'You',points:run.total}, ...PARTY_CREW.map((bot,i) => ({
-    name:bot.name,points:run.party.scores[i]
-  }))].sort((a,b) => b.points - a.points);
-  return `<ol class="crew-standings">${scores.map((entry,i) =>
-    `<li><b>${scores.findIndex(s => s.points === entry.points)+1} · ${entry.name}</b><span>${entry.points} pts</span></li>`).join('')}</ol>`;
+function rallyAnswers(current) {
+  if (!current.answers.length) return '';
+  return `<div class="rally-used"><h3>Already used</h3><ul>${current.answers.map(entry =>
+    `<li><small>${current.players[entry.player].name}</small> ${esc(entry.answer.text)}</li>`).join('')}</ul></div>`;
+}
+
+function showRallyTurn(current) {
+  stop();
+  current.phase = 'turn';
+  const turn = current.turn = {};
+  const yours = current.holder === 0;
+  const holder = current.players[current.holder];
+  app.innerHTML = `<section class="rally">
+    <div class="rally-heading"><h1>Reef Rally</h1><span>Category ${current.round} · <span id="rallyCrew">${current.source === 'AI' ? 'AI rivals' : 'Computer rivals'}</span></span></div>
+    ${rallySeats(current)}
+    <div class="rally-stage">
+      <div class="rally-lantern" id="rallyLight" aria-hidden="true"></div>
+      <div id="rallyTurn" role="status">${yours ? 'Your turn' : holder.name+' is thinking…'}</div>
+      <h2>${esc(current.card.question.prompt)}</h2>
+    </div>
+    <form id="rallyForm" class="rally-form">
+      <input id="rallyGuess" maxlength="150" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="${yours ? 'Name something that fits…' : 'Wait for your turn'}" ${yours ? '' : 'disabled'}>
+      <button id="rallySend" class="primary" type="submit" ${yours ? '' : 'disabled'}>PASS →</button>
+    </form>
+    <p id="rallyFeedback" role="status">${esc(current.notice || '')}</p>
+    ${rallyAnswers(current)}
+  </section>`;
+  current.notice = '';
+  $('#rallyForm').onsubmit = event => {
+    event.preventDefault();
+    submitRallyAnswer(current,turn);
+  };
+  if (yours && matchMedia('(pointer:fine)').matches) $('#rallyGuess').focus();
+  const tick = () => {
+    const left = current.deadline - performance.now();
+    if (left <= 0) {
+      rallyBurst(current);
+      return;
+    }
+    $('#rallyLight').style.setProperty('--pressure', Math.max(0,1-left/12000));
+    $('#rallyLight').classList.toggle('warning',left < 5000);
+  };
+  timer = setInterval(tick,100);
+  tick();
+  if (!yours && current.phase === 'turn') {
+    const pause = 800 + Math.random()*2600 + Math.min(current.answers.length,9)*310;
+    readTimer = setTimeout(() => playRallyBot(current),pause);
+  }
+}
+
+function rallyAnswerMatches(answer, forms) {
+  return [answer.text,...answer.aliases].some(text =>
+    [...answerForms(text)].some(form => forms.has(form))
+  );
+}
+
+function rallyHasAnswer(current, forms) {
+  return current.answers.some(entry => rallyAnswerMatches(entry.answer,forms));
+}
+
+async function submitRallyAnswer(current, turn) {
+  if (rally !== current || screen !== 'party' || current.phase !== 'turn' ||
+      current.turn !== turn || current.holder !== 0 || turn.checking) return;
+  if (performance.now() >= current.deadline) return rallyBurst(current);
+  const input = $('#rallyGuess');
+  const raw = input.value.trim();
+  if (!raw) return;
+  const question = current.card.question;
+  const forms = answerForms(raw);
+  if (rallyHasAnswer(current,forms)) {
+    $('#rallyFeedback').textContent = 'Already used for this category. Try a different answer.';
+    input.select();
+    return;
+  }
+  const known = question.answers.find(answer => rallyAnswerMatches(answer,forms));
+  if (known) return passRallyLantern(current,known);
+  turn.checking = true;
+  $('#rallySend').disabled = true;
+  $('#rallyFeedback').textContent = 'Checking that answer…';
+  let verdict;
+  try {
+    verdict = await fetchJudgment(question,raw,4200);
+  } catch {
+    // A failed check leaves the remainder of the turn available.
+  }
+  if (rally !== current || screen !== 'party' || current.phase !== 'turn' || current.turn !== turn) return;
+  if (performance.now() >= current.deadline) return rallyBurst(current);
+  turn.checking = false;
+  $('#rallySend').disabled = false;
+  if (verdict?.fits === true && Object.hasOwn(AI_CATEGORY,verdict.rarity)) {
+    passRallyLantern(current,{text:raw,aliases:[],category:AI_CATEGORY[verdict.rarity]});
+    return;
+  }
+  $('#rallyFeedback').textContent = verdict?.fits === false ?
+    'That doesn’t fit the category. Try again.' : 'Couldn’t check that answer. Try another.';
+  input.select();
+}
+
+function playRallyBot(current) {
+  if (performance.now() >= current.deadline) return rallyBurst(current);
+  const {card,holder} = current;
+  const bot = current.players[holder];
+  const choices = card.question.answers.filter(answer => !rallyHasAnswer(current,answerForms(answer.text)));
+  if (!choices.length || Math.random() < .065 + current.answers.length*.045) return;
+  const preferred = card.options[card.choices?.[holder-1]];
+  if (preferred && choices.includes(preferred)) return passRallyLantern(current,preferred);
+  const ranked = shuffle(choices).map(answer => ({
+    answer, distance:Math.abs(UNLIMITED_CATEGORIES.findIndex(tier => tier.id === answer.category)-bot.approach) + Math.random()*1.8
+  })).sort((a,b) => a.distance - b.distance);
+  passRallyLantern(current,ranked[0].answer);
+}
+
+function passRallyLantern(current, answer) {
+  const player = current.players[current.holder];
+  const rarity = UNLIMITED_CATEGORIES.find(tier => tier.id === answer.category);
+  const gained = Math.max(0,Math.floor((rarity.points-10)/2));
+  player.charge = Math.min(RALLY_CHARGE,player.charge+gained);
+  const recovered = player.charge === RALLY_CHARGE && player.hearts < RALLY_HEARTS;
+  if (recovered) {
+    player.hearts++;
+    player.charge = 0;
+  }
+  current.answers.push({answer,player:current.holder});
+  current.passes++;
+  current.notice = recovered ? `${player.name === 'You' ? 'You recovered' : player.name+' recovered'} a life.` : '';
+  current.deadline = Math.max(current.deadline,performance.now()+RALLY_GRACE_MS);
+  current.holder = nextRallyPlayer(current);
+  tone(490,.13,0,'sine',.05,790);
+  showRallyTurn(current);
+}
+
+function rallyBurst(current) {
+  if (current.phase !== 'turn') return;
+  stop();
+  current.phase = 'burst';
+  const player = current.players[current.holder];
+  player.hearts--;
+  const survivors = current.players.filter(diver => diver.hearts);
+  const finished = !current.players[0].hearts || survivors.length === 1;
+  tone(180,.35,0,'triangle',.06,55);
+  const turnsText = `${current.passes} passes across ${current.round} ${current.round === 1 ? 'category' : 'categories'}`;
+  let heading = current.holder === 0 ? 'You lost a life' : `${player.name} lost a life`;
+  if (finished) heading = current.players[0].hearts ? 'You won Reef Rally' : 'You’re out';
+  app.innerHTML = `<section class="rally rally-end">
+    <div class="rally-heading"><h1>Reef Rally</h1><span>${finished ? turnsText : 'Category '+current.round}</span></div>
+    ${rallySeats(current)}
+    <div class="rally-stage">
+      <div class="rally-lantern burst" aria-hidden="true"></div>
+      <h2>${heading}</h2>
+      ${finished ? '' : `<p>${esc(current.card.question.prompt)}</p>`}
+    </div>
+    ${rallyAnswers(current)}
+    <div class="row rally-actions">
+      <button id="rallyNext" class="primary">${finished ? 'PLAY AGAIN' : 'NEXT CATEGORY ↓'}</button>
+      <button id="rallyHome">BACK TO SURFACE</button>
+    </div>
+  </section>`;
+  $('#rallyNext').onclick = () => {
+    if (finished) return startRally();
+    current.holder = nextRallyPlayer(current);
+    nextRallyCategory(current);
+  };
+  $('#rallyHome').onclick = home;
 }
 
 function dailyBest(day, score) {
@@ -810,7 +981,7 @@ function hud() {
     <div class="hud-box"><div class="hud-label">DEPTH</div><div class="depth" id="depth">${(run.total*10).toLocaleString()}m</div></div>
     <div class="rounds"><div class="round-blocks">${Array.from({length:run.endless?0:Math.min(n,30)},(_,i)=>`<i class="${i<run.index?'done':i===run.index?'active':''}"></i>`).join('')}</div>${roundLabel()}${tanks}</div>
     <div class="hud-box"><div class="hud-label">SCORE</div><div class="score" id="score">${run.total.toLocaleString()}</div></div>
-  </div>${crewScores()}`;
+  </div>`;
 }
 
 function start(mode = 'classic') {
@@ -819,15 +990,12 @@ function start(mode = 'classic') {
   const unlimited = mode === 'unlimited';
   const game = mode === 'classic' ? pack : {
     ...DEMO,
-    title:{unlimited:'Unlimited Descent',practice:'Practice',daily:'Daily Dive',party:'Reef Rally'}[mode],
+    title:{unlimited:'Unlimited Descent',practice:'Practice',daily:'Daily Dive'}[mode],
     categories:UNLIMITED_CATEGORIES,
-    questions:mode === 'daily' ? dailyQuestions(day) : mode === 'party' ? selectPartyRounds() : []
+    questions:mode === 'daily' ? dailyQuestions(day) : []
   };
-  const party = mode === 'party' ? {
-    options:game.questions.map(botOptions), choices:defaultCrewChoices(), scores:[0,0,0], source:'local'
-  } : null;
   const endless = unlimited || mode === 'practice';
-  run={game,mode,day,unlimited,endless,party,index:0,total:0,results:[],phase:'reading',attempts:0,
+  run={game,mode,day,unlimited,endless,index:0,total:0,results:[],phase:'reading',attempts:0,
     freebieAvailable:unlimited,lives:unlimited ? 3 : null,deck:unlimited ? makeUnlimitedDeck(day) : null,previousPrompts:[]};
   if (unlimited) {
     try {
@@ -858,7 +1026,6 @@ function start(mode = 'classic') {
     run.practiceDeck = [];
     game.questions.push(drawPracticeQuestion(run));
   }
-  if (party) loadCrew(run);
   targetDepth=0;
   setScreen('play');
   splash();
@@ -877,8 +1044,7 @@ function finish(answer, raw, corrected=false) {
   stop();
   run.phase = 'result';
   const cat = answer ? category(answer.category,run.game) : null;
-  const soloBonus = run.party ? settleParty(answer) : 0;
-  const points = (cat?.points || 0) + soloBonus;
+  const points = cat?.points || 0;
   if (run.unlimited && !answer) run.lives--;
   const noAir = run.unlimited && run.lives === 0;
   const finished = noAir || (!run.endless && run.index + 1 === run.game.questions.length);
@@ -887,15 +1053,13 @@ function finish(answer, raw, corrected=false) {
   descentPulse = 1;
   run.results.push({
     prompt:run.game.questions[run.index].prompt,raw,answer:answer?.text || null,
-    category:cat?.id || null,points,corrected,attempts:run.attempts,
-    crew:run.party?.last
+    category:cat?.id || null,points,corrected,attempts:run.attempts
   });
   if (answer) {chime(points);splash()} else tone(110,.45,0,'triangle');
   const note = noAir ? 'You used your last air tank.' :
     run.unlimited && !answer ? 'One air tank lost.' :
     corrected ? 'Typo corrected. Answer locked.' :
     cat?.id === FREEBIE.id ? 'Freebie used. Down we go.' :
-    soloBonus ? '+15 for an answer nobody else gave.' :
     answer && run.mode !== 'classic' ? TIER_HINTS[cat?.id] :
     answer ? 'Answer locked.' : 'No points this round.';
   app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}
@@ -904,7 +1068,7 @@ function finish(answer, raw, corrected=false) {
       <div class="locked-answer">${answer ? '“'+esc(answer.text)+'”' : esc(raw)}</div>
       <div class="gain">${answer ? '+'+points+' PTS · SINK '+(points*10).toLocaleString()+'m' : 'NO DESCENT THIS ROUND'}</div>
       <p>${esc(note || '')}</p>
-    </div>${crewRound()}${run.mode === 'practice' ? practiceReview(run.game.questions[run.index],answer) : ''}
+    </div>${run.mode === 'practice' ? practiceReview(run.game.questions[run.index],answer) : ''}
     <div class="descend-action">
       <button id="next" class="primary">${finished ? 'VIEW RESULTS ↑' : 'DESCEND ↓'}</button>
       ${run.endless && !finished ? '<button id="surface">SURFACE &amp; VIEW RESULTS ↑</button>' : ''}
@@ -927,10 +1091,10 @@ function finish(answer, raw, corrected=false) {
   if ($('#surface')) $('#surface').onclick = results;
   $('#next').focus();
 }
-function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const best=run.mode==='daily'?dailyBest(run.day,run.total):0;const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game)))+(run.party?15:0),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p>${run.party ? partyStandings() : run.mode==='daily' ? `<p class="daily-best">Best today: ${best} points</p>` : ''}<div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore built-in answers ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
+function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const best=run.mode==='daily'?dailyBest(run.day,run.total):0;const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game))),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p>${run.mode==='daily' ? `<p class="daily-best">Best today: ${best} points</p>` : ''}<div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore built-in answers ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
 app.querySelectorAll('.log-question').forEach(el=>{const i=+el.dataset.question,q=run.game.questions[i],r=run.results[i];function reveal(filter=''){const n=normalize(filter);const groups=run.game.categories.slice().sort((a,b)=>b.points-a.points).map(cat=>{const list=q.answers.filter(a=>a.category===cat.id&&[a.text,...a.aliases].some(s=>normalize(s).includes(n))).sort((a,b)=>a.text.localeCompare(b.text));if(!list.length)return '';return `<section class="reveal-category" style="--tier:${cat.color}"><h3><span>${esc(cat.name)} (${list.length})</span><span>${cat.points} pts</span></h3>${list.map(a=>`<div class="reveal-answer ${r.answer===a.text?'mine':''}"><span>${esc(a.text)}</span>${r.answer===a.text?'<small>YOUR ANSWER ✓</small>':''}</div>`).join('')}</section>`}).join('');el.querySelector('.answer-scroll').innerHTML=groups||'<p>No matching answers.</p>'}el.addEventListener('toggle',()=>{if(el.open&&!el.dataset.loaded){reveal();el.dataset.loaded='true'}});el.querySelector('input').oninput=e=>reveal(e.target.value)});
 $('#replay').onclick=()=>start(run.mode);$('#back').onclick=home;const txt=()=>`DEEP DIVE — ${run.game.title}\n${run.total*10} m • ${run.total}/${max} points\n`+run.results.map((r,i)=>`${i+1}. ${r.answer?'◆':'◇'} ${r.points} pts${r.category?' · '+category(r.category,run.game).name:''}`).join('\n');$('#saveResults').onclick=()=>download(txt(),slug()+'-results.txt','text/plain');$('#copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Results copied.')}catch{dialog(`<h2>COPY YOUR RESULTS</h2><textarea id="copyText" rows="12" readonly>${esc(txt())}</textarea><p>Press Ctrl+C (or Cmd+C).</p><button id="copyDone">DONE</button>`);$('#copyText').select();$('#copyDone').onclick=closeDialog}}}
-$('#homeBtn').onclick=()=>{if(screen==='play'&&!confirm('Leave this dive? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
+$('#homeBtn').onclick=()=>{if((screen==='play'||(screen==='party'&&rally?.phase==='turn'))&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
 // Pixel ocean renderer. Its artwork is embedded so it also works offline.
 const canvas=$('#ocean'),c=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w=0,h=0,last=0,sceneTime=0,surfaceY=0;const bubbles=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.016+.005,r:Math.random()<.7?1:2})),fish=Array.from({length:25},()=>({x:Math.random(),y:Math.random()*1500,s:Math.random()*.014+.009,size:Math.floor(Math.random()*3)+2,dir:Math.random()<.5?-1:1}));
