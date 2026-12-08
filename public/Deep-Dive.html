@@ -3,6 +3,7 @@
 @media(max-width:760px){.shell{padding:16px 18px 25px}.brand{font-size:16px;letter-spacing:1px}header button{font-size:17px;padding:7px 10px;min-height:35px}.masthead h1{font-size:72px;letter-spacing:4px}.masthead .subtitle{font-size:23px;letter-spacing:3px}.masthead .desc{font-size:18px}.launch-pad{padding-top:150px}.launch-tools{gap:5px}.launch-tools button{font-size:17px;padding:9px 5px}.editor-grid{grid-template-columns:1fr}.editor aside{position:static}.panel{padding:18px}.answer-row{grid-template-columns:1fr 1fr 135px 30px;gap:5px}.answer-row input,.answer-row select{font-size:12px;padding:8px}.category-row{grid-template-columns:36px 1fr 80px 30px;gap:7px}.hud{grid-template-columns:110px 1fr 110px;gap:8px}.hud-box{padding:10px 13px}.hud-label{font-size:12px;letter-spacing:2px}.depth,.score{font-size:30px}.rounds{font-size:11px;letter-spacing:1px}.round-blocks{gap:3px}.round-blocks i{width:9px;height:10px}.question-card{margin-top:40px}.prompt{font-size:31px}.dive-stage{min-height:calc(100svh - 105px)}.input-row{grid-template-columns:44px minmax(0,1fr) 70px;gap:8px}.clock{width:40px;height:40px;font-size:23px}.answer-input{font-size:24px}.progress{margin-left:52px;margin-right:78px}.log-question summary{padding:14px 12px;gap:8px;grid-template-columns:25px 1fr auto}.log-score{font-size:23px}.log-score small{max-width:105px}.pixel-panel{padding:23px}.results .panel{padding:20px}}
 @media(max-width:520px){.answer-row{grid-template-columns:1fr 32px}.answer-row input[data-k=text]{grid-column:1}.answer-row input[data-k=aliases]{grid-column:1}.answer-row select{grid-column:1}.answer-row button{grid-column:2;grid-row:1 / 4}.answer-head{display:none}.answer-row{padding:12px 0;border-bottom:1px solid #354963}.masthead h1{font-size:60px}.category-manager{padding:16px}.category-row{grid-template-columns:32px 1fr 65px 28px}.category-row input{padding:7px}.big-depth{font-size:65px}.hud-label{font-size:11px;letter-spacing:1px}.prompt{font-size:28px}.below-input small{font-size:14px}.launch-pad{padding-top:110px}.home{min-height:calc(100svh - 110px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#scanlines{opacity:.25}}
 .freebie-action{text-align:center}.freebie-action button{border-color:#bdb3ff;color:#e2d9ff}
+.prompt-difficulty{display:inline-block;font-size:17px;letter-spacing:1px;margin-bottom:12px;color:#a1f1d7}.prompt-difficulty[data-difficulty=medium]{color:#ffd18b}.prompt-difficulty[data-difficulty=challenge]{color:#ffc0e4}
 </style></head><body data-screen="home"><canvas id="ocean" aria-hidden="true"></canvas><div id="scanlines" aria-hidden="true"></div><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),clone=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEFAULT_CATEGORIES=[{id:'plankton',name:'Common',points:10,color:'#afbdcb'},{id:'too-clever',name:'Unexpected',points:15,color:'#ffb16b'},{id:'schooler',name:'Uncommon',points:30,color:'#79cfdf'},{id:'rare',name:'Rare',points:60,color:'#6af0bb'},{id:'deep-cut',name:'Obscure',points:85,color:'#c49aff'},{id:'krillion',name:'Exceptional',points:100,color:'#ff5896'}];
@@ -60,7 +61,6 @@ const SCENES = [
   ['a library', 'Books/Book|Shelves/Shelf|Librarian|Computer|Desk|Chair|Bookmark|Book cart|Library card|Printer|Newspaper|Globe|Reading lamp|Return slot|Microfilm reader|Bookend'],
   ['a bike shop', 'Bike/Bicycle|Helmet|Tire/Tyre|Pump|Wheel|Handlebar|Chain|Lock|Pedals/Pedal|Seat/Saddle|Gloves|Chain lube|Spoke wrench|Repair stand|Derailleur|Valve cap'],
   ['a stadium', 'Seats/Seat|Field|Scoreboard|Fans|Players|Referee|Concession stand|Goalpost|Tickets/Ticket|Jumbotron|Mascot|Press box|Turnstile|Chain crew|Yard marker|T-shirt cannon'],
-  ['a classroom', 'Desk|Chair|Teacher|Students/Student|Books/Book|Pencil|Whiteboard|Paper|Board marker|Clock|Backpack|Globe|Pencil sharpener|Attendance sheet|Document camera|Eraser dust'],
   ['a kitchen', 'Fridge/Refrigerator|Stove|Sink|Oven|Plate|Food|Pan|Microwave|Spoon|Dish towel|Cutting board|Colander|Trivet|Basting brush|Zester|Bench scraper'],
   ['a garage', 'Car|Tools/Tool|Bike/Bicycle|Ladder|Box|Workbench|Paint|Toolbox|Tire/Tyre|Extension cord|Shop vacuum|Socket|Jack stand|Stud finder|Pegboard|Oil drain pan'],
   ['an aquarium', 'Fish|Water|Tank|Shark|Turtle|Glass|Coral|Jellyfish|Octopus|Ray|Filter|Kelp|Seahorse|Anemone|Touch pool|Feeding tongs'],
@@ -69,50 +69,86 @@ const SCENES = [
   ['a swimming pool', 'Water|Float|Swimsuit|Ladder|Towel|Goggles|Lifeguard|Kickboard|Lane rope|Pool noodle|Diving board|Pool skimmer|Depth marker|Starting block|Leaf net|Pool cover'],
   ['an airport', 'Plane/Airplane|Luggage/Suitcase|Gate|Pilot|Passport|Runway|Escalator|Security line|Boarding pass|Arrival board|Baggage carousel|Jet bridge|Luggage cart|Deicing truck|Windsock|Luggage scale'],
   ['a museum', 'Painting|Statue|Art|Display|Guide|Ticket|Label|Glass case|Bench|Map|Display pedestal|Audio guide|Restoration brush|Donor plaque|Archival box|Humidity gauge'],
-  ['a garden', 'Flowers/Flower|Dirt/Soil|Plants/Plant|Water|Shovel|Hose|Seeds/Seed|Weeds|Compost|Watering can|Wheelbarrow|Trellis|Birdbath|Plant label|Garden kneeler|Potting tray'],
   ['a bakery', 'Bread|Cake|Cookies/Cookie|Flour|Oven|Dough|Mixer|Cupcake|Frosting/Icing|Apron|Baking sheet|Rolling pin|Pastry bag|Cooling rack|Proofing basket|Dough scraper'],
   ['a skatepark', 'Skateboard|Ramp|Rail|Helmet|Scooter|Bike/Bicycle|Knee pads|Bowl|Half-pipe/Half pipe|Grind box|Wheels/Wheel|Wax|Quarter pipe|Truck/Skateboard truck|Coping|Deck grip tape'],
   ['a fishing pier', 'Fish|Fishing rod/Rod|Water|Bait|Boat|Cooler|Bucket|Hook|Tackle box|Fishing line|Life ring|Cleat|Fish ruler|Crab trap|Landing net|Bait knife'],
-  ['a laundry room', 'Washing machine/Washer|Dryer|Clothes|Detergent|Laundry basket|Socks/Sock|Towels/Towel|Hangers/Hanger|Dryer sheets/Dryer sheet|Iron|Lint trap|Clothespins/Clothespin|Mesh laundry bag|Drying rack|Stain remover|Ironing board'],
-  ['a farm stand', 'Vegetables|Fruit|Eggs/Egg|Tomatoes/Tomato|Corn|Basket|Sign|Apples/Apple|Squash|Honey|Jam|Flower bouquet|Produce scale|Berry carton|Wooden crate|Handwritten price tag'],
   ['a music studio', 'Microphone/Mic|Headphones|Guitar|Drums|Keyboard|Computer|Speakers/Speaker|Mixer|Music stand|Cables/Cable|Pop filter|Pedalboard|Isolation booth|Audio interface|Acoustic panel|Mic shock mount'],
-  ['a hardware store', 'Hammer|Nails/Nail|Screws/Screw|Paint|Wood|Tools/Tool|Drill|Tape measure|Wrench|Light bulb|Sandpaper|Hex key|Weather stripping|Caulk gun|Hinge pin|Wire ferrule'],
-  ['a rainy sidewalk', 'Puddle|Umbrella|Water|Rain boots|Leaves/Leaf|Car|Raincoat|Storm drain|Worm|Wet newspaper|Splash|Tire tracks|Raindrops/Raindrop|Reflection|Downspout|Mud streak'],
-  ['a picnic', 'Food|Blanket|Sandwich|Basket|Drinks/Drink|Chips|Fruit|Cooler|Paper plate|Napkin|Ant|Reusable cup|Tablecloth|Ice pack|Serving tongs|Wicker basket'],
-  ['a playroom', 'Toys/Toy|Blocks/Block|Books/Book|Doll|Stuffed animal|Toy car|Puzzle|Crayons/Crayon|Ball|Play mat|Dress-up costume|Magnetic tiles/Magnetic tile|Toy kitchen|Finger puppet|Sticker sheet|Toy bin'],
-  ['a hotel room', 'Bed|TV/Television|Pillow|Towels/Towel|Lamp|Desk|Phone|Suitcase|Hair dryer|Keycard/Key card|Coffee maker|Ice bucket|Luggage rack|Blackout curtains|Do-not-disturb sign|Shoe mitt'],
-  ['a campsite at night', 'Tent|Campfire|Flashlight|Lantern|Stars|Sleeping bag|Moon|Moths/Moth|Fireflies/Firefly|Headlamp|Smoke|Hot chocolate|Glow sticks/Glow stick|Reflective tent rope|Embers/Ember|Fog'],
-  ['a dog park', 'Dogs/Dog|Leash|Ball|Fence|Water bowl|Bench|Owners|Grass|Treats/Treat|Bag dispenser|Tennis ball|Dog tag|Double gate|Agility tunnel|Water dish|Mud prints'],
-  ['a science lab', 'Test tube|Microscope|Goggles|Lab coat|Beaker|Flask|Gloves|Bunsen burner|Pipette|Petri dish|Graduated cylinder|Scale|Glass slide|Fume hood|Tube rack|Wash bottle'],
   ['a birthday party', 'Cake|Balloons/Balloon|Presents/Gifts|Candles/Candle|People|Ice cream|Party hats/Party hat|Confetti|Banners/Banner|Cupcakes/Cupcake|Goodie bag|Paper crown|Party blower|Photo backdrop|Pinata/Piñata|Cake server'],
-  ['a trailhead', 'Sign|Trail|Map|Trees/Tree|Backpack|Hiking boots/Boots|Bin|Water bottle|Parking lot|Information board|Walking stick|Boot brush|Trail register|Blaze/Trail blaze|Trail counter|Warning sign'],
   ['a pet store', 'Dog food|Cat food|Fish|Toys/Toy|Leash|Cage|Collar|Treats/Treat|Aquarium|Pet bed|Hamster wheel|Bird perch|Litter scoop|Tank heater|Fish net|Grooming brush'],
-  ['a food truck', 'Food|Window|Menu|Cashier|Grill|Truck|Napkins/Napkin|Takeout box|Order ticket|Serving counter|Condiments/Condiment|Propane tank|Cash drawer|Ticket rail|Generator|Water jug'],
-  ['a garden shed', 'Shovel|Rake|Lawn mower|Gloves|Seeds/Seed|Hose|Watering can|Pot|Ladder|Garden shears|Potting soil|Twine|Seed tray|Pruning saw|Kneeling pad|Plant stakes/Plant stake'],
-  ['a skating rink', 'Skates/Skate|Ice|Helmet|Music|People|Rail|Skate rental|Cones/Cone|Bench|Hockey stick|Lockers/Locker|Laces/Lace|Skate guard|Zamboni/Ice resurfacer|Scorekeeper|Blade sharpener'],
-  ['a school gym', 'Basketball|Hoop|Bleachers|Scoreboard|Gym mat|Whistle|Volleyball|Cones/Cone|Jump rope|Dodgeball|Water fountain|Stopwatch|Equipment cart|Climbing rope|Pinnies/Pinnie|Floor tape'],
-  ['a tabletop game night', 'Cards/Card|Dice/Die|Board game|Table|Snacks|Score sheet|Pencil|Token|Timer|Game box|Rulebook|Play mat|Card sleeve|Dice tray|Score marker|Sand timer'],
-  ['a ferry', 'Water|Boat|People|Seats/Seat|Railing|Lifeboat|Life jacket|Life ring|Deck|Ramp|Life vest|Mooring rope|Cleat|Foghorn|Gangway|Wake'],
-  ['a photography studio', 'Camera|Lights/Light|Tripod|Backdrop|Lens|Photographer|Reflector|Flash|Memory card|Battery|Light stand|Sandbag|Softbox|Color chart|Tether cable|Seamless paper'],
 ];
 
-const STARTER_SIZE = 36;
-const QUESTIONS_PER_REFILL = 12;
-const sceneQuestions = SCENES.map(([place, choices]) =>
-  makeLocalQuestion([`Name something you might see at ${place}.`, choices])
-);
-const standaloneQuestions = [...OPEN_PROMPTS.map(makeLocalQuestion), ...sceneQuestions];
-const scenePairs = [];
-for (let distance = 1; distance <= Math.floor(SCENES.length / 2); distance++) {
-  for (let first = 0; first < SCENES.length; first++) {
-    const second = (first + distance) % SCENES.length;
-    if (distance * 2 === SCENES.length && first > second) continue;
-    scenePairs.push([first, second]);
-  }
-}
+const QUICK_PROMPTS = [
+  ['Name something to drink on a hot day.', 'Water|Lemonade|Iced tea|Soda|Sports drink|Smoothie|Orange juice|Milkshake|Iced coffee|Coconut water|Iced hibiscus tea|Limeade|Frozen horchata'],
+  ['Name a fruit that has seeds.', 'Apple|Watermelon|Orange|Grapes/Grape|Strawberry|Peach|Pear|Kiwi|Mango|Papaya|Passion fruit|Guava|Dragon fruit'],
+  ['Name something you might wear on your head.', 'Hat/Cap|Helmet|Beanie|Headband|Hood|Crown|Bandana|Headphones|Wig|Shower cap|Sun visor|Sleep mask|Hairnet'],
+  ['Name an animal someone might keep as a pet.', 'Dog|Cat|Fish|Hamster|Rabbit|Bird|Turtle|Guinea pig|Parakeet|Gecko|Ferret|Axolotl|Hermit crab'],
+  ['Name a kind of footwear.', 'Sneaker/Trainer|Boot|Sandal|Flip-flop/Flip flop|Slipper|High heel/Heel|Cleat|Hiking boot|Rain boot|Clog|Ballet slipper|Felt overshoe|Espadrille'],
+  ['Name something you might eat for breakfast.', 'Eggs/Egg|Cereal|Toast|Pancakes/Pancake|Bacon|Oatmeal|Waffles/Waffle|Yogurt|Bagel|Breakfast burrito|Congee|Shakshuka|Arepa'],
+  ['Name something you can write with.', 'Pencil|Pen|Marker|Crayon|Chalk|Colored pencil|Highlighter|Whiteboard marker|Fountain pen|Charcoal|Grease pencil|Quill|Dip pen'],
+  ['Name something you might keep in a freezer.', 'Ice cream|Ice|Frozen pizza|Meat|Frozen vegetables|Popsicles/Popsicle|French fries|Frozen berries|Ice pack|Frozen waffles|Dumplings/Dumpling|Puff pastry|Edamame|Pie crust'],
+];
 
-const questionCount = standaloneQuestions.length + scenePairs.length;
-const deckStorageKey = 'deep-dive-unlimited-deck-v3';
+const CHOICE_PROMPTS = [
+  ['Name something you check before leaving on a bike ride.', 'Tires/Tire pressure|Brakes|Helmet|Chain|Weather|Water bottle|Pedals|Lights|Seat height/Saddle height|Wheel axle|Stem bolts|Quick release|Spoke tension'],
+  ['Name something people do to get ready for a race.', 'Warm up|Stretch|Drink water|Tie their shoes|Practice|Eat a snack|Check gear|Review the course|Take deep breaths|Put on a race number|Check their tire pressure|Visualize the start|Walk the course'],
+  ['Name something you could use as a bookmark in a pinch.', 'Paper|Receipt|Sticky note|Ticket|Business card|Ribbon|Envelope|Photo/Photograph|Playing card|Paper clip|Dry leaf|Clothing tag|Takeout menu|Index tab'],
+  ['Name a sound you might add to a short sports video.', 'Music|Crowd cheering/Cheering|Whistle|Clapping|Footsteps|Announcer|Drum hit|Whoosh|Bass drop|Shoe squeak|Scoreboard buzzer|Breathing|Camera shutter|Tape rewind'],
+  ['Name something someone might fix with a piece of tape.', 'Torn paper|Broken box|Poster|Loose cable|Ripped book cover|Torn bag|A cracked case|A loose sign|A ripped tent|Broken glasses|A frayed shoelace|A peeling label|A loose hem'],
+  ['Name something you might grab on the way out if it starts raining.', 'Umbrella|Jacket/Raincoat|Boots/Rain boots|Hat|Hoodie|Poncho|Towel|Backpack cover|Plastic bag|Spare socks|Windbreaker|Waterproof phone pouch|Dry bag'],
+  ['Name something that can make a room seem bigger.', 'Mirror|Light paint|More light|Open blinds|Less furniture|Removing clutter|Big windows|Lighter curtains|Wall shelves|Glass table|Low furniture|A large rug|Furniture with exposed legs'],
+  ['Name something that could help you stay cool without air conditioning.', 'Fan|Water|Ice|Shade|Cold shower|Cold towel|Swimming|Open window|Light clothing|Ice pack|Spray bottle|Hand fan|Blackout curtains|Cooling towel'],
+  ['Name a thing you might have to untangle.', 'Headphones/Earbuds|Hair|Shoelaces|Christmas lights|Rope|Fishing line|Necklace|Cord|Garden hose|Dog leashes|Yarn|Kite string|Jump rope|Net'],
+  ['Name something you might do with an empty cardboard box.', 'Recycle it|Store things|Move stuff|Make a fort|Use it for shipping|Make a costume|Give it to a cat|Make a sign|Use it for crafts|Sort tools|Protect the floor|Build a model|Make a drawer divider'],
+  ['Name something you might bring to share with a group.', 'Food|Pizza|Snacks|Drinks|Cookies|Chips|Cake|Game/Board game|Blanket|Speaker|Playing cards|Photo album|Phone charger|First aid kit'],
+  ['Name a detail that could tell you it rained while you were inside.', 'Puddles|Wet sidewalk|Wet grass|Water drops on a window|Mud|Wet car|Wet roof|Dripping gutters|Clearer air|Wet doormat|Petrichor/Smell of rain|Wet tire tracks|Insects under cover'],
+];
+
+const THINK_PROMPTS = [
+  ['Name something that makes noise without batteries and fits in a pocket.', 'Keys|Whistle|Coins|Bell|Kazoo|Harmonica|Click pen|Snap bracelet|Finger cymbals|Wind-up toy|Jaw harp|Cricket clicker|Pocket ratchet'],
+  ['Name something you can fold but can’t easily crease.', 'Blanket|Towel|Shirt|Bedding|Curtain|Yoga mat|Silicone mat|Rubber sheet|Soft leather|Fleece|Wetsuit|Neoprene sleeve|Fabric hammock'],
+  ['Name something that becomes easier to use after you wet it.', 'Soap|Sponge|Washcloth|Paintbrush|Watercolor paint|A mop|Shaving soap|Dishcloth|Sandpaper/Wet sandpaper|Suction cup|Wallpaper paste|Whetstone|Clay'],
+  ['Name something meant to protect you that you don’t wear.', 'Seat belt/Seatbelt|Airbag|Umbrella|Fence|Guardrail|Smoke alarm|Fire extinguisher|Safety net|Handrail|Storm shelter|Screen protector|Windshield|Surge protector'],
+  ['Name something you can read without using any letters.', 'Clock|Number|Map|Emoji|Traffic sign|Barcode|QR code|Music/Sheet music|Thermometer|Weather radar|Hand signals|A spirit level|A ruler|A waveform'],
+  ['Name something with wheels that’s usually pushed by hand.', 'Shopping cart|Stroller|Wheelbarrow|Lawn mower|Wheelchair|Push scooter|Hand truck/Dolly|Luggage cart|Cleaning cart|Library book cart|Rolling toolbox|Golf push cart|Pastry trolley'],
+  ['Name a kitchen item useful for a job outside the kitchen.', 'Scissors|Spoon|Towel|Measuring cup|Sponge|Rolling pin|Baking sheet|Colander|Rubber spatula|Funnel|Chopsticks|Salad spinner|Vegetable peeler|Turkey baster'],
+  ['Name something that can be useful on both a rainy day and a sunny day.', 'Umbrella|Hat|Shoes|Glasses|Car|Jacket|Water bottle|Phone|Awnings/Awning|Backpack|Tarp|Outdoor mat|Weather app|Carport'],
+  ['Name something that could tip over but usually has three or more feet.', 'Chair|Stool|Table|Tripod|Ladder|Camera stand|Music stand|Easel|Floor tripod lamp|Camping stove|Survey tripod|Drum throne|Trivet'],
+  ['Name something designed to keep a drink from spilling while you move.', 'Lid|Water bottle|Travel mug|Cup holder|Thermos|Reusable bottle|Sippy cup|Leakproof tumbler|Bottle cap|Drink carrier|Flip-top flask|Gimbaled cup holder|Sealed drink pouch'],
+  ['Name something that moves in a circle but doesn’t roll down the road.', 'Fan|Clock hands|Ceiling fan|Carousel|Turntable|Ferris wheel|Fidget spinner|Microwave turntable|Washing machine drum|Spinning top|Wind turbine|Record player|Pottery wheel'],
+  ['Name something you might later wish you had labeled.', 'Box|Bottle|Leftovers|Keys|Cables/Cable|Charger|Suitcase|Bag|Notebook|Plant pots|Fuses|Memory cards|Paint cans|Clear spice jars'],
+  ['Name an object you can use to show direction without writing words.', 'Arrow|Compass|Finger|Map|Sign|Flag|Hand|Laser pointer|Glow stick|Flagging tape|Footprint|Trail blaze|Weathervane'],
+  ['Name something you can hold that usually changes shape as you use it.', 'Soap|Pencil|Eraser|Chalk|Candle|Clay|Glue stick|Sandpaper|Sponge|Ice cube|Crayon|Lip balm|Bath bomb|Deodorant stick'],
+  ['Name something that could leave a trail without leaving footprints.', 'Car|Plane|Boat|Snail|Slug|Comet|Bike|Candle|Sparkler|Leaky bottle|Bicycle tire|Sprinkler|Melting ice|Soap bubble wand'],
+  ['Name something people use to measure things without a ruler.', 'Tape measure|Scale|Stopwatch|Measuring cup|Thermometer|Pedometer|Hand span|Measuring spoon|Speedometer|Calipers|Marked rope|Odometry wheel|Sound meter'],
+  ['Name something that can be opened but usually has nothing inside it.', 'Door|Gate|Umbrella|Window|Curtains|Book|Blinds|Folding chair|Folding table|Scissors|Pocketknife/Pocket knife|Fan|Ladder|Folding screen'],
+  ['Name something that can reflect an image and isn’t a mirror.', 'Water|Glass|Window|Shiny metal|Phone screen|Spoon|Puddle|Sunglasses|Chrome bumper|Polished hubcap|Glossy tile|Still pond|Black laptop screen'],
+  ['Name a thing that could use both a wheel and a handle.', 'Bike|Luggage|Wheelbarrow|Shopping cart|Stroller|Hand truck|Lawn mower|Scooter|Rolling toolbox|Pizza cutter|Garden hose reel|Wheeled cooler|Measuring wheel'],
+  ['Name something people might use to hold a page down outside.', 'Rock|Paperweight|Hand|Phone|Book|Water bottle|Binder clip|Pen|Clipboard|Coffee mug|Toolbox|A small sandbag|Paint can'],
+  ['Name a reusable thing often mistaken for disposable trash.', 'Plastic bottle|Glass jar|Paper bag|Cardboard box|Plastic container|Tin can|Shopping bag|Gift bag|Packing paper|Bubble wrap|Mesh produce bag|Takeout tub|Ice cream tub'],
+  ['Name something very small that helps a larger object move.', 'Wheel|Bearing|Gear|Axle|Motor|Caster|Chain|Ball bearing|Pulley|Spring|Hinge pin|Servo|Ratchet pawl'],
+  ['Name something you can make louder without using electronics.', 'Voice|Clap|Whistle|Drum|Guitar|Piano|Bell|Footsteps|Bicycle bell|Kettle whistle|Megaphone|Squeaky door|Metal lid'],
+  ['Name something useful for moving several objects that doesn’t have wheels.', 'Basket|Box|Bag|Backpack|Tray|Bucket|Crate|Tote|Suitcase|Sack|Tarp|Laundry hamper|Folding carrier|Serving platter'],
+];
+
+const QUESTION_PATTERNS = [
+  ['easy','medium','easy','challenge','medium','easy','medium','challenge','easy','medium','challenge','easy'],
+  ['easy','challenge','medium','easy','medium','easy','challenge','medium','easy','challenge','easy','medium'],
+  ['medium','easy','challenge','easy','medium','medium','easy','challenge','easy','medium','challenge','easy']
+];
+const QUESTION_GROUPS = {
+  easy:[...OPEN_PROMPTS,...QUICK_PROMPTS],
+  medium:[
+    ...CHOICE_PROMPTS,
+    ...SCENES.map(([place, choices]) => [`Name something you might see at ${place}.`,choices])
+  ],
+  challenge:THINK_PROMPTS
+};
+const DIFFICULTY_LABELS = {easy:'Easy',medium:'Medium',challenge:'Challenge'};
+const questionBank = Object.entries(QUESTION_GROUPS).flatMap(([difficulty, questions]) =>
+  questions.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
+);
+const questionCount = questionBank.length;
+const deckStorageKey = 'deep-dive-unlimited-deck-v4';
 let deckState;
 
 function makeLocalQuestion([prompt, choices]) {
@@ -135,59 +171,29 @@ function shuffle(values) {
   return values;
 }
 
-function questionById(id) {
-  if (id < standaloneQuestions.length) return standaloneQuestions[id];
-  const [first, second] = scenePairs[id - standaloneQuestions.length];
-  const answers = new Map();
-  for (const index of [first, second]) {
-    for (const answer of sceneQuestions[index].answers) {
-      const key = normalize(answer.text);
-      const previous = answers.get(key);
-      if (previous) {
-        const easier = categoryRank(previous.category) <= categoryRank(answer.category) ? previous : answer;
-        answers.set(key, {...easier, aliases: [...new Set([...previous.aliases, ...answer.aliases])]});
-      } else {
-        answers.set(key, answer);
-      }
-    }
-  }
-  return {
-    prompt: `Name something you might see at ${SCENES[first][0]} or ${SCENES[second][0]}.`,
-    answers: [...answers.values()]
-  };
-}
-
-function categoryRank(id) {
-  return DEFAULT_CATEGORIES.findIndex(category => category.id === id);
-}
-
 function newDeck(last = -1) {
-  const remaining = shuffle(Array.from({length: STARTER_SIZE}, (_, index) => index));
-  const first = remaining.length - 1;
-  if (remaining[first] === last) {
-    [remaining[0], remaining[first]] = [remaining[first], remaining[0]];
-  }
-  return {remaining, drawn: 0, nextId: STARTER_SIZE, last};
-}
+  const groups = {easy:[],medium:[],challenge:[]};
+  questionBank.forEach((question,id) => groups[question.difficulty].push(id));
+  Object.values(groups).forEach(shuffle);
 
-function addFreshBatch(state) {
-  const count = Math.min(QUESTIONS_PER_REFILL, questionCount - state.nextId);
-  if (!count) return;
-  const fresh = shuffle(Array.from({length: count}, (_, index) => state.nextId + index));
-  state.nextId += count;
-  const first = fresh.pop();
-  state.remaining = shuffle([...state.remaining, ...fresh]);
-  state.remaining.push(first);
+  const order = [];
+  for (let offset=0; offset<questionCount; offset+=QUESTION_PATTERNS[0].length) {
+    const pattern = QUESTION_PATTERNS[Math.floor(Math.random()*QUESTION_PATTERNS.length)];
+    for (const difficulty of pattern) order.push(groups[difficulty].pop());
+  }
+  if (order[0] === last) {
+    const swapIndex = order.findIndex((id,index) => index > 0 && questionBank[id].difficulty === questionBank[last].difficulty);
+    [order[0],order[swapIndex]]=[order[swapIndex],order[0]];
+  }
+  return {remaining:order.reverse(),last};
 }
 
 function readDeckState() {
   try {
     const saved = JSON.parse(localStorage.getItem(deckStorageKey));
-    if (saved && Number.isSafeInteger(saved.drawn) && saved.drawn >= 0 &&
-        Number.isSafeInteger(saved.nextId) && saved.nextId >= STARTER_SIZE && saved.nextId <= questionCount &&
-        Number.isInteger(saved.last) && saved.last >= -1 && saved.last < saved.nextId &&
+    if (saved && Number.isInteger(saved.last) && saved.last >= -1 && saved.last < questionCount &&
         Array.isArray(saved.remaining) && new Set(saved.remaining).size === saved.remaining.length &&
-        saved.remaining.every(id => Number.isInteger(id) && id >= 0 && id < saved.nextId)) return saved;
+        saved.remaining.every(id => Number.isInteger(id) && id >= 0 && id < questionCount)) return saved;
   } catch {
     // Use the in-memory deck when browser storage is unavailable.
   }
@@ -199,14 +205,12 @@ function drawUnlimitedQuestion() {
   if (!deckState.remaining.length) deckState = newDeck(deckState.last);
   const id = deckState.remaining.pop();
   deckState.last = id;
-  deckState.drawn++;
-  if (deckState.drawn % QUESTIONS_PER_REFILL === 0) addFreshBatch(deckState);
   try {
     localStorage.setItem(deckStorageKey, JSON.stringify(deckState));
   } catch {
     // The in-memory deck still works for this session.
   }
-  return questionById(id);
+  return questionBank[id];
 }
 
 function normalizeGuess(text) {
@@ -230,7 +234,7 @@ function setScreen(s){screen=s;document.body.dataset.screen=s}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
 function home(){stop();if(run&&run.phase!=='done')run.phase='abandoned';setScreen('home');targetDepth=0;app.innerHTML=`<section class="home"><div class="masthead"><h1>DEEP DIVE</h1><div class="subtitle">THE CUSTOM DESCENT</div><div class="desc">${pack.questions.length} prompts · ${pack.seconds} seconds each · rarer answers sink deeper</div></div><div class="launch-pad"><h2 class="game-title">${esc(pack.title)}</h2><p class="pack-desc">${esc(pack.description)}</p><button class="primary begin" id="start">▼ BEGIN DESCENT ▼</button><div class="launch-tools"><button id="unlimited">PLAY UNLIMITED</button><button id="edit">EDIT GAME</button><button id="import">IMPORT PACK ↑</button><button id="share">EXPORT / SHARE ↗</button></div><div class="row small-tools"><button id="new">＋ New game</button><button id="restore">Restore draft</button><button id="help">▸ How to play</button></div><div class="standalone-note">ONE FILE · NO ACCOUNTS · NO INTERNET NEEDED</div></div></section>`;$('#start').onclick=()=>start();$('#unlimited').onclick=()=>start(true);$('#edit').onclick=()=>editor(false);$('#new').onclick=()=>editor(true);$('#import').onclick=()=>$('#fileInput').click();$('#share').onclick=share;$('#restore').onclick=restoreDraft;$('#help').onclick=help}
-function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>In Unlimited, think of a less obvious answer to an everyday prompt. A fresh batch is added after every 12 prompts. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Rarity scores are estimates. On the Worker, unlisted Unlimited guesses can be checked online when AI is available. One freebie per Unlimited dive gives you a valid answer and 10 points after a rejected or unverified guess.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
+function help(){dialog(`<h2>HOW TO DIVE</h2><p>Answer each prompt before the clock runs out. Your creator chooses the categories and scores. Every point takes you 10 metres deeper.</p><p><b>Invalid answer?</b> Try again while the timer keeps running. A one-letter typo or swapped adjacent pair gets a confirmation; the clock pauses while you choose.</p><p>In Unlimited, think of a less obvious answer to an everyday prompt. The deck mixes Easy, Medium and Challenge prompts in every 12 rounds. Surface after any answer or skip to finish your run.</p><p>Accepted answers lock the round. You can browse all possible answers <b>only after you surface</b> at the end.</p><p>Edit prompts and answer categories in the workshop. Export a small JSON pack, or a complete portable HTML file that friends can open offline.</p><p><small>Rarity scores are estimates. On the Worker, unlisted Unlimited guesses can be checked online when AI is available. One freebie per Unlimited dive gives you a valid answer and 10 points after a rejected or unverified guess.</small></p><button id="helpDone" class="primary">GOT IT</button>`);$('#helpDone').onclick=closeDialog}
 function restoreDraft(){try{let s=localStorage.getItem('deep-dive-draft-v2')||localStorage.getItem('deep-dive-draft');if(!s)return toast('No saved draft in this browser.');draft=migrate(JSON.parse(s));if(!Array.isArray(draft.questions)||!draft.questions.length||!Array.isArray(draft.categories)||!draft.categories.length)throw Error();selected=0;dirty=false;setScreen('editor');renderEditor();toast('Draft restored.')}catch{toast('Could not restore this draft. Import a saved pack instead.')}}
 function saveDraft(){dirty=true;try{localStorage.setItem('deep-dive-draft-v2',JSON.stringify(draft));$('#saveState').textContent='Draft saved in this browser. Export a copy to keep it.'}catch{$('#saveState').textContent='Browser saving unavailable — export to keep your work.'}}
 function blankAnswer(){return{text:'',category:draft.categories.find(c=>c.id==='schooler')?.id||draft.categories[0].id,aliases:[]}}
@@ -344,7 +348,11 @@ function giveGuessMoreTime(current) {
   $('#submitAnswer').disabled = false;
 }
 
-function retryUnmatchedGuess(current, raw, message) {
+function retryUnmatchedGuess(current, raw, message, lastChance) {
+  if (lastChance) {
+    current.phase = 'answer';
+    return finish(null, 'Time ran out');
+  }
   giveGuessMoreTime(current);
   if (current.freebieAvailable) $('#freebie').hidden = false;
   invalid(raw, message);
@@ -360,7 +368,7 @@ function useFreebie() {
   finish({text:answer.text, category:FREEBIE.id}, answer.text);
 }
 
-async function checkUnknownGuess(raw, fromSuggestion=false) {
+async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
   const current = run;
   if (!fromSuggestion) current.remaining = Math.max(0, current.deadline - performance.now());
   clearInterval(timer);
@@ -371,7 +379,7 @@ async function checkUnknownGuess(raw, fromSuggestion=false) {
 
   const unavailable = "Couldn’t verify that answer. Try another guess.";
   if (!/^https?:$/.test(location.protocol) || !navigator.onLine || current.answerChecks >= 3) {
-    retryUnmatchedGuess(current, raw, unavailable);
+    retryUnmatchedGuess(current, raw, unavailable, lastChance);
     return;
   }
 
@@ -395,7 +403,7 @@ async function checkUnknownGuess(raw, fromSuggestion=false) {
     });
     if (run !== current || current.phase !== 'checking') return;
     if (!response.ok) {
-      retryUnmatchedGuess(current, raw, unavailable);
+      retryUnmatchedGuess(current, raw, unavailable, lastChance);
       return;
     }
     const judgment = await response.json();
@@ -405,12 +413,12 @@ async function checkUnknownGuess(raw, fromSuggestion=false) {
       current.phase = 'confirm';
       finish({text:raw, category}, raw);
     } else if (judgment.fits === false) {
-      retryUnmatchedGuess(current, raw, 'That answer didn’t fit the prompt. Try another.');
+      retryUnmatchedGuess(current, raw, 'That answer didn’t fit the prompt. Try another.', lastChance);
     } else {
-      retryUnmatchedGuess(current, raw, unavailable);
+      retryUnmatchedGuess(current, raw, unavailable, lastChance);
     }
   } catch {
-    if (run === current && current.phase === 'checking') retryUnmatchedGuess(current, raw, unavailable);
+    if (run === current && current.phase === 'checking') retryUnmatchedGuess(current, raw, unavailable, lastChance);
   }
 }
 
@@ -431,11 +439,11 @@ function start(unlimited=false){
   splash();
   question();
 }
-function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div><h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">descending · the clock starts in <b id="readCount">3</b></div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;let readEnd=performance.now()+3000;readTimer=setInterval(()=>{const left=Math.ceil((readEnd-performance.now())/1000);if(left<=0){clearInterval(readTimer);readTimer=null;beginAnswer()}else $('#readCount').textContent=left},80)}
-function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
-function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0)finish(null,'Time ran out')}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.unlimited?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">descending · the clock starts in <b id="readCount">3</b></div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited){$('#freebie').onclick=useFreebie;beginAnswer();return}let readEnd=performance.now()+3000;readTimer=setInterval(()=>{const left=Math.ceil((readEnd-performance.now())/1000);if(left<=0){clearInterval(readTimer);readTimer=null;beginAnswer()}else $('#readCount').textContent=left},80)}
+function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;if(!run.unlimited||matchMedia('(pointer:fine)').matches)$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
+function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0){if(run.unlimited)submit(true);else finish(null,'Time ran out')}}
 function invalid(raw,message){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=message||`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
-function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(word=>normalizeGuess(word)===n))||answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.unlimited?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(!run.unlimited)return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
+function submit(lastChance=false){if(run.phase!=='answer')return;if(!lastChance&&performance.now()>=run.deadline)return run.unlimited?submit(true):finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return lastChance?finish(null,'Time ran out'):toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(word=>normalizeGuess(word)===n))||answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);if(lastChance)return checkUnknownGuess(raw,false,true);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.unlimited?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(!run.unlimited)return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
 function resume(){closeDialog();if(run?.phase==='confirm'){giveGuessMoreTime(run);$('#answerError').textContent='';$('#guess').focus()}}
 $('#modal').addEventListener('cancel',e=>{if(run?.phase==='confirm'){e.preventDefault();resume()}});
 function icon(c){return `<div class="glyph-icon" aria-hidden="true">${c?.id==='plankton'?'·°·':c?.id==='too-clever'?'¿?':c?.id==='schooler'?'≋':c?.id==='deep-cut'?'✦':c?'◈':'×'}</div>`}
