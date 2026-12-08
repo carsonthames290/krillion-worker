@@ -43,10 +43,18 @@ button.begin:hover { background:#bbffed; }
 .rally-stage { text-align:center; padding:16px; background:radial-gradient(ellipse at 50% 24%,#10455b,#091a2c 67%); border:1px solid #6e9eb17d; border-radius:14px; }
 .rally-stage h2 { font-size:clamp(25px,5.7vw,37px); margin:8px auto 3px; color:#e9faff; }
 #rallyTurn { color:#a7ffe5; font-size:22px; }
-.rally-lantern { --pressure:0; width:45px; height:48px; margin:4px auto 12px; position:relative; border:2px solid #b9f9e6; border-radius:39% 39% 45% 45%; background:radial-gradient(circle at 44% 40%,#e9ffe6,#5fe5c7 53%,#247fa7); box-shadow:0 0 22px 5px #6af8cf70; transform:scale(calc(1 + var(--pressure)*.22)); }
-.rally-lantern::before,.rally-lantern::after { content:''; position:absolute; background:#44758a; border:1px solid #c7eef4; left:7px; right:7px; height:5px; border-radius:4px; top:-4px; }
-.rally-lantern::after { top:auto; bottom:-3px; }
-.rally-lantern.warning,.rally-lantern.burst { background:radial-gradient(circle,#fff3ab,#ec9f51 53%,#a74456); box-shadow:0 0 32px 6px #ffa96670; }
+.rally-fish-stage { height:142px; display:grid; place-items:center; overflow:hidden; }
+.rally-puffer { --pressure:0; position:relative; width:70px; height:58px; background:radial-gradient(ellipse at 67% 68%,#fff2c1 0 22%,#f5ca75 47%,#c98c4f 66%,#805858 92%); border:2px solid #f0c982; border-radius:44% 52% 48% 49%; box-shadow:0 0 20px #ffbd744d,inset 0 -3px 8px #9e644166; transform:scale(calc(1 + var(--pressure)*.63)); transition:transform .17s linear; isolation:isolate; }
+.rally-puffer::before { content:''; position:absolute; inset:-8px; z-index:-1; background:#d0965d; clip-path:polygon(4% 40%,16% 33%,9% 20%,27% 20%,28% 4%,41% 15%,51% 1%,58% 17%,75% 7%,78% 24%,96% 22%,88% 41%,100% 50%,89% 57%,98% 74%,81% 74%,82% 92%,64% 84%,57% 100%,48% 88%,32% 97%,30% 83%,12% 83%,17% 67%,1% 62%,11% 51%); opacity:calc(.42 + var(--pressure)*.58); transform:scale(calc(.86 + var(--pressure)*.14)); }
+.rally-puffer::after { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:radial-gradient(ellipse at 69% 70%,#fff5c9 0 22%,#f6c980 53%,#bf8057 78%); }
+.puffer-tail { position:absolute; left:-22px; width:26px; top:21px; height:22px; z-index:-2; background:#d29462; clip-path:polygon(0 0,100% 36%,100% 66%,0 100%,12% 54%); }
+.puffer-fin { position:absolute; width:19px; height:13px; top:34px; left:13px; border-radius:70% 30% 80% 40%; background:#bb8057; transform:rotate(-15deg); }
+.puffer-eye { position:absolute; top:15px; right:12px; border-radius:50%; width:15px; height:16px; background:radial-gradient(circle at 66% 38%,#fff 0 13%,#223044 16% 40%,#fff4d3 43%); }
+.puffer-mouth { position:absolute; top:34px; right:0; width:9px; height:6px; border-radius:50%; background:#774954; }
+.rally-puffer.warning { border-color:#ffc177; box-shadow:0 0 26px 7px #ff9d5d6e; }
+.rally-puffer.burst { animation:rally-pop .46s ease-out both; }
+@keyframes rally-pop { 0% { transform:scale(1.65); } 42% { transform:scale(1.85); } 100% { transform:scale(.23); opacity:.13; } }
+@media(prefers-reduced-motion:reduce) { .rally-puffer { transition:none; } .rally-puffer.burst { animation:none; opacity:.35; } }
 .rally-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:12px; }
 .rally-form input { width:100%; min-width:0; }
 #rallyFeedback { margin:8px 0; color:#ffe0a5; min-height:1.2em; }
@@ -463,7 +471,7 @@ function home() {
       <p class="mode-detail">3 lives · Fresh deck each day · Harder prompts at depth</p>
       <div class="mode-grid">
         <button class="mode-card" id="daily"><strong>Daily Dive</strong><small>${esc(date)} · 7 questions${best ? ' · Best '+best+' pts' : ''}</small></button>
-        <button class="mode-card" id="party"><strong>Reef Rally</strong><small>Pass the lantern · 3 AI rivals</small></button>
+        <button class="mode-card" id="party"><strong>Reef Rally</strong><small>Pass the puffer · 3 AI rivals</small></button>
         <button class="mode-card" id="practice"><strong>Practice</strong><small>Unlimited lives · See examples after each round</small></button>
       </div>
       <details class="workshop-menu"><summary>Custom games</summary>
@@ -491,7 +499,7 @@ function help() {
     <p><b>Unlimited</b> starts with three air tanks. Skipping or running out of time without an accepted answer costs one. Invalid guesses can be retried while there’s time. After a rejected guess you can use one Freebie per run for 10 points.</p>
     <p><b>Practice</b> lets you keep going after any number of skips or timeouts. Each round shows a few possible answers so you can see what scores well.</p>
     <p><b>Daily Dive</b> gives everyone the same seven prompts. Daily and Unlimited decks refresh at midnight Central.</p>
-    <p><b>Reef Rally</b> is a turn-based game against three computer rivals. Give a valid answer no one has used in the category to pass the lantern. Its hidden clock carries across turns. If it bursts on you, you lose a life. Rarer answers charge an extra life. The last diver standing wins.</p>
+    <p><b>Reef Rally</b> is a turn-based game against three computer rivals. Give a valid answer no one has used in the category to pass the puffer. It swells as its hidden clock runs down. If it pops on you, you lose a life. Rarer answers charge an extra life. The last diver standing wins.</p>
     <p><b>Custom games</b> lets you play, edit or export a standalone question pack.</p>
     <p><small>Rarity is estimated. When online, the game can check guesses outside its answer bank with AI.</small></p>
     <button id="helpDone" class="primary">GOT IT</button>`);
@@ -704,13 +712,30 @@ const RALLY_NEAR_MISSES = {
 const RALLY_HEARTS = 2;
 const RALLY_CHARGE = 100;
 const RALLY_GRACE_MS = 8000;
+const RALLY_PLAYER_GRACE_MS = 10000;
+const rallySeen = new Set();
 let rally;
+
+document.addEventListener('visibilitychange', () => {
+  if (screen !== 'party' || rally?.phase !== 'turn') return;
+  const now = performance.now();
+  if (document.hidden) {
+    rally.hiddenAt ??= now;
+  } else if (rally.hiddenAt !== undefined) {
+    rally.deadline += now - rally.hiddenAt;
+    rally.hiddenAt = undefined;
+    if (rally.holder) {
+      clearTimeout(readTimer);
+      scheduleRallyBot(rally,rally.turn);
+    }
+  }
+});
 
 function startRally() {
   stop();
   const current = {
     players:RALLY_PLAYERS.map(player => ({...player, hearts:RALLY_HEARTS, charge:0})),
-    round:0, holder:0, passes:0, deck:[], used:new Set(), source:'local'
+    round:0, holder:0, passes:0, deck:[], source:'local'
   };
   rally = current;
   setScreen('party');
@@ -719,10 +744,11 @@ function startRally() {
 }
 
 function refillRallyDeck(current) {
-  const pool = shuffle(questionBank.filter(q => q.answers.length >= 10 && !current.used.has(q)));
-  if (pool.length < 5) {
-    current.used.clear();
-    pool.push(...shuffle(questionBank.filter(q => q.answers.length >= 10 && q !== current.card?.question && !pool.includes(q))));
+  let pool = shuffle(questionBank.filter(q => q.answers.length >= 10 && !rallySeen.has(q.prompt)));
+  if (!pool.length) {
+    const previous = [...rallySeen].at(-1);
+    rallySeen.clear();
+    pool = shuffle(questionBank.filter(q => q.answers.length >= 10 && q.prompt !== previous));
   }
   const cards = pool.slice(0,5).map(question => ({
     question,
@@ -732,7 +758,7 @@ function refillRallyDeck(current) {
     })
   }));
   current.deck = cards.slice();
-  if (/^https?:$/.test(location.protocol) && navigator.onLine) prepareRallyBots(current,cards);
+  if (cards.length === 5 && /^https?:$/.test(location.protocol) && navigator.onLine) prepareRallyBots(current,cards);
 }
 
 async function prepareRallyBots(current, cards) {
@@ -761,11 +787,14 @@ async function prepareRallyBots(current, cards) {
 function nextRallyCategory(current) {
   if (!current.deck.length) refillRallyDeck(current);
   current.card = current.deck.shift();
-  current.used.add(current.card.question);
+  rallySeen.add(current.card.question.prompt);
   current.round++;
   current.answers = [];
   current.misses = [];
-  current.deadline = performance.now() + 17000 + Math.random()*14000;
+  current.fuse = 19000 + Math.random()*12000;
+  current.deadline = undefined;
+  current.hiddenAt = undefined;
+  current.notice = 'New category';
   showRallyTurn(current);
 }
 
@@ -797,6 +826,12 @@ function rallyMisses(current) {
     `<p>${miss.player} tried “${esc(miss.answer)}”. <small>${miss.reason}</small></p>`).join('');
 }
 
+function rallyPuffer(popped = false) {
+  return `<div class="rally-fish-stage" aria-hidden="true"><div class="rally-puffer${popped ? ' burst' : ''}" id="rallyLight">
+    <i class="puffer-tail"></i><i class="puffer-fin"></i><i class="puffer-eye"></i><i class="puffer-mouth"></i>
+  </div></div>`;
+}
+
 function showRallyTurn(current) {
   stop();
   current.phase = 'turn';
@@ -807,7 +842,7 @@ function showRallyTurn(current) {
     <div class="rally-heading"><h1>Reef Rally</h1><span>Category ${current.round} · <span id="rallyCrew">${current.source === 'AI' ? 'AI rivals' : 'Computer rivals'}</span></span></div>
     ${rallySeats(current)}
     <div class="rally-stage">
-      <div class="rally-lantern" id="rallyLight" aria-hidden="true"></div>
+      ${rallyPuffer()}
       <div id="rallyTurn" role="status">${yours ? 'Your turn' : holder.name+' is thinking…'}</div>
       <h2>${esc(current.card.question.prompt)}</h2>
     </div>
@@ -825,13 +860,18 @@ function showRallyTurn(current) {
     submitRallyAnswer(current,turn);
   };
   if (yours && matchMedia('(pointer:fine)').matches) $('#rallyGuess').focus();
+  const now = performance.now();
+  current.deadline ??= now + current.fuse;
+  current.deadline = Math.max(current.deadline,now+(yours ? RALLY_PLAYER_GRACE_MS : RALLY_GRACE_MS));
+  if (document.hidden) current.hiddenAt ??= now;
   const tick = () => {
+    if (document.hidden || current.hiddenAt !== undefined) return;
     const left = current.deadline - performance.now();
     if (left <= 0) {
       rallyBurst(current);
       return;
     }
-    $('#rallyLight').style.setProperty('--pressure', Math.max(0,1-left/12000));
+    $('#rallyLight').style.setProperty('--pressure', Math.max(0,1-left/current.fuse));
     $('#rallyLight').classList.toggle('warning',left < 5000);
   };
   timer = setInterval(tick,100);
@@ -864,7 +904,7 @@ async function submitRallyAnswer(current, turn) {
     return;
   }
   const known = question.answers.find(answer => rallyAnswerMatches(answer,forms));
-  if (known) return passRallyLantern(current,known);
+  if (known) return passRallyPuffer(current,known);
   turn.checking = true;
   $('#rallySend').disabled = true;
   $('#rallyFeedback').textContent = 'Checking that answer…';
@@ -879,7 +919,7 @@ async function submitRallyAnswer(current, turn) {
   turn.checking = false;
   $('#rallySend').disabled = false;
   if (verdict?.fits === true && Object.hasOwn(AI_CATEGORY,verdict.rarity)) {
-    passRallyLantern(current,{text:raw,aliases:[],category:AI_CATEGORY[verdict.rarity]});
+    passRallyPuffer(current,{text:raw,aliases:[],category:AI_CATEGORY[verdict.rarity]});
     return;
   }
   $('#rallyFeedback').textContent = verdict?.fits === false ?
@@ -907,7 +947,7 @@ function rallyBotError(current, bot, answer, reason) {
 
 function playRallyBot(current, turn, retry = false) {
   if (rally !== current || screen !== 'party' || current.phase !== 'turn' ||
-      current.turn !== turn || !current.holder) return;
+      current.turn !== turn || !current.holder || document.hidden) return;
   if (performance.now() >= current.deadline) return rallyBurst(current);
   const {card,holder} = current;
   const bot = current.players[holder];
@@ -943,16 +983,16 @@ function playRallyBot(current, turn, retry = false) {
   const flash = turn.confidence > .84;
   const rushed = turn.confidence < .26 || retry;
   if (preferred && !alreadyUsed && !flash && !rushed && Math.random() < .68) {
-    return passRallyLantern(current,preferred);
+    return passRallyPuffer(current,preferred);
   }
   const target = flash ? Math.min(5,bot.approach+2) : rushed ? Math.max(0,bot.approach-1) : bot.approach;
   const ranked = choices.map(answer => ({
     answer, distance:Math.abs(UNLIMITED_CATEGORIES.findIndex(tier => tier.id === answer.category)-target) + Math.random()*2.3
   })).sort((a,b) => a.distance - b.distance);
-  passRallyLantern(current,ranked[0].answer);
+  passRallyPuffer(current,ranked[0].answer);
 }
 
-function passRallyLantern(current, answer) {
+function passRallyPuffer(current, answer) {
   const player = current.players[current.holder];
   const rarity = UNLIMITED_CATEGORIES.find(tier => tier.id === answer.category);
   const gained = Math.max(0,Math.floor((rarity.points-10)/2));
@@ -965,14 +1005,13 @@ function passRallyLantern(current, answer) {
   current.answers.push({answer,player:current.holder});
   current.passes++;
   current.notice = recovered ? `${player.name === 'You' ? 'You recovered' : player.name+' recovered'} a life.` : '';
-  current.deadline = Math.max(current.deadline,performance.now()+RALLY_GRACE_MS);
   current.holder = nextRallyPlayer(current);
   tone(490,.13,0,'sine',.05,790);
   showRallyTurn(current);
 }
 
 function rallyBurst(current) {
-  if (current.phase !== 'turn') return;
+  if (rally !== current || screen !== 'party' || current.phase !== 'turn' || document.hidden) return;
   stop();
   current.phase = 'burst';
   const player = current.players[current.holder];
@@ -987,9 +1026,9 @@ function rallyBurst(current) {
     <div class="rally-heading"><h1>Reef Rally</h1><span>${finished ? turnsText : 'Category '+current.round}</span></div>
     ${rallySeats(current)}
     <div class="rally-stage">
-      <div class="rally-lantern burst" aria-hidden="true"></div>
+      ${rallyPuffer(true)}
       <h2>${heading}</h2>
-      ${finished ? '' : `<p>${esc(current.card.question.prompt)}</p>`}
+      ${finished ? '' : '<p>The next category starts when you continue.</p>'}
     </div>
     ${rallyAnswers(current)}
     <div class="rally-misses">${rallyMisses(current)}</div>
@@ -999,6 +1038,7 @@ function rallyBurst(current) {
     </div>
   </section>`;
   $('#rallyNext').onclick = () => {
+    if (current.phase !== 'burst') return;
     if (finished) return startRally();
     current.holder = nextRallyPlayer(current);
     nextRallyCategory(current);
