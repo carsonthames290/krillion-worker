@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Dive</title><style>*{box-sizing:border-box}:root{color-scheme:dark;--ink:#e0e9f5;--muted:#93a6c4;--cyan:#5de3f9;--pink:#ff528d;--line:#49607d;--cut:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}body{margin:0;min-height:100vh;background:#06101e;color:var(--ink);font:22px system-ui,sans-serif}.shell{position:relative;z-index:2;max-width:1160px;margin:auto;padding:22px 32px 35px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:3}.brand{font-size:21px;letter-spacing:3px;color:#102638;text-shadow:1px 1px #ffffff60}.brand span{color:#bd2461}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}button,input,textarea,select{font:inherit}button{cursor:pointer;background:#111f34;color:var(--ink);border:1px solid #657b98;padding:10px 17px;letter-spacing:1px;box-shadow:3px 3px 0 #0310247a;min-height:42px;transition:background .15s}button:hover{background:#223b56;border-color:var(--cyan)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #031024}button:disabled{opacity:.45;cursor:default}button.primary{border:2px solid var(--cyan);background:#122037;box-shadow:0 0 0 4px #081b2c99,0 0 20px #5de3f922}button.primary:hover{background:#193249;box-shadow:0 0 20px #5de3f955}button.pink{background:var(--pink);border-color:#ff8eb8;color:#11182d;box-shadow:3px 3px 0 #750a3f}button.quiet{background:#0c1c2cbb;color:#c2d2e6}button.danger{color:#ff9cba}input,textarea,select{width:100%;border:1px solid #617995;background:#081426;color:var(--ink);padding:12px;min-width:0;border-radius:0}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}label{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:15px 0 7px}h1,h2,h3,p{margin-top:0}h2{font-size:36px;font-weight:400;line-height:1.1;margin-bottom:20px}h3{font-size:27px;font-weight:400;margin-bottom:14px}p{line-height:1.45;color:var(--muted)}small,.muted{color:var(--muted)}.eyebrow{font-size:17px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.panel{background:#0c182bef;border:1px solid #354963;padding:26px;box-shadow:5px 5px 0 #02081177}.pixel-panel{clip-path:var(--cut);background:#0c182bef;padding:28px}.footer{text-align:center;font-size:14px;color:#90a8c6;letter-spacing:1px;margin:30px 0 0}.footer button{font-size:14px;min-height:0;padding:2px 8px;box-shadow:none;border:0;background:none}.home{min-height:calc(100svh - 135px);display:flex;align-items:center;flex-direction:column;text-align:center}.masthead{margin-top:clamp(35px,7vh,90px);color:#132a49}.masthead h1{font-size:clamp(62px,9vw,112px);font-weight:400;letter-spacing:9px;color:#def9ff;text-shadow:-4px 3px #f34c8f,4px -2px #52d2e9;margin:0}.masthead .subtitle{color:#188aa8;font-size:28px;letter-spacing:6px;margin:16px 0 22px}.masthead .desc{color:#466981;font-size:20px;letter-spacing:1px}.launch-pad{margin-top:auto;padding-top:150px;width:min(600px,100%)}.game-title{font-size:25px;color:#f0ecff;margin:0 0 6px}.pack-desc{font-size:19px;color:#a7bcd4;margin:0 auto 15px;max-width:600px}.begin{width:100%;font-size:27px;letter-spacing:5px;padding:21px 12px}.launch-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:13px 0}.launch-tools button{font-size:19px;padding:10px}.small-tools{justify-content:center}.small-tools button{border:0;box-shadow:none;background:transparent;color:#a6bed6;font-size:18px;padding:6px}.standalone-note{font-size:14px;letter-spacing:2px;color:#7a94b1;margin-top:12px}.editor{margin-top:30px;font:15px system-ui,sans-serif}.editor h2,.editor h3,.editor .eyebrow{font-family:system-ui,sans-serif}.editor h2{font-size:40px}.editor button{font-size:14px;letter-spacing:0}.editor-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.editor aside{align-self:start;position:sticky;top:20px}.editor label{font-size:13px}.editor input,.editor textarea,.editor select{font-size:14px}.question-tab{display:block;width:100%;text-align:left;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px}.question-tab.active{border-color:var(--cyan);color:var(--cyan)}.answer-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(90px,1fr) minmax(150px,1.3fr) 36px;gap:8px;margin:8px 0}.answer-row button{padding:4px}.answer-head{font-size:12px;color:var(--muted)}.category-manager{margin:22px 0;border:1px solid #354963;background:#0c182bed;padding:18px 24px}.category-manager summary{font:25px system-ui,sans-serif;color:var(--cyan);cursor:pointer}.category-row{display:grid;grid-template-columns:44px 1fr 110px 36px;gap:10px;margin:10px 0;align-items:center}.category-row input[type=color]{padding:3px;height:43px}.category-row button{padding:6px}.editor .help{font-size:13px;margin:10px 0}.status-note{min-height:20px;font-size:13px;color:var(--muted);margin-top:12px}.hud{display:grid;grid-template-columns:150px 1fr 150px;max-width:700px;margin:0 auto;gap:20px;align-items:start}.hud-box{background:#0d1c30ec;clip-path:var(--cut);padding:12px 18px;min-height:77px}.hud-box:last-child{text-align:right}.hud-label{font-size:13px;letter-spacing:4px;color:#a4b6d3}.depth,.score{font-size:35px;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.2}.score{color:var(--pink)}.rounds{text-align:center;padding-top:18px;font-size:13px;letter-spacing:2px;color:#9bbad0}.round-blocks{display:flex;gap:4px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.round-blocks i{display:block;width:13px;height:13px;background:#09172b;border:1px solid #7d8fa8}.round-blocks .active{background:var(--pink);border-color:#ff91bc;box-shadow:0 0 8px #ff528d88}.round-blocks .done{background:var(--cyan);border-color:#93e4f2}.dive-stage{position:relative;min-height:calc(100svh - 160px);max-width:760px;margin:0 auto;display:flex;flex-direction:column}.play .hud{width:100%}.question-card{width:min(510px,100%);margin:clamp(35px,8vh,100px) auto 0;box-shadow:4px 6px #0006}.question-card .eyebrow{font-size:17px;margin-bottom:14px}.prompt{font-size:36px;line-height:1.15;font-weight:400;margin:0 0 15px;overflow-wrap:anywhere}.question-card small{font-size:16px;letter-spacing:1px}.play-controls{margin-top:auto;padding-top:38px;width:min(640px,100%);align-self:center}.input-row{display:grid;grid-template-columns:60px minmax(0,1fr) 90px;gap:12px;align-items:center}.clock{border:2px solid #67dced88;box-shadow:0 0 0 6px #4ed7ef12,0 0 22px #38c0e533;color:var(--cyan);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;position:relative}.clock.urgent{color:var(--pink);border-color:var(--pink)}.answer-input{font-size:27px;padding:14px;border:2px solid #4aa6c1;height:59px}.input-row button{height:57px;font-size:24px}.progress{height:4px;margin:5px 102px 0 72px;background:#102336}.progress i{display:block;background:var(--cyan);height:100%;width:100%}.below-input{display:flex;justify-content:space-between;align-items:center;min-height:49px;gap:12px}.below-input small{font-size:16px}.below-input button{font-size:17px;border:0;box-shadow:none;padding:6px 0;min-height:25px;background:none;color:var(--muted)}.inline-error{color:#ffbad0;min-height:28px;font-size:20px;margin:7px 0 0;text-align:center}.countdown-panel{text-align:center;align-self:center;margin-top:auto;letter-spacing:2px;font-size:22px;padding:16px 30px;color:#abc4db}.countdown-panel b{color:var(--cyan)}.reward{width:min(530px,100%);text-align:center;margin:clamp(30px,6vh,70px) auto 0;padding:28px}.reward .tier-name{font-size:40px;letter-spacing:2px;margin:8px 0;color:var(--tier)}.reward .locked-answer{font-size:32px;color:#e6edff;overflow-wrap:anywhere;margin:14px 0}.reward .gain{font-size:25px;color:var(--tier)}.reward p{font-size:20px}.tier-icon{width:85px;height:85px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}.glyph-icon{height:70px;font-size:57px;color:var(--tier);text-shadow:3px 3px #020b19}.descend-action{margin-top:auto;width:min(570px,100%);align-self:center;padding-top:26px}.descend-action button{width:100%;font-size:26px;letter-spacing:4px;padding:20px}.results{max-width:730px;margin:35px auto 0}.results-head{text-align:center}.results-head h1{font-size:55px;letter-spacing:5px;font-weight:400;margin:0 0 15px;color:var(--cyan)}.big-depth{font-size:80px;line-height:1;color:var(--cyan);text-shadow:3px 3px #10394b}.big-depth span{font-size:35px}.results-head p{margin:16px 0}.results-actions{justify-content:center}.log{margin-top:28px}.log-question{margin:10px 0;background:#0b172bea;border:1px solid #425671}.log-question summary{cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none}.log-question summary::-webkit-details-marker{display:none}.log-question summary:hover{background:#1a2b44}.log-question summary small{display:block;font-size:18px;margin-top:5px}.log-number{color:#667c9d;font-size:28px}.log-score{text-align:right;color:var(--tier);font-size:27px}.log-score small{font-size:16px}.answer-browser{border-top:1px solid #354963;padding:20px}.answer-filter{font-size:19px;padding:10px;margin-bottom:14px}.answer-scroll{max-height:370px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-color:#496980 #0b182a}.reveal-category{margin:0 0 18px}.reveal-category h3{font-size:22px;display:flex;justify-content:space-between;color:var(--tier);border-bottom:1px solid #35465c;padding-bottom:6px}.reveal-answer{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-bottom:1px solid #253951;font-size:21px}.reveal-answer.mine{background:#26483f99;color:#abf0d5}.reveal-answer small{font-size:16px}.credits{font-size:18px}.credits a{color:var(--cyan)}dialog{color:var(--ink);background:#101c30;border:2px solid #5da7bb;padding:28px;max-width:620px;width:calc(100% - 32px);max-height:85vh;overflow:auto;box-shadow:8px 8px 0 #0005}dialog::backdrop{background:#00091bba;backdrop-filter:blur(3px)}dialog h2{color:var(--cyan)}dialog p{font-size:21px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 22px;border:1px solid #5db4bd;background:#142b3c;color:#e1f2ff;z-index:20;max-width:90vw;box-shadow:4px 4px #030915;font-size:21px}.shake{animation:shake .25s}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}:focus-visible{outline:3px solid #fff19d;outline-offset:3px}[hidden]{display:none!important}body[data-screen=editor] .brand,body[data-screen=results] .brand{color:var(--cyan)}body[data-screen=editor] .brand span,body[data-screen=results] .brand span{color:var(--pink)}body[data-screen=play] header{margin-bottom:4px}body[data-screen=play] .footer{display:none}.results .panel{padding:30px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Dive</title><style>@font-face{font-family:Pixel;src:url('data:font/woff2;base64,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') format('woff2');font-display:swap}*{box-sizing:border-box}:root{color-scheme:dark;--ink:#e0e9f5;--muted:#93a6c4;--cyan:#5de3f9;--pink:#ff528d;--line:#49607d;--cut:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}body{margin:0;min-height:100vh;background:#06101e;color:var(--ink);font:22px Pixel,monospace}#ocean{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;pointer-events:none}#scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,#00102120 0px,#00102120 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:9;opacity:.48}.shell{position:relative;z-index:2;max-width:1160px;margin:auto;padding:22px 32px 35px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:3}.brand{font-size:21px;letter-spacing:3px;color:#102638;text-shadow:1px 1px #ffffff60}.brand span{color:#bd2461}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}button,input,textarea,select{font:inherit}button{cursor:pointer;background:#111f34;color:var(--ink);border:1px solid #657b98;padding:10px 17px;letter-spacing:1px;box-shadow:3px 3px 0 #0310247a;min-height:42px;transition:background .15s}button:hover{background:#223b56;border-color:var(--cyan)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #031024}button:disabled{opacity:.45;cursor:default}button.primary{border:2px solid var(--cyan);background:#122037;box-shadow:0 0 0 4px #081b2c99,0 0 20px #5de3f922}button.primary:hover{background:#193249;box-shadow:0 0 20px #5de3f955}button.pink{background:var(--pink);border-color:#ff8eb8;color:#11182d;box-shadow:3px 3px 0 #750a3f}button.quiet{background:#0c1c2cbb;color:#c2d2e6}button.danger{color:#ff9cba}input,textarea,select{width:100%;border:1px solid #617995;background:#081426;color:var(--ink);padding:12px;min-width:0;border-radius:0}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}label{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:15px 0 7px}h1,h2,h3,p{margin-top:0}h2{font-size:36px;font-weight:400;line-height:1.1;margin-bottom:20px}h3{font-size:27px;font-weight:400;margin-bottom:14px}p{line-height:1.45;color:var(--muted)}small,.muted{color:var(--muted)}.eyebrow{font-size:17px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.panel{background:#0c182bef;border:1px solid #354963;padding:26px;box-shadow:5px 5px 0 #02081177}.pixel-panel{clip-path:var(--cut);background:#0c182bef;padding:28px}.footer{text-align:center;font-size:14px;color:#90a8c6;letter-spacing:1px;margin:30px 0 0}.footer button{font-size:14px;min-height:0;padding:2px 8px;box-shadow:none;border:0;background:none}.home{min-height:calc(100svh - 135px);display:flex;align-items:center;flex-direction:column;text-align:center}.masthead{margin-top:clamp(35px,7vh,90px);color:#132a49}.masthead h1{font-size:clamp(62px,9vw,112px);font-weight:400;letter-spacing:9px;color:#def9ff;text-shadow:-4px 3px #f34c8f,4px -2px #52d2e9;margin:0}.masthead .subtitle{color:#188aa8;font-size:28px;letter-spacing:6px;margin:16px 0 22px}.masthead .desc{color:#466981;font-size:20px;letter-spacing:1px}.launch-pad{margin-top:auto;padding-top:150px;width:min(600px,100%)}.game-title{font-size:25px;color:#f0ecff;margin:0 0 6px}.pack-desc{font-size:19px;color:#a7bcd4;margin:0 auto 15px;max-width:600px}.begin{width:100%;font-size:27px;letter-spacing:5px;padding:21px 12px}.launch-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:13px 0}.launch-tools button{font-size:19px;padding:10px}.small-tools{justify-content:center}.small-tools button{border:0;box-shadow:none;background:transparent;color:#a6bed6;font-size:18px;padding:6px}.standalone-note{font-size:14px;letter-spacing:2px;color:#7a94b1;margin-top:12px}.editor{margin-top:30px;font:15px system-ui,sans-serif}.editor h2,.editor h3,.editor .eyebrow{font-family:Pixel,monospace}.editor h2{font-size:40px}.editor button{font-size:14px;letter-spacing:0}.editor-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.editor aside{align-self:start;position:sticky;top:20px}.editor label{font-size:13px}.editor input,.editor textarea,.editor select{font-size:14px}.question-tab{display:block;width:100%;text-align:left;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px}.question-tab.active{border-color:var(--cyan);color:var(--cyan)}.answer-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(90px,1fr) minmax(150px,1.3fr) 36px;gap:8px;margin:8px 0}.answer-row button{padding:4px}.answer-head{font-size:12px;color:var(--muted)}.category-manager{margin:22px 0;border:1px solid #354963;background:#0c182bed;padding:18px 24px}.category-manager summary{font:25px Pixel,monospace;color:var(--cyan);cursor:pointer}.category-row{display:grid;grid-template-columns:44px 1fr 110px 36px;gap:10px;margin:10px 0;align-items:center}.category-row input[type=color]{padding:3px;height:43px}.category-row button{padding:6px}.editor .help{font-size:13px;margin:10px 0}.status-note{min-height:20px;font-size:13px;color:var(--muted);margin-top:12px}.hud{display:grid;grid-template-columns:150px 1fr 150px;max-width:700px;margin:0 auto;gap:20px;align-items:start}.hud-box{background:#0d1c30ec;clip-path:var(--cut);padding:12px 18px;min-height:77px}.hud-box:last-child{text-align:right}.hud-label{font-size:13px;letter-spacing:4px;color:#a4b6d3}.depth,.score{font-size:35px;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.2}.score{color:var(--pink)}.rounds{text-align:center;padding-top:18px;font-size:13px;letter-spacing:2px;color:#9bbad0}.round-blocks{display:flex;gap:4px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.round-blocks i{display:block;width:13px;height:13px;background:#09172b;border:1px solid #7d8fa8}.round-blocks .active{background:var(--pink);border-color:#ff91bc;box-shadow:0 0 8px #ff528d88}.round-blocks .done{background:var(--cyan);border-color:#93e4f2}.dive-stage{position:relative;min-height:calc(100svh - 160px);max-width:760px;margin:0 auto;display:flex;flex-direction:column}.play .hud{width:100%}.question-card{width:min(510px,100%);margin:clamp(35px,8vh,100px) auto 0;box-shadow:4px 6px #0006}.question-card .eyebrow{font-size:17px;margin-bottom:14px}.prompt{font-size:36px;line-height:1.15;font-weight:400;margin:0 0 15px;overflow-wrap:anywhere}.question-card small{font-size:16px;letter-spacing:1px}.play-controls{margin-top:auto;padding-top:38px;width:min(640px,100%);align-self:center}.input-row{display:grid;grid-template-columns:60px minmax(0,1fr) 90px;gap:12px;align-items:center}.clock{border:2px solid #67dced88;box-shadow:0 0 0 6px #4ed7ef12,0 0 22px #38c0e533;color:var(--cyan);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;position:relative}.clock.urgent{color:var(--pink);border-color:var(--pink)}.answer-input{font-size:27px;padding:14px;border:2px solid #4aa6c1;height:59px}.input-row button{height:57px;font-size:24px}.progress{height:4px;margin:5px 102px 0 72px;background:#102336}.progress i{display:block;background:var(--cyan);height:100%;width:100%}.below-input{display:flex;justify-content:space-between;align-items:center;min-height:49px;gap:12px}.below-input small{font-size:16px}.below-input button{font-size:17px;border:0;box-shadow:none;padding:6px 0;min-height:25px;background:none;color:var(--muted)}.inline-error{color:#ffbad0;min-height:28px;font-size:20px;margin:7px 0 0;text-align:center}.countdown-panel{text-align:center;align-self:center;margin-top:auto;letter-spacing:2px;font-size:22px;padding:16px 30px;color:#abc4db}.countdown-panel b{color:var(--cyan)}.reward{width:min(530px,100%);text-align:center;margin:clamp(30px,6vh,70px) auto 0;padding:28px}.reward .tier-name{font-size:40px;letter-spacing:2px;margin:8px 0;color:var(--tier)}.reward .locked-answer{font-size:32px;color:#e6edff;overflow-wrap:anywhere;margin:14px 0}.reward .gain{font-size:25px;color:var(--tier)}.reward p{font-size:20px}.tier-icon{width:85px;height:85px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}.glyph-icon{height:70px;font-size:57px;color:var(--tier);text-shadow:3px 3px #020b19}.descend-action{margin-top:auto;width:min(570px,100%);align-self:center;padding-top:26px}.descend-action button{width:100%;font-size:26px;letter-spacing:4px;padding:20px}.results{max-width:730px;margin:35px auto 0}.results-head{text-align:center}.results-head h1{font-size:55px;letter-spacing:5px;font-weight:400;margin:0 0 15px;color:var(--cyan)}.big-depth{font-size:80px;line-height:1;color:var(--cyan);text-shadow:3px 3px #10394b}.big-depth span{font-size:35px}.results-head p{margin:16px 0}.results-actions{justify-content:center}.log{margin-top:28px}.log-question{margin:10px 0;background:#0b172bea;border:1px solid #425671}.log-question summary{cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none}.log-question summary::-webkit-details-marker{display:none}.log-question summary:hover{background:#1a2b44}.log-question summary small{display:block;font-size:18px;margin-top:5px}.log-number{color:#667c9d;font-size:28px}.log-score{text-align:right;color:var(--tier);font-size:27px}.log-score small{font-size:16px}.answer-browser{border-top:1px solid #354963;padding:20px}.answer-filter{font-size:19px;padding:10px;margin-bottom:14px}.answer-scroll{max-height:370px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-color:#496980 #0b182a}.reveal-category{margin:0 0 18px}.reveal-category h3{font-size:22px;display:flex;justify-content:space-between;color:var(--tier);border-bottom:1px solid #35465c;padding-bottom:6px}.reveal-answer{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-bottom:1px solid #253951;font-size:21px}.reveal-answer.mine{background:#26483f99;color:#abf0d5}.reveal-answer small{font-size:16px}.credits{font-size:18px}.credits a{color:var(--cyan)}dialog{color:var(--ink);background:#101c30;border:2px solid #5da7bb;padding:28px;max-width:620px;width:calc(100% - 32px);max-height:85vh;overflow:auto;box-shadow:8px 8px 0 #0005}dialog::backdrop{background:#00091bba;backdrop-filter:blur(3px)}dialog h2{color:var(--cyan)}dialog p{font-size:21px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 22px;border:1px solid #5db4bd;background:#142b3c;color:#e1f2ff;z-index:20;max-width:90vw;box-shadow:4px 4px #030915;font-size:21px}.shake{animation:shake .25s}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}:focus-visible{outline:3px solid #fff19d;outline-offset:3px}[hidden]{display:none!important}body[data-screen=editor] .brand,body[data-screen=results] .brand{color:var(--cyan)}body[data-screen=editor] .brand span,body[data-screen=results] .brand span{color:var(--pink)}body[data-screen=play] header{margin-bottom:4px}body[data-screen=play] .brand{color:#132a49;font-size:15px}body[data-screen=play] .footer{display:none}.results .panel{padding:30px}
 @media(max-width:760px){.shell{padding:16px 18px 25px}.brand{font-size:16px;letter-spacing:1px}header button{font-size:17px;padding:7px 10px;min-height:35px}.masthead h1{font-size:72px;letter-spacing:4px}.masthead .subtitle{font-size:23px;letter-spacing:3px}.masthead .desc{font-size:18px}.launch-pad{padding-top:150px}.launch-tools{gap:5px}.launch-tools button{font-size:17px;padding:9px 5px}.editor-grid{grid-template-columns:1fr}.editor aside{position:static}.panel{padding:18px}.answer-row{grid-template-columns:1fr 1fr 135px 30px;gap:5px}.answer-row input,.answer-row select{font-size:12px;padding:8px}.category-row{grid-template-columns:36px 1fr 80px 30px;gap:7px}.hud{grid-template-columns:110px 1fr 110px;gap:8px}.hud-box{padding:10px 13px}.hud-label{font-size:12px;letter-spacing:2px}.depth,.score{font-size:30px}.rounds{font-size:11px;letter-spacing:1px}.round-blocks{gap:3px}.round-blocks i{width:9px;height:10px}.question-card{margin-top:40px}.prompt{font-size:31px}.dive-stage{min-height:calc(100svh - 105px)}.input-row{grid-template-columns:44px minmax(0,1fr) 70px;gap:8px}.clock{width:40px;height:40px;font-size:23px}.answer-input{font-size:24px}.progress{margin-left:52px;margin-right:78px}.log-question summary{padding:14px 12px;gap:8px;grid-template-columns:25px 1fr auto}.log-score{font-size:23px}.log-score small{max-width:105px}.pixel-panel{padding:23px}.results .panel{padding:20px}}
-@media(max-width:520px){.answer-row{grid-template-columns:1fr 32px}.answer-row input[data-k=text]{grid-column:1}.answer-row input[data-k=aliases]{grid-column:1}.answer-row select{grid-column:1}.answer-row button{grid-column:2;grid-row:1 / 4}.answer-head{display:none}.answer-row{padding:12px 0;border-bottom:1px solid #354963}.masthead h1{font-size:60px}.category-manager{padding:16px}.category-row{grid-template-columns:32px 1fr 65px 28px}.category-row input{padding:7px}.big-depth{font-size:65px}.hud-label{font-size:11px;letter-spacing:1px}.prompt{font-size:28px}.below-input small{font-size:14px}.launch-pad{padding-top:110px}.home{min-height:calc(100svh - 110px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:520px){.answer-row{grid-template-columns:1fr 32px}.answer-row input[data-k=text]{grid-column:1}.answer-row input[data-k=aliases]{grid-column:1}.answer-row select{grid-column:1}.answer-row button{grid-column:2;grid-row:1 / 4}.answer-head{display:none}.answer-row{padding:12px 0;border-bottom:1px solid #354963}.masthead h1{font-size:60px}.category-manager{padding:16px}.category-row{grid-template-columns:32px 1fr 65px 28px}.category-row input{padding:7px}.big-depth{font-size:65px}.hud-label{font-size:11px;letter-spacing:1px}.prompt{font-size:28px}.below-input small{font-size:14px}.launch-pad{padding-top:110px}.home{min-height:calc(100svh - 110px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#scanlines{opacity:.25}}
 .freebie-action{text-align:center}.freebie-action button{border-color:#bdb3ff;color:#e2d9ff}
 .prompt-difficulty{display:inline-block;font-size:17px;letter-spacing:1px;margin-bottom:12px;color:#a1f1d7}.prompt-difficulty[data-difficulty=medium]{color:#ffd18b}.prompt-difficulty[data-difficulty=challenge]{color:#ffc0e4}
 :root { --ocean-panel:#071a28ec; --ocean-border:#85b8c65c; }
@@ -68,8 +68,8 @@ button.begin:hover { background:#bbffed; }
 .rally-misses small { color:#b9cbd5; }
 .rally-actions { margin-top:16px; }
 .daily-best { color:#a4f8dc; }
-
-
+#scanlines { opacity:.075; }
+#ocean { image-rendering:auto; }
 .play .rounds { text-shadow:0 1px 3px #041525,0 1px 6px #041525; color:#dcf6ff; }
 .hud .hud-box { border-radius:9px; }
 body[data-screen=home] .desc { text-wrap:balance; }
@@ -77,166 +77,7 @@ body[data-screen=home] .desc { text-wrap:balance; }
   .mode-grid { gap:8px; }
   .mode-card { padding:8px 10px; }
 }
-/* Deep Dive interface */
-:root {
-  --ui: "Aptos", "Inter", system-ui, sans-serif;
-  --ink: #edf9ff;
-  --muted: #a8c3cf;
-  --cyan: #6bf2d1;
-  --pink: #ff9fb2;
-  --line: #82bccc42;
-  --panel: #091e29ed;
-}
-body { background:#04131e; font:16px/1.5 var(--ui); -webkit-font-smoothing:antialiased; }
-
-.shell { max-width:1240px; padding:24px clamp(16px,4vw,48px) 26px; }
-header { border-bottom:1px solid #a4d8e82b; padding-bottom:16px; gap:10px; }
-.brand { color:#f0fbff; text-shadow:none; font-size:15px; font-weight:800; letter-spacing:.095em; white-space:nowrap; }
-.brand span { color:var(--cyan); }
-.brand::before { content:""; display:inline-block; width:9px; height:9px; border:2px solid var(--cyan); border-radius:50%; background:#90ffe84d; margin-right:9px; }
-header .row { gap:6px; flex-wrap:nowrap; }
-header button, .footer button { letter-spacing:0; font-size:13px; }
-header button { min-height:38px; padding:6px 10px; }
-button, input, select, textarea { border-radius:9px; letter-spacing:normal; }
-button { background:#102933; border:1px solid var(--line); box-shadow:none; font-weight:650; }
-button:hover { background:#183b46; }
-button:active { box-shadow:none; }
-button:focus-visible, summary:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
-button.primary, button.pink, button.begin { background:#78e9cf; border:1px solid #a1fbe3; color:#05241f; box-shadow:none; }
-button.primary:hover, button.pink:hover, button.begin:hover { background:#a9f9e5; box-shadow:none; }
-button.begin { justify-content:space-between; border-radius:12px; font-size:16px; font-weight:800; letter-spacing:.005em; min-height:56px; padding:13px 17px; }
-button.quiet { background:#102933; color:var(--ink); }
-input, textarea, select { background:#071a24; border:1px solid #83c5d269; }
-input:focus, textarea:focus, select:focus { outline-offset:1px; }
-p, small { color:var(--muted); }
-h2, h3 { font-weight:680; letter-spacing:-.026em; }
-.eyebrow { color:#9fead9; font-size:12px; font-weight:750; letter-spacing:.12em; }
-.panel, .pixel-panel, .hud-box { clip-path:none; border-radius:15px; border:1px solid var(--line); background:var(--panel); box-shadow:0 12px 40px #010c174f; }
-.footer { font-size:12px; margin-top:25px; letter-spacing:0; }
-
-
-
-body[data-screen=home] .home { display:block; position:relative; isolation:isolate; text-align:left; padding:0; min-height:min(685px,80svh); max-width:none; }
-.masthead { position:relative; z-index:1; padding-top:clamp(42px,10vh,100px); margin:0; }
-body[data-screen=home] .masthead h1 { margin:0 0 14px; color:#f4fcff; font-size:clamp(58px,10vw,132px); font-weight:850; line-height:.92; letter-spacing:-.082em; text-shadow:none; text-transform:none; }
-body[data-screen=home] .desc { color:#c3e0e8; max-width:360px; font-size:clamp(16px,2vw,19px); line-height:1.55; letter-spacing:0; text-shadow:none; text-wrap:pretty; }
-.launch-pad { position:relative; z-index:1; margin:26px 0 0; width:min(460px,100%); background:none; box-shadow:none; border:0; padding:0; }
-.mode-detail { color:var(--muted); font-size:12px; margin:11px 0 18px; }
-.mode-grid { gap:9px; }
-.mode-card { min-height:75px; background:#0b2532d9; border:1px solid #8acbd13d; border-radius:12px; padding:11px 13px; gap:4px; }
-.mode-card:hover { background:#143847; border-color:#80dccb; }
-.mode-card strong { font-size:15px; font-weight:730; color:#f2fcff; }
-.mode-card small { font-size:12px; line-height:1.35; }
-.workshop-menu { font-size:13px; text-align:left; margin:13px 0 2px; }
-.workshop-menu summary { width:max-content; padding:7px 0; }
-.launch-tools button, .small-tools button, .launch-pad #help { font-size:12px; }
-.launch-pad #help { min-height:30px; background:transparent; border:0; padding:0; color:#bfe9e7; }
-.launch-pad #help:hover { text-decoration:underline; }
-
-.play { padding-top:clamp(16px,4vh,36px); }
-.dive-stage { min-height:0; width:min(100%,720px); gap:18px; }
-.hud { gap:9px; grid-template-columns:minmax(76px,1fr) minmax(114px,1.2fr) minmax(76px,1fr); }
-.hud-box { padding:9px 12px; min-height:65px; }
-.hud-label, .rounds { font-size:10px; letter-spacing:.09em; font-weight:750; }
-.depth, .score { color:var(--ink); font-weight:730; font-size:clamp(19px,5vw,31px); }
-.rounds { padding-top:9px; }
-.round-blocks i { height:5px; width:10px; border-radius:5px; }
-.air { font-size:12px; letter-spacing:0; }
-.question-card.pixel-panel, .reward.pixel-panel { background:#091f2cf5; }
-.question-card, .reward { width:100%; margin:0; padding:clamp(21px,5vw,38px); }
-.question-card .eyebrow { font-size:11px; margin-bottom:9px; }
-.prompt-difficulty { border:1px solid #81d8c04d; border-radius:16px; padding:2px 8px; font-size:11px; font-weight:650; letter-spacing:0; margin-bottom:12px; }
-.prompt { font-size:clamp(25px,5.9vw,43px); line-height:1.14; font-weight:750; letter-spacing:-.043em; }
-.question-card small { font-size:12px; letter-spacing:0; }
-.play-controls, .countdown-panel, .descend-action { width:100%; margin-top:0; padding-top:0; }
-.countdown-panel { padding:14px; font-size:14px; letter-spacing:0; }
-.input-row { grid-template-columns:49px minmax(0,1fr) minmax(64px,auto); gap:9px; }
-.clock { width:46px; height:46px; border:1px solid var(--cyan); box-shadow:none; font-size:17px; font-weight:750; background:#09242e; }
-.answer-input, .input-row button { height:50px; font-size:16px; padding:9px 11px; }
-.progress { margin:8px 0 0 58px; border-radius:5px; overflow:hidden; }
-.inline-error { font-size:14px; }
-.below-input small, .below-input button { font-size:12px; }
-.below-input button { white-space:nowrap; }
-.reward .tier-name { font-size:clamp(25px,6vw,44px); font-weight:780; letter-spacing:-.04em; }
-.reward .locked-answer { font-size:clamp(23px,5vw,32px); }
-.reward .gain { font-size:15px; font-weight:750; }
-.reward p { font-size:15px; }
-.glyph-icon { height:auto; font-size:45px; line-height:1; text-shadow:none; }
-.descend-action button { font-size:14px; letter-spacing:0; padding:12px; }
-.descend-action button + button { margin-top:8px; }
-.results-head h1 { font-size:clamp(31px,7vw,53px); letter-spacing:-.06em; font-weight:800; }
-.big-depth { font-size:clamp(47px,12vw,80px); text-shadow:none; font-weight:750; }
-.log-question { border-radius:10px; overflow:hidden; }
-.log-question summary small, .log-score small { font-size:12px; }
-.log-score, .log-number { font-size:15px; }
-.editor h2, .editor h3, .editor .eyebrow, .category-manager summary { font-family:var(--ui); }
-.rally-heading h1 { font-weight:800; letter-spacing:-.055em; font-size:clamp(27px,6vw,49px); }
-.rally-heading span, .rally-seat, .rally-misses { font-size:13px; }
-#rallyTurn { font-size:15px; font-weight:720; }
-.rally-seat span { font-size:15px; }
-.rally-stage { background:radial-gradient(ellipse at 50% 22%,#164a59,#091e29 67%); }
-.rally-stage h2 { font-size:clamp(22px,5.8vw,33px); font-weight:720; }
-.rally-used h3 { font-size:14px; }
-
-@media (max-width:630px) {
-  .shell { padding-top:15px; }
-  header { padding-bottom:12px; }
-  header button { font-size:11px; min-height:35px; }
-  body[data-screen=home] .home { min-height:0; }
-  .masthead { padding-top:clamp(66px,18vw,110px); }
-  .launch-pad { margin-top:22px; }
-  .footer { margin-top:28px; }
-}
-/* Full-screen dive scene with a clear lane for the diver above each prompt. */
-.dive-window {
-  position:fixed; inset:0; z-index:0; pointer-events:none;
-  margin:0; background:#071a2a;
-}
-.dive-window canvas { display:block; width:100%; height:100%; }
-.dive-window figcaption {
-  position:absolute; right:clamp(12px,4vw,40px); bottom:16px;
-  padding:3px 8px; color:#e4faff; background:#061625bd;
-  border:1px solid #a8d9e044; border-radius:5px; font-size:11px;
-}
-body:not([data-screen=play]) .dive-window figcaption { visibility:hidden; }
-body[data-screen=party] .dive-window { opacity:.61; }
-body[data-screen=editor] .dive-window,body[data-screen=results] .dive-window { opacity:.38; }
-.shell { max-width:1120px; }
-header { border-color:#c6eafd47; }
-.brand { text-shadow:0 1px 5px #061828; }
-body[data-screen=home] .home {
-  display:block; text-align:center; margin:0 auto;
-  max-width:570px; min-height:0; padding-top:clamp(22px,5vh,50px);
-}
-.masthead { padding-top:0; }
-body[data-screen=home] .masthead h1 {
-  font-size:clamp(58px,10vw,104px); letter-spacing:-.075em;
-  line-height:.96; margin-bottom:9px; text-shadow:0 3px 17px #021322a8;
-}
-body[data-screen=home] .desc { font-size:15px; max-width:350px; margin:auto; text-shadow:0 2px 5px #032634; }
-.water-passage { height:clamp(92px,18vh,166px); pointer-events:none; }
-.home .water-passage { height:clamp(100px,18vh,175px); }
-.launch-pad { text-align:left; width:min(100%,480px); margin:0 auto; }
-.launch-pad .mode-card { background:#082631ef; }
-.mode-detail { text-shadow:0 1px 4px #04151d; }
-.dive-stage { gap:11px; width:min(100%,660px); }
-.play { padding-top:14px; }
-.question-card .eyebrow { display:none; }
-.question-card .prompt { font-size:clamp(21px,5vw,35px); }
-.question-card,.reward { padding:clamp(16px,4vw,27px); }
-.question-card small:empty { display:none; }
-.reward .locked-answer { margin:7px 0; }
-.reward p { margin:7px 0 0; }
-.reward .tier-name { margin:4px 0; }
-.reward .glyph-icon { font-size:30px; }
-.rally { margin-top:20px; }
-@media (max-width:690px) {
-  body[data-screen=home] .home { max-width:480px; padding-top:28px; }
-  .dive-window figcaption { bottom:9px; right:9px; font-size:10px; }
-}
-</style></head><body data-screen="home"><figure class="dive-window" aria-label="Animated ocean">
-  <canvas aria-hidden="true"></canvas><figcaption>Sunlight zone</figcaption>
-</figure><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
+</style></head><body data-screen="home"><canvas id="ocean" aria-hidden="true"></canvas><div id="scanlines" aria-hidden="true"></div><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),clone=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEFAULT_CATEGORIES=[{id:'plankton',name:'Common',points:10,color:'#afbdcb'},{id:'too-clever',name:'Unexpected',points:15,color:'#ffb16b'},{id:'schooler',name:'Uncommon',points:30,color:'#79cfdf'},{id:'rare',name:'Rare',points:60,color:'#6af0bb'},{id:'deep-cut',name:'Obscure',points:85,color:'#c49aff'},{id:'krillion',name:'Exceptional',points:100,color:'#ff5896'}];
 const DEMO={format:'deep-dive',version:1,title:'Below the obvious',description:'Seven little tests of your big, strange brain. Find the less obvious answer.',seconds:25,questions:[
@@ -514,6 +355,169 @@ const datedBank = Object.entries(DATED_QUESTIONS).flatMap(([difficulty, prompts]
   prompts.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
 );
 
+const EXTRA_SOLO_PROMPTS = {
+  easy:[
+    ["Name a snack people eat at a sports game.", "Popcorn|Hot dog|Nachos|Pretzel|Chips|Peanuts|Sunflower seeds|Roasted chickpeas"],
+    ["Name a food sold on a stick.", "Popsicle|Corn dog|Lollipop|Kebab|Cake pop|Frozen banana|Grilled pineapple|Candied apple"],
+    ["Name a food that crumbles when you bite it.", "Cookie|Cracker|Chips|Toast|Biscuit|Scone|Shortbread|Streusel muffin"],
+    ["Name something you could stir into oatmeal.", "Sugar|Cinnamon|Milk|Banana|Raisins|Peanut butter|Chopped dates|Pumpkin purée"],
+    ["Name a food you could scoop with a spoon.", "Ice cream|Soup|Yogurt|Pudding|Mashed potatoes|Hummus|Guacamole|Polenta"],
+    ["Name something you might spread on a cracker.", "Cheese|Peanut butter|Jam|Butter|Hummus|Cream cheese|Tapenade|Fig spread"],
+    ["Name something you might put in an omelet.", "Cheese|Ham|Onion|Peppers|Mushrooms|Spinach|Feta|Sun-dried tomato"],
+    ["Name something you might add to lemonade.", "Ice|Lemon|Sugar|Mint|Strawberries|Blueberries|Ginger|Basil"],
+    ["Name a drink often served in a clear glass.", "Water|Soda|Iced tea|Lemonade|Milkshake|Juice|Sparkling water|Cold brew"],
+    ["Name a food that usually comes in slices.", "Bread|Pizza|Cheese|Ham|Cake|Pie|Watermelon|Smoked salmon"],
+    ["Name something you might keep in a lunchbox beside the food.", "Ice pack|Napkin|Fork|Spoon|Water bottle|A note|Hand wipe|Reusable straw"],
+    ["Name a food that gets softer when cooked.", "Potato|Carrot|Pasta|Rice|Onion|Apple|Cabbage|Dried lentils"],
+    ["Name something that can stain your fingers.", "Ink|Paint|Berries|Food coloring|Beets|Turmeric|Hair dye|Walnut husks"],
+    ["Name something that can smell good before you see it.", "Coffee|Pizza|Bread|Perfume|Flowers|Cookies|Popcorn|Orange peel"],
+    ["Name something you usually unwrap before sharing it.", "Candy|Chocolate|Gum|Chips|Crackers|Cookies|Gifts|A box of trading cards"],
+    ["Name a small thing you might drop in a parking lot.", "Keys|Coins|Phone|Receipt|Pen|Earbud|Hair clip|Parking stub"],
+    ["Name something that can fit inside a shoe.", "Foot|Sock|Insole|Paper|Deodorizer|Key|Coin|A lace charm"],
+    ["Name something you might put beside your bed.", "Lamp|Phone|Glasses|Alarm clock|Book|Water|Slippers|An eye mask"],
+    ["Name something you could clip onto a belt.", "Keys|Phone|Pouch|Flashlight|Tape measure|Radio|Water bottle clip|Retractable badge reel"],
+    ["Name something people store in a stack.", "Plates|Books|Paper|Boxes|Towels|Cups|Trays|Paint samples"],
+    ["Name something people hang to dry.", "Clothes|Towel|Swimsuit|Jacket|Rug|Paintbrush|Herbs|A wetsuit"],
+    ["Name something a bird could carry in its beak.", "Worm|Twig|Seed|Grass|Leaf|Feather|Berry|Short piece of yarn"],
+    ["Name something people scatter on the ground.", "Seeds|Gravel|Salt|Mulch|Confetti|Birdseed|Flower petals|Wood chips"],
+    ["Name something a kid might name after a character.", "Pet|Toy|Stuffed animal|Doll|Robot|Bike|Plant|A game avatar"],
+    ["Name something you might buy from a vending machine.", "Soda|Water|Chips|Candy|Gum|Coffee|Hand wipes|Sticker pack"],
+    ["Name something you might decorate with glitter.", "Card|Poster|Ornament|Shoes|Nails|Costume|Picture frame|Phone case"],
+    ["Name something that sometimes has a buckle.", "Belt|Backpack|Sandal|Helmet|Watch|Bracelet|Dog collar|Life jacket"],
+    ["Name something people often hold in both hands.", "Ball|Book|Box|Tray|Bag|Game controller|Bowling ball|Shopping basket"],
+    ["Name something that might be stored in a garage during winter.", "Bike|Lawn mower|Hose|Grill|Patio chairs|Scooter|Kayak|Window air conditioner"],
+    ["Name something you check before boarding a plane.", "Boarding pass|Gate|Time|Passport|Seat number|Carry-on|Battery level|Departure board"],
+    ["Name something people borrow for a camping trip.", "Tent|Sleeping bag|Cooler|Flashlight|Lantern|Camp stove|Folding chairs|Portable water filter"],
+    ["Name something a hotel guest might ask for.", "Towel|Blanket|Pillow|Room key|Wi-Fi password|Soap|Late checkout|Phone charger"],
+    ["Name something you might bring to a long outdoor game.", "Water bottle|Snacks|Hat|Sunscreen|Chair|Cooler|Seat cushion|Hand warmer"],
+    ["Name something a person might hang on the fridge.", "Photo|Drawing|Calendar|Shopping list|Magnet|Report card|Recipe|Concert ticket"],
+    ["Name something you might find by a front door on a rainy day.", "Umbrella|Mat|Boots|Raincoat|Towel|Puddle|Wet leaves|Drip tray"],
+    ["Name something that could blow into an open car window.", "Leaves|Dust|Rain|Snow|Paper|Pollen|Petals|A loose napkin"],
+    ["Name something commonly wrapped as a gift.", "Toy|Book|Clothes|Chocolate|Jewelry|Perfume|Board game|Picture frame"],
+    ["Name something you might watch spin.", "Fan|Wheel|Top|Washer|Ball|Record|Carousel|Pinwheel"],
+    ["Name something that sometimes has a zipper.", "Jacket|Pants|Bag|Suitcase|Backpack|Tent|Pillow cover|Pencil pouch"],
+    ["Name something that can be stuffed with fabric.", "Pillow|Stuffed animal|Cushion|Doll|Beanbag|Dog bed|Door draft blocker|Pin cushion"],
+    ["Name something you might find near a checkout register.", "Candy|Gum|Receipt|Bags|Card reader|Price scanner|Gift card|Roll of stickers"],
+    ["Name something you might keep in a bathroom medicine cabinet.", "Medicine|Toothpaste|Bandages|Floss|Razor|Tweezers|Thermometer|Nail clippers"],
+    ["Name something you might use to cover your eyes.", "Hands|Blindfold|Sunglasses|Eye mask|Towel|Hat|Pillow|A hood"],
+    ["Name something you could carry by a strap.", "Backpack|Purse|Camera|Duffel bag|Guitar|Water bottle|Binoculars|Roller skate bag"],
+    ["Name something people might give away at a parade.", "Candy|Beads|Stickers|Flags|T-shirts|Bracelets|Coupons|Mini foam footballs"],
+    ["Name something you might find on a playground after everyone leaves.", "Swing|Slide|Sand|Lost shoe|Water bottle|Chalk drawing|Jump rope|Hair tie"],
+    ["Name something you might find at a car wash.", "Soap|Water|Hose|Vacuum|Towel|Brush|Mat clip|Air freshener"],
+    ["Name something you might pull out of a backpack during class.", "Notebook|Pencil|Book|Folder|Calculator|Water bottle|Highlighter|Index cards"],
+    ["Name something you might put on top of a birthday cake.", "Candles|Frosting|Sprinkles|Chocolate|Fruit|Lettering|Mini figurines|Edible flowers"],
+    ["Name something you might see next to a public bike rack.", "Bicycle|Lock|Helmet|Scooter|Sign|Bench|Air pump|Repair stand"],
+  ],
+  medium:[
+    ["Name something that keeps a stack of papers together.", "Staple|Paper clip|Binder clip|Rubber band|Folder|Clipboard|String|Brass fastener"],
+    ["Name something that could loosen a knotted shoelace.", "Fingers|Pen|Tweezers|Needle|Toothpick|Pliers|Bobby pin|Blunt knitting needle"],
+    ["Name something you might use to scrape mud off a shoe.", "Stick|Brush|Scraper|Water|Old toothbrush|Paper towel|Plastic card|Shoe scraper grate"],
+    ["Name something that could help you find a missing screw on the floor.", "Magnet|Flashlight|Broom|Phone flashlight|Vacuum with mesh|Headlamp|Magnetic pickup tool|Low-angle lamp"],
+    ["Name something that can keep loose coins from rattling.", "Wallet|Pouch|Sock|Cloth|Tissue|Rubber band|Small envelope|Felt-lined tray"],
+    ["Name something that can keep a jar from sliding in a bag.", "Towel|Cloth|Bubble wrap|Cardboard|Newspaper|Sock|Rubber liner|Foam sleeve"],
+    ["Name something people use to carry hot food without spilling it.", "Container|Tray|Bag|Bowl with lid|Thermos|Insulated carrier|Locking casserole dish|Stackable lunch tin"],
+    ["Name something you might use to protect a table from a craft project.", "Newspaper|Cardboard|Tarp|Tablecloth|Plastic sheet|Old towel|Cutting mat|Old shower curtain"],
+    ["Name something you can use to pull crumbs out of a narrow gap.", "Vacuum|Brush|Toothpick|Tweezers|Cotton swab|Compressed air|Sticky note|Keyboard cleaning gel"],
+    ["Name something people might reuse as gift wrapping.", "Newspaper|Paper bag|Cloth|Leftover wrapping paper|Tissue paper|Magazine pages|Old map|Fabric scrap"],
+    ["Name something people use to sort pieces of a jigsaw puzzle.", "Tray|Bowl|Table|Box lid|Plastic container|Cardboard|Silicone mat|Stackable sorting trays"],
+    ["Name something you could use to hold small parts during a repair.", "Bowl|Tray|Jar|Cup|Box|Magnet|Ice-cube tray|Magnetic screw dish"],
+    ["Name something that could make a room smell better without a spray.", "Open window|Candle|Potpourri|Incense|Flowers|Baking soda|Coffee grounds|Cedar blocks"],
+    ["Name something you could clip to a bag to make it easier to see at night.", "Flashlight|Reflector|Keychain light|Glow stick|Bike light|LED tag|Reflective ribbon|Running safety clip"],
+    ["Name something people use to block a draft under a door.", "Towel|Blanket|Draft stopper|Rug|Door sweep|Foam strip|Pool noodle|A long stuffed sock"],
+    ["Name something you can do to avoid slipping on a wet floor.", "Walk slowly|Wear grippy shoes|Dry the floor|Use a mat|Hold a railing|Put up a sign|Avoid the wet area|Wear non-slip shoe covers"],
+    ["Name something you could use to cover a sharp corner on a table.", "Foam|Rubber|Towel|Tape|Cushion|Corner guard|Pool noodle|Folded cardboard"],
+    ["Name something you might plug in only when you use it.", "Toaster|Hair dryer|Vacuum|Iron|Blender|Sewing machine|Soldering iron|Hand mixer"],
+    ["Name something that makes a bag easier to carry on a bike.", "Rack|Basket|Backpack straps|Bungee cord|Pannier|Saddlebag|Handlebar mount|Cargo net"],
+    ["Name something people use to turn food over while it cooks.", "Spatula|Tongs|Fork|Spoon|Chopsticks|Turner|Grill basket|Fish slice"],
+    ["Name something people put between stacked pans to avoid scratches.", "Towel|Paper|Cloth|Cardboard|Felt|Foam|Silicone mat|Cut-to-size shelf liner"],
+    ["Name something that could help keep a backpack upright.", "Chair|Wall|Hook|Box|Books|Corner|Cubby|Basket"],
+    ["Name something you could use to mark the right depth on a drill bit.", "Tape|Marker|Paint|Depth stop|Rubber band|Zip tie|Shaft collar|A narrow strip of colored vinyl"],
+    ["Name something people use to keep a hose from kinking.", "Reel|Guide|Coil|Spring guard|Swivel connector|Hose hanger|Corner protector|Anti-kink sleeve"],
+    ["Name something that helps vegetables stay fresh in a fridge.", "Drawer|Bag|Container|Paper towel|Cool temperature|Produce keeper|Vented box|Reusable mesh bag"],
+    ["Name something a photographer uses to hold a camera steady.", "Tripod|Monopod|Table|Wall|Beanbag|Gimbal|Clamp mount|Shoulder rig"],
+    ["Name something that people often tighten by hand.", "Lid|Screw|Nut|Cap|Strap|Faucet handle|Tripod knob|Thumbscrew"],
+    ["Name something designed to let air through while trapping larger items.", "Screen|Net|Mesh|Sieve|Filter|Colander|Window screen|Vacuum intake screen"],
+    ["Name something you can use to mark a page without writing on it.", "Bookmark|Sticky note|Receipt|Ribbon|Paper clip|Index tab|Photo|Magnetic page marker"],
+    ["Name something people might use to hide a cable.", "Tape|Cord cover|Rug|Desk|Baseboard|Cable sleeve|Wall channel|Under-desk tray"],
+    ["Name something a shop might use to make prices easier to change.", "Sticker|Price gun|Marker|Chalkboard|Tag|Sign holder|Digital shelf label|Magnetic price strip"],
+    ["Name something people use to keep track of borrowed items.", "List|Notebook|Spreadsheet|Receipt|Barcode|Tag|Sign-out sheet|Library loan card"],
+    ["Name something you might check to see whether a battery is low.", "Battery icon|Indicator light|Voltage|Device display|Multimeter|Tester|Warning beep|A battery test strip"],
+    ["Name something that makes a tool easier to find in a drawer.", "Label|Color|Divider|Tray|Organizer|Magnet|Bright tape|Foam tool outline"],
+    ["Name something you can do to keep glasses from fogging up.", "Wipe them|Warm them|Wash them|Improve airflow|Use anti-fog spray|Adjust mask fit|Use anti-fog cloth|Use a nose bridge strip"],
+    ["Name something you might use to keep a dog out of a garden bed.", "Fence|Gate|Net|Raised planter|Chicken wire|Plant border|Garden edging|Motion-activated sprinkler"],
+    ["Name something you could put on a chair leg to stop it scratching the floor.", "Felt|Rubber|Cork|Pad|Sock|Tape|Silicone cap|Furniture glide"],
+    ["Name something a bike rider might use to keep sweat out of their eyes.", "Headband|Cap|Bandana|Towel|Visor|Helmet pad|Sweatband|Doo-rag"],
+    ["Name something a cashier might need to open a package.", "Scissors|Box cutter|Knife|Keys|Tape cutter|Letter opener|Retractable blade|Safety carton opener"],
+    ["Name something you could use to keep drinks cold during a picnic.", "Ice|Cooler|Ice pack|Insulated bag|Frozen bottle|Thermos|Chilled sleeve|A bucket of ice"],
+    ["Name something that might stop a door from slamming.", "Doorstop|Hand|Wedge|Towel|Door closer|Felt pad|Rubber bumper|Soft-close hinge"],
+    ["Name something you can use to mark an item as yours.", "Name tag|Marker|Sticker|Tape|Paint|Ribbon|Engraving|Iron-on label"],
+    ["Name something that can help keep rain out of a backpack.", "Rain cover|Plastic bag|Poncho|Umbrella|Waterproof liner|Dry sack|Seam tape|Rain flap"],
+    ["Name something people use to keep a car windshield clear in cold weather.", "Defroster|Scraper|Brush|Cover|Heater|De-icer|Windshield cover|Heated wiper"],
+    ["Name something that makes a drawer easier to open.", "Handle|Knob|Pull|Grip|Cutout|Lubricant|Rollers|Push-to-open catch"],
+    ["Name something you could put under a hot pot to protect a table.", "Trivet|Potholder|Tile|Board|Metal rack|Silicone mat|Folded dry cloth|Cork pad"],
+    ["Name something you might notice if a freezer was left open.", "Melting ice|Frost|Ice cream softening|Warning beep|Wet floor|Warm thermometer reading|Condensation|A loose door seal"],
+    ["Name something people sometimes attach to a camera to change a picture.", "Lens|Filter|Flash|Diffuser|Lens hood|Reflector|Polarizer|Close-up attachment"],
+    ["Name something you could use to mark parts without leaving permanent marks.", "Chalk|Tape|Sticky note|String|Tag|Dry-erase marker|Grease pencil|Removable paint marker"],
+    ["Name something that could keep a water bottle upright in a car.", "Cup holder|Bag|Box|Towel|Seat pocket|Crate|Floor organizer|Non-slip mat"],
+  ],
+  challenge:[
+    ["Name something you can recognize by the pattern it leaves behind.", "Tire|Shoe|Stamp|Animal paw|Paint roller|Comb|Rake|Cookie press"],
+    ["Name something that tells you which way the wind is blowing without using a screen.", "Flag|Leaves|Smoke|Windsock|Grass|Bubbles|Weather vane|A ribbon tied to a pole"],
+    ["Name something that works better with a rough surface than a smooth one.", "Tire|Brake pad|Shoe sole|Sandpaper|Grip tape|Climbing hold|File|A whetstone"],
+    ["Name something that could reveal a problem before a machine actually stops.", "Noise|Vibration|Warning light|Smell|Heat|Leak|Slow startup|Pressure drop"],
+    ["Name something you can use to check whether a surface is flat.", "Ruler|Level|Straightedge|String|Rolling ball|Square|Feeler gauge|Optical flat"],
+    ["Name something that helps a moving wheel stay centered.", "Axle|Bearing|Hub|Spacer|Washer|Frame|Guide roller|Conical bushing"],
+    ["Name something people protect from fingerprints.", "Glass|Screen|Mirror|Photo|Lens|Polished metal|Evidence sample|Optical filter"],
+    ["Name something that should be replaced if it has a small crack.", "Helmet|Glass|Cup|Windshield|Tire|Hose|Electrical plug|Protective face shield"],
+    ["Name something that helps two parts slide without scraping each other.", "Oil|Grease|Roller|Bearing|Wax|Plastic slider|Felt pad|PTFE strip"],
+    ["Name something designed with a gap so a moving part can expand or shift.", "Bridge|Rail|Door|Deck|Window|Fence|Pipe joint|Expansion bearing"],
+    ["Name something where the direction of a thread or twist matters.", "Screw|Bolt|Bottle cap|Jar lid|Bike pedal|Pipe fitting|Light bulb|Turnbuckle"],
+    ["Name something that gets louder if a part works loose.", "Fan|Car|Bicycle|Washer|Chair|Dryer|Lawn mower|Exhaust heat shield"],
+    ["Name something that can tell you which direction something moved.", "Arrow|Tracks|Video|Footprints|Tire marks|Scuff marks|A wet trail|A one-way ratchet mark"],
+    ["Name something designed to bend when it takes a hit.", "Bumper|Spring|Helmet liner|Ski|Fishing rod|Rubber guard|Flexible bollard|Crushable corner protector"],
+    ["Name something that helps you line up holes in two separate pieces.", "Pin|Screw|Drill bit|Marker|Template|Clamp|Alignment punch|Tapered locating pin"],
+    ["Name something people use to reduce glare on a smooth surface.", "Shade|Curtain|Coating|Polarized glasses|Visor|Matte film|Camera polarizer|Anti-reflective spray"],
+    ["Name something that looks different underwater than it does in air.", "Coin|Hand|Stick|Rock|Light|Fabric|Hair|A reflection"],
+    ["Name something designed to change shape when it gets wet.", "Sponge|Towel|Paper|Wood|Clay|Water bead|Compressed sponge|Expanding gasket"],
+    ["Name something that can swell when it gets hot.", "Balloon|Bread|Tire|Metal|Wood|Rice|Microwave popcorn bag|Sealed air pillow"],
+    ["Name something whose weight can tell you how much is left inside.", "Fuel tank|Water bottle|Soap dispenser|Propane cylinder|Paint can|Flour bag|CO2 cartridge|A fire extinguisher"],
+    ["Name something you can inspect by shining a light behind it.", "Paper|Fabric|Film|Glass|Leaf|Egg|Photographic slide|A clear plastic seam"],
+    ["Name something that is often stored rolled so it does not crease.", "Poster|Mat|Carpet|Paper|Fabric|Canvas|Film|Architectural drawing"],
+    ["Name something people use to check whether a light is reaching the right spot.", "Eye|Phone camera|Paper|Mirror|Light meter|Target|Photodiode|Reflective alignment card"],
+    ["Name something a repairer can use to pick up something too small for fingers.", "Tweezers|Tongs|Pliers|Magnet|Vacuum pen|Tacky stick|Forceps|Spring-loaded parts gripper"],
+    ["Name something that is easier to open if you break its seal first.", "Jar|Bottle|Can|Paint tin|Food pouch|Vacuum bag|Plastic tray|Valve-sealed container"],
+    ["Name something that could soften the impact of a door closing.", "Rubber|Felt|Foam|Spring|Damper|Bumper|Soft-close hinge|Hydraulic door closer"],
+    ["Name something used to test whether a part will move freely.", "Finger|Mallet|Handle|Hand crank|Test rig|Wrench|Feeler gauge|A low-speed motor drive"],
+    ["Name something that can help you tell if a wall is hollow behind the surface.", "Knock|Stud finder|Magnet|Small drill hole|Inspection camera|Thermal image|Sound probe|Borescope"],
+    ["Name something that works partly because it traps air inside.", "Life jacket|Insulation|Air mattress|Pool float|Bubble wrap|Tire|Double-pane window|Down jacket"],
+    ["Name something you might stand on to reach a high shelf.", "Step stool|Ladder|Chair|Bench|Platform|Stair|Sturdy crate|Folding step"],
+    ["Name something that lets a part move in one direction but holds it in the other.", "Ratchet|Check valve|Zip tie|Clutch|Cam buckle|Click pen|Freewheel|One-way bearing"],
+    ["Name something that can make noise when you bend it.", "Paper|Plastic|Cardboard|Wood|Tin foil|Leather|Thin sheet metal|Frozen twig"],
+    ["Name something people use to decide on a paint color.", "Paint card|Sample pot|Swatch|Photo|Color chart|Painted test patch|Room mockup|Color wheel"],
+    ["Name something that helps a container pour neatly.", "Spout|Funnel|Lip|Handle|Nozzle|Lid|Pour-over attachment|Flow restrictor"],
+    ["Name something that helps a line stay straight while you work.", "Ruler|String|Level|Chalk line|Tape|Guide|Clamped straightedge|Laser guide"],
+    ["Name something you can use to check which way a slight slope goes.", "Water|Marble|Level|Ball|Phone level app|Rolling can|Plumb line|Digital inclinometer"],
+    ["Name something designed to bend out of the way and spring back.", "Spring|Rubber band|Doorstop|Rubber flap|Wiper blade|Flexible bollard|Brush bristle|Plastic living hinge"],
+    ["Name something that makes it easier to remove a stuck screw.", "Screwdriver|Pliers|Penetrating oil|Impact driver|Rubber band|Heat|Extractor bit|Left-handed drill bit"],
+    ["Name something that can be identified by the sound it makes when tapped.", "Glass|Wood|Metal|Ceramic|Drum|Tile|Watermelon|Hollow pipe"],
+    ["Name something designed to stay level while you move it.", "Tray|Gimbal|Camera stabilizer|Drink holder|Leveling platform|Serving trolley|Stabilized mount|Self-leveling crane basket"],
+    ["Name something a builder would check twice before cutting.", "Length|Width|Angle|Depth|Marking line|Blade position|Grain direction|Kerf allowance"],
+    ["Name something that prevents a cable from wearing out where it bends.", "Sleeve|Guide|Boot|Spring|Wrap|Clamp|Strain relief|Fabric loom"],
+    ["Name something that helps an object become visible against a dark background.", "Light|Reflector|Bright paint|Glow sticker|Reflective tape|White clothing|Backlighting|Fluorescent thread"],
+    ["Name something that can detect movement without being touched.", "Camera|Motion detector|Radar|Sensor|Infrared sensor|Light beam|Thermal camera|Lidar"],
+    ["Name something that can break if it heats up or cools down too fast.", "Glass|Mug|Ceramic plate|Mirror|Tile|Cast iron pan|Porcelain sink|Glass baking dish"],
+    ["Name something that helps a grip stay firm in the rain.", "Rubber|Grip tape|Gloves|Texture|Grooves|Silicone sleeve|Knurling|Textured cork"],
+    ["Name something you can use to check whether an object is centered in a frame.", "Ruler|Tape measure|String|Level|Center marks|Template|Calipers|Center-finding square"],
+    ["Name something people use to see tiny features on a surface.", "Magnifying glass|Microscope|Phone zoom|Macro lens|Hand lens|Inspection camera|Jeweler’s loupe|Digital microscope"],
+    ["Name something that could prevent a loose object from vibrating against metal.", "Rubber|Foam|Cloth|Tape|Gasket|Padding|Silicone bumper|Felt-backed spacer"],
+    ["Name something that could hold a round object still while you work on it.", "Vise|Clamp|Hand|Rubber mat|Tray|Chocks|Pipe clamp|V-block"],
+  ],
+};
+
+const soloBank = [...questionBank,...datedBank,...Object.entries(EXTRA_SOLO_PROMPTS).flatMap(([difficulty,prompts]) =>
+  prompts.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
+)];
+
 function datedQuestions(day, difficulty) {
   const questions = datedBank.filter(question => question.difficulty === difficulty);
   return rotateBank(questions,day,4);
@@ -526,7 +530,7 @@ function rotateBank(questions, day, count, offset = 0) {
 
 function dailyQuestions(day) {
   const handcrafted = ['easy','medium','challenge'].map((difficulty, index) =>
-    rotateBank(questionBank.filter(q => q.difficulty === difficulty), day, 2, index * 11));
+    rotateBank(soloBank.filter(q => q.difficulty === difficulty && !datedBank.includes(q)), day, 2, index * 11));
   const generated = ['easy','medium','challenge'].map((difficulty,index) => datedQuestions(day,difficulty)[(Math.floor(day.number / 4)+index) % 4]);
   const warmup = [handcrafted[0][0], handcrafted[0][1]];
   const middle = handcrafted[1];
@@ -547,11 +551,7 @@ const DEPTH_PATTERNS = [
 
 function makeUnlimitedDeck(day) {
   const dailyPrompts = new Set(dailyQuestions(day).map(q => q.prompt));
-  return Object.keys(DATED_QUESTIONS).flatMap((difficulty, index) => [
-    ...rotateBank(questionBank.filter(q => q.difficulty === difficulty), day, 12, index * 7)
-      .filter(q => !dailyPrompts.has(q.prompt)),
-    ...datedQuestions(day,difficulty).filter(q => !dailyPrompts.has(q.prompt))
-  ]);
+  return shuffle(soloBank.filter(q => !dailyPrompts.has(q.prompt)));
 }
 
 function drawUnlimitedQuestion(current) {
@@ -564,21 +564,17 @@ function drawUnlimitedQuestion(current) {
   } catch {
     // Continue with the in-memory deck.
   }
-  const withinRun = new Set(current.game.questions.map(q => q.prompt));
-  const seen = new Set([...current.previousPrompts,...used]);
-  const fresh = deck.filter(q => !seen.has(q.prompt) && !withinRun.has(q.prompt));
+  const seenToday = new Set(used);
+  const available = deck.filter(q => !seenToday.has(q.prompt));
+  const fresh = available.filter(q => !current.previousPrompts.has(q.prompt));
+  const pool = fresh.length ? fresh : available;
+  if (!pool.length) return null;
+
   const depthBand = total < 120 ? 0 : total < 300 ? 1 : 2;
   const pattern = DEPTH_PATTERNS[depthBand];
   const preferred = pattern[index % pattern.length];
-  const candidates = fresh.filter(q => q.difficulty === preferred);
-  const available = candidates.length ? candidates : fresh;
-  const dailyPrompts = new Set(dailyQuestions(day).map(q => q.prompt));
-  const reserves = available.length ? [] : [...questionBank,...datedBank].filter(q =>
-    !seen.has(q.prompt) && !withinRun.has(q.prompt) && !dailyPrompts.has(q.prompt));
-  const matchingReserves = reserves.filter(q => q.difficulty === preferred);
-  const pool = available.length ? available : matchingReserves.length ? matchingReserves : reserves;
-  if (!pool.length) return null;
-  const selection = pool[Math.floor(Math.random() * pool.length)];
+  // A new run starts anywhere in the shuffled pool. Later rounds still ramp up.
+  const selection = (index ? pool.find(q => q.difficulty === preferred) : null) || pool[0];
   used = [...used,selection.prompt];
   deckState = {day:day.key,used};
   try {
@@ -593,7 +589,7 @@ function normalizeGuess(text) {
   return run.mode === 'classic' ? guess : unlimitedWords(guess);
 }
 
-let pack=clone(DEMO),draft=null,selected=0,screen='home',dirty=false,sound=true,ctx=null,run=null,timer=null,visualDepth=0,targetDepth=0,toastTimer=null,readTimer=null;
+let pack=clone(DEMO),draft=null,selected=0,screen='home',dirty=false,sound=true,ctx=null,run=null,timer=null,visualDepth=0,targetDepth=0,visualSurface=0,toastTimer=null,readTimer=null,descentPulse=0;
 function normalize(s){return s.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')}
 function migrate(p){if(!p||p.format!=='deep-dive'||![1,2].includes(p.version))throw Error('This is not a supported Deep Dive pack.');p=clone(p);if(p.version===1){p.categories=clone(DEFAULT_CATEGORIES);if(!Array.isArray(p.questions))throw Error('Questions must be a list.');for(const q of p.questions){if(!Array.isArray(q.answers))throw Error('Answers must be a list.');for(const a of q.answers){if(!Number.isInteger(a.points)||a.points<0||a.points>100)throw Error('Invalid points in the older pack.');let cat=p.categories.find(c=>c.points===a.points);if(!cat){cat={id:'legacy-'+a.points,name:a.points+' points',points:a.points,color:'#9bacc5'};p.categories.push(cat)}a.category=cat.id;delete a.points}}p.version=2}return p}
 function validate(input){const p=migrate(input);if(typeof p.title!=='string'||!p.title.trim()||p.title.length>120)throw Error('Add a title (up to 120 characters).');if(typeof p.description!=='string'||p.description.length>2000)throw Error('Keep the description under 2,000 characters.');if(!Number.isInteger(p.seconds)||p.seconds<5||p.seconds>180)throw Error('Set a whole-number time limit from 5 to 180 seconds.');if(!Array.isArray(p.categories)||p.categories.length<1||p.categories.length>50)throw Error('Include 1–50 scoring categories.');let ids=new Set(),names=new Set();const categories=p.categories.map(c=>{if(typeof c.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(c.id)||ids.has(c.id))throw Error('Category IDs must be unique.');if(typeof c.name!=='string'||!c.name.trim()||c.name.length>60||names.has(normalize(c.name)))throw Error('Give each category a unique name, up to 60 characters.');if(!Number.isInteger(c.points)||c.points<0||c.points>10000)throw Error('Category points must be whole numbers from 0 to 10,000.');ids.add(c.id);names.add(normalize(c.name));return{id:c.id,name:c.name.trim(),points:c.points,color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8dc8e5'}});if(!Array.isArray(p.questions)||p.questions.length<1||p.questions.length>100)throw Error('Include 1–100 questions.');return {format:'deep-dive',version:2,title:p.title.trim(),description:p.description,seconds:p.seconds,categories,questions:p.questions.map((q,i)=>{if(typeof q.prompt!=='string'||!q.prompt.trim()||q.prompt.length>500)throw Error(`Question ${i+1}: add a prompt under 500 characters.`);if(!Array.isArray(q.answers)||q.answers.length<1||q.answers.length>1000)throw Error(`Question ${i+1}: include 1–1,000 answers.`);const seen=new Set();return{prompt:q.prompt.trim(),answers:q.answers.map(a=>{if(typeof a.text!=='string'||!a.text.trim()||a.text.length>150)throw Error(`Question ${i+1}: each answer needs a name under 150 characters.`);if(!ids.has(a.category))throw Error(`Question ${i+1}: choose a category for every answer.`);if(!Array.isArray(a.aliases)||a.aliases.length>30||a.aliases.some(s=>typeof s!=='string'||!s.trim()||s.length>150))throw Error(`Question ${i+1}: invalid alternate spellings.`);for(const s of new Set([a.text,...a.aliases].map(normalize))){if(seen.has(s))throw Error(`Question ${i+1}: “${s}” belongs to more than one answer.`);seen.add(s)}return{text:a.text.trim(),category:a.category,aliases:a.aliases.map(s=>s.trim())}})}})}}
@@ -605,7 +601,7 @@ function tone(freq=440,dur=.16,delay=0,type='sine',vol=.065,end=freq){if(!sound)
 function splash(){if(!sound)return;tone(320,.55,0,'sine',.04,65);tone(620,.4,.08,'triangle',.015,110);try{if(!ctx)return;const n=ctx.createBuffer(1,ctx.sampleRate*.35,ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.18;const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=n;filter.type='lowpass';filter.frequency.value=700;g.gain.setValueAtTime(.45,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);src.connect(filter);filter.connect(g);g.connect(ctx.destination);src.start()}catch{}}
 function chime(points){const max=Math.max(1,...run.game.categories.map(c=>c.points));[220,330,440,points/max>.8?880:550].forEach((f,i)=>tone(f,.4,i*.1,'triangle',.04))}
 function stop(){clearInterval(timer);clearInterval(readTimer);timer=null;readTimer=null}
-function setScreen(s){screen=s;document.body.dataset.screen=s;needsPaint=true}
+function setScreen(s){screen=s;document.body.dataset.screen=s}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
 function home() {
@@ -620,11 +616,10 @@ function home() {
   }).format(new Date(day.key + 'T18:00:00Z'));
   const best = dailyBest(day);
   app.innerHTML = `<section class="home">
-    <div class="masthead"><h1>Deep Dive</h1><div class="desc">Find a fitting answer that few others would think of.</div></div>
-    <div class="water-passage" aria-hidden="true"></div>
+    <div class="masthead"><h1>DEEP DIVE</h1><div class="desc">Find a fitting answer that few others would think of.</div></div>
     <div class="launch-pad">
       <button class="primary begin" id="start">START UNLIMITED <span aria-hidden="true">↓</span></button>
-      <p class="mode-detail">3 lives · Fresh deck each day · Harder prompts at depth</p>
+      <p class="mode-detail">3 lives · Shuffled deck · Harder prompts at depth</p>
       <div class="mode-grid">
         <button class="mode-card" id="daily"><strong>Daily Dive</strong><small>${esc(date)} · 7 questions${best ? ' · Best '+best+' pts' : ''}</small></button>
         <button class="mode-card" id="party"><strong>Reef Rally</strong><small>Pass the puffer · 3 AI rivals</small></button>
@@ -654,7 +649,7 @@ function help() {
     <p>Think of a fitting answer before time runs out. Obvious answers score less. Each point takes you 10 metres deeper.</p>
     <p><b>Unlimited</b> starts with three air tanks. Skipping or running out of time without an accepted answer costs one. Invalid guesses can be retried while there’s time. After a rejected guess you can use one Freebie per run for 10 points.</p>
     <p><b>Practice</b> lets you keep going after any number of skips or timeouts. Each round shows a few possible answers so you can see what scores well.</p>
-    <p><b>Daily Dive</b> gives everyone the same seven prompts. Daily and Unlimited decks refresh at midnight Central.</p>
+    <p><b>Daily Dive</b> gives everyone the same seven prompts. Daily Dive resets at midnight Central. Unlimited reshuffles on each run and tracks questions you’ve seen in this browser.</p>
     <p><b>Reef Rally</b> is a turn-based game against three computer rivals. Give a valid answer no one has used in the category to pass the puffer. It swells as its hidden clock runs down. If it pops on you, you lose a life. Rarer answers charge an extra life. The last diver standing wins.</p>
     <p><b>Custom games</b> lets you play, edit or export a standalone question pack.</p>
     <p><small>Rarity is estimated. When online, the game can check guesses outside its answer bank with AI.</small></p>
@@ -1221,7 +1216,7 @@ function dailyBest(day, score) {
 
 function drawPracticeQuestion(current) {
   if (!current.practiceDeck.length) {
-    current.practiceDeck = shuffle([...questionBank,...datedBank]);
+    current.practiceDeck = shuffle([...soloBank]);
     const last = current.game.questions.at(-1);
     if (current.practiceDeck.at(-1) === last) {
       current.practiceDeck.unshift(current.practiceDeck.pop());
@@ -1273,7 +1268,7 @@ function start(mode = 'classic') {
   };
   const endless = unlimited || mode === 'practice';
   run={game,mode,day,unlimited,endless,index:0,total:0,results:[],phase:'reading',attempts:0,
-    freebieAvailable:unlimited,lives:unlimited ? 3 : null,deck:unlimited ? makeUnlimitedDeck(day) : null,previousPrompts:[]};
+    freebieAvailable:unlimited,lives:unlimited ? 3 : null,deck:unlimited ? makeUnlimitedDeck(day) : null,previousPrompts:new Set()};
   if (unlimited) {
     try {
       const expiration = new Date((day.number-30)*dayMilliseconds);
@@ -1285,7 +1280,7 @@ function start(mode = 'classic') {
           localStorage.removeItem(key);
         } else if (date < day.key) {
           const past = JSON.parse(localStorage.getItem(key));
-          if (Array.isArray(past?.used)) run.previousPrompts.push(...past.used);
+          if (Array.isArray(past?.used)) past.used.forEach(prompt => run.previousPrompts.add(prompt));
         }
       }
     } catch {
@@ -1308,7 +1303,7 @@ function start(mode = 'classic') {
   splash();
   question();
 }
-function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="water-passage" aria-hidden="true"></div><div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
 function startReadingCountdown(display, ready) {
   const end = performance.now() + 5000;
   readTimer = setInterval(() => {
@@ -1340,6 +1335,7 @@ function finish(answer, raw, corrected=false) {
   const finished = noAir || (!run.endless && run.index + 1 === run.game.questions.length);
   run.total += points;
   targetDepth = run.total * 10;
+  descentPulse = 1;
   run.results.push({
     prompt:run.game.questions[run.index].prompt,raw,answer:answer?.text || null,
     category:cat?.id || null,points,corrected,attempts:run.attempts
@@ -1351,7 +1347,7 @@ function finish(answer, raw, corrected=false) {
     cat?.id === FREEBIE.id ? 'Freebie used. Down we go.' :
     answer && run.mode !== 'classic' ? TIER_HINTS[cat?.id] :
     answer ? 'Answer locked.' : 'No points this round.';
-  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}<div class="water-passage" aria-hidden="true"></div>
+  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}
     <div class="reward pixel-panel" style="--tier:${cat?.color || '#8ea5c2'}">
       ${icon(cat)}<div class="tier-name">${esc(cat?.name || (noAir ? 'OUT OF AIR' : 'MISSED'))}</div>
       <div class="locked-answer">${answer ? '“'+esc(answer.text)+'”' : esc(raw)}</div>
@@ -1383,352 +1379,99 @@ function finish(answer, raw, corrected=false) {
 function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const best=run.mode==='daily'?dailyBest(run.day,run.total):0;const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game))),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p>${run.mode==='daily' ? `<p class="daily-best">Best today: ${best} points</p>` : ''}<div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore built-in answers ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
 app.querySelectorAll('.log-question').forEach(el=>{const i=+el.dataset.question,q=run.game.questions[i],r=run.results[i];function reveal(filter=''){const n=normalize(filter);const groups=run.game.categories.slice().sort((a,b)=>b.points-a.points).map(cat=>{const list=q.answers.filter(a=>a.category===cat.id&&[a.text,...a.aliases].some(s=>normalize(s).includes(n))).sort((a,b)=>a.text.localeCompare(b.text));if(!list.length)return '';return `<section class="reveal-category" style="--tier:${cat.color}"><h3><span>${esc(cat.name)} (${list.length})</span><span>${cat.points} pts</span></h3>${list.map(a=>`<div class="reveal-answer ${r.answer===a.text?'mine':''}"><span>${esc(a.text)}</span>${r.answer===a.text?'<small>YOUR ANSWER ✓</small>':''}</div>`).join('')}</section>`}).join('');el.querySelector('.answer-scroll').innerHTML=groups||'<p>No matching answers.</p>'}el.addEventListener('toggle',()=>{if(el.open&&!el.dataset.loaded){reveal();el.dataset.loaded='true'}});el.querySelector('input').oninput=e=>reveal(e.target.value)});
 $('#replay').onclick=()=>start(run.mode);$('#back').onclick=home;const txt=()=>`DEEP DIVE — ${run.game.title}\n${run.total*10} m • ${run.total}/${max} points\n`+run.results.map((r,i)=>`${i+1}. ${r.answer?'◆':'◇'} ${r.points} pts${r.category?' · '+category(r.category,run.game).name:''}`).join('\n');$('#saveResults').onclick=()=>download(txt(),slug()+'-results.txt','text/plain');$('#copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Results copied.')}catch{dialog(`<h2>COPY YOUR RESULTS</h2><textarea id="copyText" rows="12" readonly>${esc(txt())}</textarea><p>Press Ctrl+C (or Cmd+C).</p><button id="copyDone">DONE</button>`);$('#copyText').select();$('#copyDone').onclick=closeDialog}}}
-$('#homeBtn').onclick=()=>{if((screen==='play'||(screen==='party'&&['reading','turn'].includes(rally?.phase)))&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">The ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
-// The viewport follows the player's depth. Sea life and light are drawn at
-// each frame so the move into a different zone is continuous.
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const WATER_ZONES = [
-  {depth:0, label:'Sunlight zone', palette:[[49,166,190],[18,100,138],[9,51,91]]},
-  {depth:200, label:'Twilight zone', palette:[[16,89,140],[13,57,107],[10,33,76]]},
-  {depth:1000, label:'Midnight zone', palette:[[16,37,76],[10,21,53],[7,13,37]]},
-  {depth:4000, label:'Abyss', palette:[[13,19,45],[8,11,33],[4,9,25]]},
-  {depth:6000, label:'Trench', palette:[[12,15,33],[7,10,25],[3,7,17]]}
-];
-const motes = Array.from({length:60}, (_,i) => ({
-  x:(i*73%127)/127, y:(i*31%101)/101, size:.55+(i%4)*.32, speed:6+(i%11)
-}));
-const scene = $('.dive-window canvas');
-const water = scene.getContext('2d');
-const zoneLabel = $('.dive-window figcaption');
-let sceneWidth = 0, sceneHeight = 0, sceneTime = 0;
-let lastFrame = 0, lastPaint = 0, needsPaint = true, canvasRatio = 1, lastZone = -1;
-let lastDepthLabel;
-
-function resizeDescent() {
-  if (!scene) return;
-  sceneWidth = scene.clientWidth;
-  sceneHeight = scene.clientHeight;
-  canvasRatio = Math.min(devicePixelRatio || 1,2);
-  scene.width = Math.max(1,Math.round(sceneWidth*canvasRatio));
-  scene.height = Math.max(1,Math.round(sceneHeight*canvasRatio));
-  water.setTransform(canvasRatio,0,0,canvasRatio,0,0);
-  needsPaint = true;
+$('#homeBtn').onclick=()=>{if((screen==='play'||(screen==='party'&&['reading','turn'].includes(rally?.phase)))&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
+// Pixel ocean renderer. Its artwork is embedded so it also works offline.
+const canvas=$('#ocean'),c=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w=0,h=0,last=0,sceneTime=0,surfaceY=0;const bubbles=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.016+.005,r:Math.random()<.7?1:2})),fish=Array.from({length:25},()=>({x:Math.random(),y:Math.random()*1500,s:Math.random()*.014+.009,size:Math.floor(Math.random()*3)+2,dir:Math.random()<.5?-1:1}));
+function resize(){w=Math.ceil(innerWidth/3);h=Math.ceil(innerHeight/3);canvas.width=w;canvas.height=h;c.imageSmoothingEnabled=false;if(!surfaceY)surfaceY=h*.53}window.addEventListener('resize',resize);resize();
+function rect(x,y,width,height,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(width),Math.round(height))}
+function cloud(x,y,scale) {
+  c.save();
+  c.translate(x,y);
+  c.scale(scale,scale);
+  const fill=c.createLinearGradient(0,-4,0,18);
+  fill.addColorStop(0,'#ebffffcc');
+  fill.addColorStop(.67,'#e7ffff81');
+  fill.addColorStop(1,'#bfedfb00');
+  c.fillStyle=fill;
+  c.beginPath();
+  c.moveTo(-12,16);
+  c.bezierCurveTo(0,11,6,15,13,7);
+  c.bezierCurveTo(20,-1,29,-5,37,1);
+  c.bezierCurveTo(39,2,41,6,45,5);
+  c.bezierCurveTo(52,2,58,12,69,13);
+  c.lineTo(76,18);
+  c.lineTo(-12,18);
+  c.closePath();
+  c.fill();
+  c.restore();
 }
-window.addEventListener('resize',resizeDescent);
-reducedMotion.addEventListener('change',() => {needsPaint = true});
-window.addEventListener('scroll',() => {needsPaint = true},{passive:true});
-resizeDescent();
-
-function mixColor(a,b,amount) {
-  return `rgb(${a.map((v,i) => Math.round(v+(b[i]-v)*amount)).join(',')})`;
-}
-
-function shape(color,path) {
-  water.beginPath();
-  path(water);
-  water.fillStyle = color;
-  water.fill();
-}
-
-function oval(x,y,rx,ry,color,tilt=0) {
-  shape(color,g => g.ellipse(x,y,rx,ry,tilt,0,Math.PI*2));
-}
-
-function swimFish(x,y,size,color) {
-  water.save();
-  water.translate(x,y);
-  water.scale(size,size);
-  shape(color,g => {
-    g.moveTo(12,0);g.bezierCurveTo(7,-5,-1,-6,-7,-1);
-    g.lineTo(-14,-5);g.lineTo(-12,0);g.lineTo(-14,5);g.lineTo(-7,1);
-    g.bezierCurveTo(-1,6,9,4,12,0);
-  });
-  water.fillStyle = '#aaf2f066';
-  water.fillRect(7,-1,1.2,1.2);
-  water.restore();
-}
-
-function drawTurtle(x,y) {
-  water.save();
-  water.translate(x,y);
-  for (const side of [-1,1]) {
-    const flap = Math.sin(sceneTime*.003+side)*.22;
-    oval(-15,side*14,21,6,'#639d91',side*.68+flap);
-    oval(11,side*11,10,5,'#608d7e',side*-.63);
+function boat(x,y,t){c.save();c.translate(Math.round(x),Math.round(y+(reduced?0:Math.sin(t*.001)*1.3)));c.fillStyle='#082b3b';[[0,0,40,3],[2,3,35,3],[6,6,27,2],[14,-9,16,10],[16,-11,18,2],[18,-25,2,17],[35,-3,9,3]].forEach(b=>c.fillRect(...b));c.fillStyle='#b9ddea';c.fillRect(17,-7,3,5);c.fillRect(23,-7,3,5);c.fillStyle='#fa4e89';c.fillRect(10,-25,8,5);c.fillRect(8,-23,3,2);c.restore()}
+function fishSprite(x,y,s,dir,color){c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir,1);rect(-s,-s/2,s*3,s,color);rect(0,-s,s,s*2,color);rect(-s*2,-s,s/2,s*2,color);rect(-s*1.5,-s/2,s,s,color);c.restore()}
+function jelly(x,y,t,color){c.save();c.translate(Math.round(x),Math.round(y));rect(-5,-3,10,3,color);rect(-7,0,14,5,color);rect(-4,-5,8,2,color);for(let j=-5;j<=5;j+=3){let bend=reduced?0:Math.sin(t*.002+j)*2;rect(j,5,1,6,color);rect(j+bend,11,1,5,color)}c.restore()}
+function paintWaterLight(deep) {
+  const waterTop = Math.max(0,surfaceY);
+  if (waterTop >= h) return;
+  const glow = c.createRadialGradient(w*.63,waterTop,0,w*.63,waterTop,Math.max(w,h)*.86);
+  glow.addColorStop(0,`rgba(113,236,219,${.34*(1-deep)})`);
+  glow.addColorStop(.54,`rgba(47,143,176,${.10*(1-deep)})`);
+  glow.addColorStop(1,'rgba(4,20,45,0)');
+  c.fillStyle=glow;
+  c.fillRect(0,waterTop,w,h-waterTop);
+  const fade=c.createLinearGradient(0,waterTop,0,h);
+  fade.addColorStop(0,`rgba(161,251,236,${.13*(1-deep)})`);
+  fade.addColorStop(.7,'rgba(118,201,230,0)');
+  c.fillStyle=fade;
+  for(let i=0;i<9;i++){
+    const sway=Math.sin(sceneTime*.00045+i)*w*.035;
+    const origin=w*(.30+i*.064)+sway;
+    const end=origin+w*(.19+i*.025);
+    c.beginPath();
+    c.moveTo(origin,waterTop);
+    c.lineTo(origin+w*.012,waterTop);
+    c.lineTo(end+w*(.041+(i%3)*.013),h);
+    c.lineTo(end,h);
+    c.fill();
   }
-  oval(-2,0,24,13,'#3c746c');
-  const shell = water.createLinearGradient(0,-14,0,13);
-  shell.addColorStop(0,'#a9c395');shell.addColorStop(.55,'#688f74');shell.addColorStop(1,'#456d68');
-  oval(-3,-3,22,10,shell);
-  water.strokeStyle='#285a5859';
-  water.lineWidth=.85;
-  for (const [ox,oy,rx,ry] of [[-3,-4,9,5],[-16,-4,6,3],[-10,3,5,2],[10,-3,5,4],[4,3,5,2]]) {
-    water.beginPath();
-    for (let i=0;i<=6;i++) {
-      const angle=i*Math.PI/3;
-      const dx=ox+Math.cos(angle)*rx,dy=oy+Math.sin(angle)*ry;
-      if (!i) water.moveTo(dx,dy); else water.lineTo(dx,dy);
+  if(surfaceY <= 1) return;
+  for(let i=0;i<14;i++){
+    const y=waterTop+3+i*(1.9+i*.22);
+    if(y>=h) break;
+    c.strokeStyle=`rgba(183,245,239,${.22*(1-i/15)*(1-deep)})`;
+    c.beginPath();
+    for(let x=0;x<=w+4;x+=4){
+      const wave=y+Math.sin(x*.04+i*.50+sceneTime*.00066)*(1+i*.11);
+      if(x===0)c.moveTo(x,wave);else c.lineTo(x,wave);
     }
-    water.stroke();
-  }
-  oval(21,-1,8,6,'#72b1a2');
-  oval(25,-3,1.1,1.1,'#102f36');
-  water.restore();
-}
-
-function drawJelly(x,y,size,light) {
-  water.save();
-  water.translate(x,y);
-  water.scale(size,size);
-  water.shadowColor = light;
-  water.shadowBlur = 10;
-  for (let i=-2;i<=2;i++) {
-    water.beginPath();
-    water.moveTo(i*4,2);
-    water.bezierCurveTo(i*4+6,13,i*4-4,16,i*5+Math.cos(sceneTime*.003+i)*5,27+Math.abs(i)*2);
-    water.strokeStyle = light;
-    water.lineWidth = .7;
-    water.stroke();
-  }
-  shape(light,g => {
-    g.moveTo(-13,2);g.bezierCurveTo(-13,-17,13,-17,13,2);
-    g.quadraticCurveTo(0,8,-13,2);
-  });
-  water.shadowBlur = 0;
-  oval(-4,-6,4,2,'#ccf6ff90',-.38);
-  water.restore();
-}
-
-function drawAngler(x,y) {
-  water.save();
-  water.translate(x,y);
-  oval(0,0,22,13,'#29244a');
-  shape('#302550',g => {
-    g.moveTo(-15,1);g.lineTo(-30,-10);g.lineTo(-27,10);g.closePath();
-  });
-  oval(15,5,10,5,'#141b35');
-  oval(9,-4,2.1,2.1,'#a4f7e3');
-  water.beginPath();
-  water.moveTo(3,-10);water.quadraticCurveTo(15,-35,27,-21);
-  water.strokeStyle='#6cb3ae';water.lineWidth=1.2;water.stroke();
-  water.shadowColor='#83ffd7';water.shadowBlur=12;
-  oval(28,-20,3.2,3.2,'#b9ffe3');
-  water.restore();
-}
-
-function drawDiver(x,y,tilt,scale) {
-  const lighter = Math.max(.65,1-visualDepth/4200);
-  water.save();
-  water.translate(x,y);
-  water.scale(scale,scale);
-  water.rotate(tilt);
-  // Fins and bent legs.
-  water.lineCap='round';
-  water.strokeStyle='#141e31';
-  water.lineWidth=8;
-  for (const pos of [-5,5]) {
-    water.beginPath();
-    water.moveTo(-13,pos);water.lineTo(-28,pos+4);water.lineTo(-39,pos-1);
-    water.stroke();
-    shape('#172638',g=>{
-      g.moveTo(-36,pos+1);g.lineTo(-53,pos+5);g.lineTo(-55,pos-6);g.lineTo(-41,pos-5);g.closePath();
-    });
-    shape('#478b91',g=>{
-      g.moveTo(-43,pos-4);g.lineTo(-53,pos-6);g.lineTo(-53,pos-3);g.lineTo(-45,pos);g.closePath();
-    });
-  }
-  oval(-2,0,19,10,'#142637');
-  oval(-6,-7,15,5,'#9ab0b8',-.035);
-  oval(6,-7,3,4,'#c3ccd0');
-  water.strokeStyle='#2c4457';
-  water.lineWidth=4;
-  water.beginPath();
-  water.moveTo(6,-9);water.quadraticCurveTo(15,-12,19,-3);water.stroke();
-  water.strokeStyle='#305263';water.lineWidth=5;
-  water.beginPath();
-  water.moveTo(7,5);water.lineTo(16,10);water.lineTo(27,7);water.stroke();
-  oval(18,-1,9,8,'#253746');
-  oval(23,0,5,4.6,'#91dbd8');
-  oval(24,-1.8,2,1,'#d4ffff');
-  oval(25,3,3,1.5,'#506f7b');
-  water.strokeStyle=`rgba(128,224,223,${lighter*.58})`;
-  water.lineWidth=.9;
-  water.beginPath();
-  water.moveTo(-17,-5);water.quadraticCurveTo(-7,-12,10,-8);water.stroke();
-  // The lamp is visible through the water even after sunlight fades.
-  const lamp = water.createLinearGradient(27,7,130,22);
-  lamp.addColorStop(0,'rgba(160,245,222,.34)');
-  lamp.addColorStop(1,'rgba(98,210,196,0)');
-  shape(lamp,g=>{g.moveTo(27,7);g.lineTo(125,-5);g.lineTo(130,47);g.closePath()});
-  oval(28,7,3.7,2.5,'#dafff0',.12);
-  water.restore();
-  for (let i=0;i<5;i++) {
-    const drift = (sceneTime*.035+i*11)%52;
-    const bx = x+scale*18+Math.sin(drift*.2+i)*4;
-    const by = y-11-drift;
-    water.strokeStyle=`rgba(210,250,255,${(1-drift/52)*.6})`;
-    water.lineWidth=.75;
-    water.beginPath();
-    water.arc(bx,by,1+drift/30,0,Math.PI*2);
-    water.stroke();
+    c.stroke();
   }
 }
 
-function drawBackgroundRidges(w,h,depth) {
-  for (let layer=0;layer<2;layer++) {
-    const ledge = h*(.77+layer*.13);
-    for (const side of [0,1]) {
-      water.save();
-      if (side) { water.translate(w,0);water.scale(-1,1); }
-      const fade = water.createLinearGradient(0,ledge-40,0,h);
-      fade.addColorStop(0,depth<300 ? '#254d6c00' : '#20254900');
-      fade.addColorStop(1,layer ? '#030f2680' : '#24485c65');
-      shape(fade,g=>{
-        g.moveTo(0,ledge-70+side*38);
-        g.bezierCurveTo(w*.028,ledge-66,w*.075,ledge-19,w*.12,ledge-24);
-        g.bezierCurveTo(w*.17,ledge-31,w*.235,ledge+12,w*.34,h);
-        g.lineTo(0,h);g.closePath();
-      });
-      water.restore();
-    }
-  }
-}
-
-function drawDepthScale(w,h,depth,deckLine) {
-  const x = w-14, center = Math.min(h-70,deckLine);
-  const interval=100;
-  const nearest=Math.floor(depth/interval)*interval;
-  const spacing=Math.max(.48,Math.min(1.15,h/820));
-  water.font='10px system-ui,sans-serif';
-  water.textAlign='right';
-  for (let step=-7;step<=12;step++) {
-    const mark=nearest+step*interval;
-    const y=center+(mark-depth)*spacing;
-    if (mark<0||y<67||y>h-34) continue;
-    if (w<500 && Math.abs(y-center)>100) continue;
-    water.fillStyle='#aadee799';water.fillRect(x-6,y,6,1);
-    water.fillStyle='#d6f4fcc9';water.fillText(mark.toLocaleString()+' m',x-10,y+3);
-  }
-  shape('#7bf5d9',g=>{
-    g.moveTo(x+7,center);g.lineTo(x+1,center-3);g.lineTo(x+1,center+3);g.closePath();
-  });
-}
-
-function drawDescent(sinking) {
-  const w = sceneWidth, h = sceneHeight;
-  if (!w || !h) return;
-  const homeScreen = screen === 'home';
-  const passage = $('.water-passage')?.getBoundingClientRect();
-  const diverLine = passage ? passage.top + passage.height*.52 : h*.34;
-  const depth = homeScreen ? 0 : Math.max(visualDepth,0);
-  const zoneIndex = WATER_ZONES.findLastIndex(zone => depth >= zone.depth);
-  const zone = WATER_ZONES[zoneIndex];
-  const next = WATER_ZONES[zoneIndex+1] || zone;
-  const fraction = next === zone ? 0 : (depth-zone.depth)/(next.depth-zone.depth)*.78;
-  if (lastZone !== zoneIndex || needsPaint) {
-    zoneLabel.textContent = zone.label;
-    lastZone = zoneIndex;
-  }
-  const sea = water.createLinearGradient(0,0,0,h);
-  zone.palette.forEach((color,i) => sea.addColorStop(i/2,mixColor(color,next.palette[i],fraction)));
-  water.fillStyle=sea;
-  water.fillRect(0,0,w,h);
-
-  if (depth<1000) {
-    const sunlight = Math.max(0,1-depth/1000);
-    const glow = water.createRadialGradient(w*.57,-h*.12,1,w*.57,-h*.12,Math.max(w*.5,h));
-    glow.addColorStop(0,`rgba(196,255,240,${sunlight*.5})`);
-    glow.addColorStop(1,'rgba(80,215,220,0)');
-    water.fillStyle=glow;
-    water.fillRect(0,0,w,h);
-    for (let i=0;i<6;i++) {
-      const origin=w*(.28+i*.083)+Math.sin(sceneTime*.0006+i)*8;
-      const beam=water.createLinearGradient(0,0,0,h);
-      beam.addColorStop(0,`rgba(202,255,237,${sunlight*.2})`);
-      beam.addColorStop(1,'rgba(77,224,229,0)');
-      shape(beam,g=>{
-        g.moveTo(origin,0);g.lineTo(origin+7,0);
-        g.lineTo(origin+w*(.16+i*.017),h);g.lineTo(origin+w*(.03+i*.02),h);g.closePath();
-      });
-    }
-  }
-  const surfaceY = (homeScreen ? Math.min(144, h*.19) : 90) - depth*.54;
-  if (surfaceY>-12) {
-    const surf = water.createLinearGradient(0,0,0,Math.max(4,surfaceY+8));
-    surf.addColorStop(0,'#337792');
-    surf.addColorStop(.8,'#70b3ba');
-    surf.addColorStop(1,'#b0e0d7');
-    shape(surf,g=>{
-      g.moveTo(0,0);g.lineTo(0,surfaceY);
-      for(let x=0;x<=w+6;x+=6)g.lineTo(x,surfaceY+Math.sin(x*.039+sceneTime*.0016)*2.4+Math.sin(x*.018-sceneTime*.001)*2);
-      g.lineTo(w,0);g.closePath();
-    });
-    for(let i=0;i<3;i++){
-      water.beginPath();water.strokeStyle=['#ddfff178','#96eadd66','#d6fff066'][i];
-      water.lineWidth=1;
-      for(let x=0;x<=w;x+=5){
-        const y=surfaceY+4+i*5+Math.sin(x*.032+i+sceneTime*.0016)*(2+i);
-        if(!x)water.moveTo(x,y);else water.lineTo(x,y);
-      }
-      water.stroke();
-    }
-  }
-
-  drawBackgroundRidges(w,h,depth);
-  const slide = depth*.57;
-  for (const mote of motes) {
-    const y = ((mote.y*h-sceneTime*mote.speed*.001-slide)%h+h)%h;
-    oval(mote.x*w,y,mote.size,mote.size,depth>=1000 ? '#a4bad555' : '#cff9f285');
-    if (sinking > 80) {
-      water.fillStyle='#bcf6ec42';
-      water.fillRect(mote.x*w,y,1,Math.min(15,sinking*.035));
-    }
-  }
-  if (depth < 250) {
-    const school = ((sceneTime*.012)% (w+100))-50;
-    for (let i=0;i<13;i++) {
-      const x=(school+w*.54+i*14)%(w+55);
-      const y=diverLine-39+Math.sin(i*1.7+sceneTime*.0015)*16+(i%4)*9;
-      swimFish(x,y,.34+(i%4)*.13,'#0d465b9c');
-    }
-    drawTurtle(w*(w<570 ? .20 : .73)+Math.sin(sceneTime*.00038)*20,diverLine+34);
-  } else if (depth < 1200) {
-    drawJelly(w*.19,diverLine-31,.86,'#b8d9ffa6');
-    drawJelly(w*.76,diverLine+21,1.1,'#b9a6ffaa');
-    drawJelly(w*.70,diverLine-42,.53,'#a1f3e599');
-  } else {
-    drawAngler(w*.73,diverLine+29);
-    drawJelly(w*.19,diverLine-24,.61,'#80ebe4a2');
-    if (depth >= 4000) drawJelly(w*.66,diverLine-52,.37,'#ffadeda8');
-  }
-
-  if (screen === 'home' || screen === 'play') {
-    const y = diverLine + Math.sin(sceneTime*.002)*3 + Math.min(31,sinking*.075);
-    drawDiver(w*.49,y,.33+Math.min(.55,sinking*.0014),Math.min(1.4,Math.max(.9,w/600)));
-  }
-  if (screen === 'play') drawDepthScale(w,h,depth,diverLine);
-}
-
-function frame(now) {
-  const elapsed = Math.min(50,now-(lastFrame || now));
-  lastFrame = now;
-  if (now-lastPaint >= 31 || needsPaint) {
-    const moving = !reducedMotion.matches;
-    const distance = targetDepth-visualDepth;
-    if (moving) sceneTime += Math.min(65,now-(lastPaint || now));
-    visualDepth += moving && Math.abs(distance) > .1 ? distance*Math.min(1,.11+elapsed*.001) : distance;
-    if (moving || needsPaint || distance) {
-      const counter = $('#depth');
-      const label = Math.round(visualDepth).toLocaleString()+'m';
-      if (counter && (label !== lastDepthLabel || counter.textContent !== label)) counter.textContent = label;
-      lastDepthLabel = label;
-      drawDescent(Math.max(0,distance));
-      needsPaint = false;
-    }
-    lastPaint = now;
-  }
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-home();
+function frame(t){let dt=Math.min(40,t-last||16);last=t;if(!reduced)sceneTime+=dt;visualDepth+=(targetDepth-visualDepth)*(reduced?1:.035);if(Math.abs(targetDepth-visualDepth)<.05)visualDepth=targetDepth;if(screen==='play'){const counter=$('#depth');if(counter)counter.textContent=Math.round(visualDepth).toLocaleString()+'m';}const mode=screen,desiredSurface=mode==='home'?h*.54:mode==='results'?h*.35:mode==='editor'?-h:h*.23-Math.min(visualDepth,20000)*.35;surfaceY+=(desiredSurface-surfaceY)*(reduced?1:.045);descentPulse*=.97;const deep=Math.min(1,visualDepth/3500);c.clearRect(0,0,w,h);
+const ocean=c.createLinearGradient(0,0,0,h);ocean.addColorStop(0,`rgb(${Math.round(10-deep*7)},${Math.round(69-deep*52)},${Math.round(105-deep*72)})`);ocean.addColorStop(1,`rgb(3,${Math.round(31-deep*22)},${Math.round(52-deep*30)})`);c.fillStyle=ocean;c.fillRect(0,0,w,h);
+if(mode==='editor'){rect(0,0,w,h,'#040d18a0')}else{
+if(surfaceY>0){const sky=c.createLinearGradient(0,0,0,Math.max(1,surfaceY));sky.addColorStop(0,'#337ba1');sky.addColorStop(.66,'#63b9c9');sky.addColorStop(1,'#b4e7df');c.fillStyle=sky;c.fillRect(0,0,w,surfaceY+2);const sy=surfaceY-h*.50;
+const sunX=w*.77,sunY=sy+32,sunRadius=14;
+const halo=c.createRadialGradient(sunX,sunY,sunRadius*.55,sunX,sunY,sunRadius*3.9);
+halo.addColorStop(0,'#ffedbdde');
+halo.addColorStop(.32,'#ffdd9b49');
+halo.addColorStop(1,'#ffdd9b00');
+c.fillStyle=halo;
+c.fillRect(sunX-sunRadius*4,sunY-sunRadius*4,sunRadius*8,sunRadius*8);
+c.beginPath();c.arc(sunX,sunY,sunRadius,0,Math.PI*2);c.fillStyle='#ffefc8';c.fill();
+const horizon = c.createLinearGradient(0,surfaceY-20,0,surfaceY);
+horizon.addColorStop(0,'#e8ffff00');
+horizon.addColorStop(1,'#e1ffffac');
+c.fillStyle=horizon;
+c.fillRect(0,surfaceY-20,w,20);
+cloud(w*.09+(reduced?0:Math.sin(sceneTime*.000015)*5),sy+26,1.5);cloud(w*.55,sy+21,1);cloud(w*.39,sy+67,1.05);cloud(w*.88,sy+75,1.15);boat(w*.28,surfaceY-4,sceneTime);c.beginPath();c.moveTo(0,surfaceY);for(let x=0;x<=w+3;x+=3)c.lineTo(x,surfaceY+(reduced?0:Math.sin(x*.05+sceneTime*.0008)*1.2));c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fillStyle=ocean;c.fill();}
+paintWaterLight(deep);
+for(const f of fish){const yy=((f.y-visualDepth*.06)%(h+80)+(h+80))%(h+80)-20;if(yy<surfaceY+28)continue;let xx=(f.x*w+(reduced?0:sceneTime*f.s*f.dir))%(w+30);if(xx< -15)xx+=w+30;fishSprite(xx,yy,f.size,f.dir,deep>.4?'#093042':'#03283b')}
+if(visualDepth>800&&visualDepth<4000)for(let j=0;j<3;j++){const jy=(h*.4+j*47-visualDepth*.05+h*10)%h;jelly(w*(j%2?.82:.17),jy,sceneTime+j*900,j===1?'#8e6bb680':'#59d5d066')}
+for(const b of bubbles){if(!reduced){b.y-=b.s*dt/h;if(b.y<0)b.y=1}let by=b.y*h;if(by<surfaceY+3)continue;const bx=b.x*w;c.fillStyle='#b2f3f039';if(b.r===1)c.fillRect(bx,by,1,1);else{c.strokeStyle='#9fe5f34d';c.strokeRect(Math.round(bx),Math.round(by),1,1)}}
+// Depth ruler tracks the same world coordinates as the surface.
+const rx=w-Math.max(14,(w-330)/2);c.strokeStyle='#acd9e84d';c.beginPath();c.moveTo(rx,Math.max(0,surfaceY));c.lineTo(rx,h-18);c.stroke();c.font='4px monospace';c.textAlign='right';for(let i=0;i<14;i++){const step=100,first=Math.max(0,Math.floor(visualDepth/step)-3),d=(first+i)*step,y=surfaceY+d*.35;if(y<0||y>h-18)continue;c.strokeStyle='#98ccdd44';c.beginPath();c.moveTo(rx-(i%2?2:4),y);c.lineTo(rx,y);c.stroke();if(d%200===0){c.fillStyle='#a1c3d17a';c.fillText(d+'m',rx-6,y+1)}}
+const landmark=visualDepth<200?'':visualDepth<1000?'SUNLIGHT FADES ABOVE':visualDepth<4000?'THE MIDNIGHT ZONE':visualDepth<6000?'THE ABYSSAL ZONE':'THE HADAL ZONE';if(mode==='play'&&landmark){c.textAlign='left';c.font='4px monospace';c.fillStyle='#c1d7e04f';c.fillText(landmark,12,h*.50)}
+const vignette=c.createLinearGradient(0,h*.73,0,h);vignette.addColorStop(0,'#030b1700');vignette.addColorStop(1,'#030b17ec');c.fillStyle=vignette;c.fillRect(0,h*.73,w,h*.27);
+}requestAnimationFrame(frame)}requestAnimationFrame(frame);home();
 </script></body></html>
