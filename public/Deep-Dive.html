@@ -55,6 +55,9 @@ button.begin:hover { background:#bbffed; }
 .rally-used ul { display:flex; flex-wrap:wrap; gap:5px; list-style:none; padding:0; margin:0; max-height:145px; overflow:auto; }
 .rally-used li { padding:4px 8px; border:1px solid #547f91; border-radius:5px; color:#e1f5fe; overflow-wrap:anywhere; }
 .rally-used small { color:#9ecbd8; }
+.rally-misses { margin:9px 0 0; color:#ffd9a8; font-size:17px; }
+.rally-misses p { margin:4px 0; overflow-wrap:anywhere; }
+.rally-misses small { color:#b9cbd5; }
 .rally-actions { margin-top:16px; }
 .daily-best { color:#a4f8dc; }
 #scanlines { opacity:.075; }
@@ -677,10 +680,27 @@ async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
 function oneOff(a,b){a=Array.from(a);b=Array.from(b);if(Math.abs(a.length-b.length)>1)return false;if(a.length===b.length){const dif=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])dif.push(i);return dif.length===1||(dif.length===2&&dif[1]===dif[0]+1&&a[dif[0]]===b[dif[1]]&&a[dif[1]]===b[dif[0]])}if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,miss=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{miss++;j++;if(miss>1)return false}}return true}
 const RALLY_PLAYERS = [
   {name:'You', color:'#a3ffe0'},
-  {name:'Scout', color:'#6cdfff', approach:1},
-  {name:'Drift', color:'#ffd295', approach:2},
-  {name:'Glint', color:'#e8adff', approach:3}
+  {name:'Scout', color:'#6cdfff', approach:1, pace:880, slip:.28},
+  {name:'Drift', color:'#ffd295', approach:2, pace:1280, slip:.17},
+  {name:'Glint', color:'#e8adff', approach:3, pace:1690, slip:.22}
 ];
+// Clear near-misses for specific categories. Accepted guesses still use the
+// same answer bank and AI judge for the human player.
+const RALLY_NEAR_MISSES = {
+  'Name a fluid your body produces.':'Water from a bottle',
+  'Name something people fill with air.':'A cup filled with juice',
+  'Name an animal that can climb a tree.':'Dolphin',
+  'Name an animal that has a hard shell.':'Octopus',
+  'Name a food you peel before eating.':'Bread crust',
+  'Name something made to fold.':'A regular piano',
+  'Name a fruit that has seeds.':'Potato',
+  'Name a kind of footwear.':'Knee pad',
+  'Name something with wheels that’s usually pushed by hand.':'Kayak',
+  'Name something useful for moving several objects that doesn’t have wheels.':'Shopping cart',
+  'Name a place where you might see clocks showing different times on purpose.':'A wristwatch',
+  'Name a small part that helps keep a connection from coming loose.':'An entire toolbox',
+  'Name something that can keep moving briefly after its power is turned off.':'Unplugged desk lamp'
+};
 const RALLY_HEARTS = 2;
 const RALLY_CHARGE = 100;
 const RALLY_GRACE_MS = 8000;
@@ -744,6 +764,7 @@ function nextRallyCategory(current) {
   current.used.add(current.card.question);
   current.round++;
   current.answers = [];
+  current.misses = [];
   current.deadline = performance.now() + 17000 + Math.random()*14000;
   showRallyTurn(current);
 }
@@ -771,10 +792,15 @@ function rallyAnswers(current) {
     `<li><small>${current.players[entry.player].name}</small> ${esc(entry.answer.text)}</li>`).join('')}</ul></div>`;
 }
 
+function rallyMisses(current) {
+  return current.misses.slice(-3).map(miss =>
+    `<p>${miss.player} tried “${esc(miss.answer)}”. <small>${miss.reason}</small></p>`).join('');
+}
+
 function showRallyTurn(current) {
   stop();
   current.phase = 'turn';
-  const turn = current.turn = {};
+  const turn = current.turn = {previousMisses:current.misses.length};
   const yours = current.holder === 0;
   const holder = current.players[current.holder];
   app.innerHTML = `<section class="rally">
@@ -790,6 +816,7 @@ function showRallyTurn(current) {
       <button id="rallySend" class="primary" type="submit" ${yours ? '' : 'disabled'}>PASS →</button>
     </form>
     <p id="rallyFeedback" role="status">${esc(current.notice || '')}</p>
+    <div id="rallyMisses" class="rally-misses" aria-live="polite">${rallyMisses(current)}</div>
     ${rallyAnswers(current)}
   </section>`;
   current.notice = '';
@@ -809,10 +836,7 @@ function showRallyTurn(current) {
   };
   timer = setInterval(tick,100);
   tick();
-  if (!yours && current.phase === 'turn') {
-    const pause = 800 + Math.random()*2600 + Math.min(current.answers.length,9)*310;
-    readTimer = setTimeout(() => playRallyBot(current),pause);
-  }
+  if (!yours && current.phase === 'turn') scheduleRallyBot(current,turn);
 }
 
 function rallyAnswerMatches(answer, forms) {
@@ -863,16 +887,67 @@ async function submitRallyAnswer(current, turn) {
   input.select();
 }
 
-function playRallyBot(current) {
+function scheduleRallyBot(current, turn) {
+  const bot = current.players[current.holder];
+  const pressure = Math.min(.36,current.answers.length*.032);
+  const difficulty = {easy:0,medium:.035,challenge:.08}[current.card.question.difficulty] || 0;
+  const left = current.deadline - performance.now();
+  turn.stress = pressure + difficulty + (left < 9000 ? .04 : 0);
+  turn.confidence = Math.random();
+  const thinking = turn.confidence > .77 ? 550 + Math.random()*1050 :
+    bot.pace + Math.random()*2100 + pressure*3600 + difficulty*2800;
+  readTimer = setTimeout(() => playRallyBot(current,turn), thinking);
+}
+
+function rallyBotError(current, bot, answer, reason) {
+  current.misses.push({player:bot.name,answer,reason});
+  $('#rallyMisses').innerHTML = rallyMisses(current);
+  $('#rallyTurn').textContent = bot.name+' is trying again…';
+}
+
+function playRallyBot(current, turn, retry = false) {
+  if (rally !== current || screen !== 'party' || current.phase !== 'turn' ||
+      current.turn !== turn || !current.holder) return;
   if (performance.now() >= current.deadline) return rallyBurst(current);
   const {card,holder} = current;
   const bot = current.players[holder];
-  const choices = card.question.answers.filter(answer => !rallyHasAnswer(current,answerForms(answer.text)));
-  if (!choices.length || Math.random() < .065 + current.answers.length*.045) return;
+  if (!retry && turn.confidence < .035 + turn.stress*.37) {
+    $('#rallyTurn').textContent = bot.name+' is stuck…';
+    return;
+  }
+
   const preferred = card.options[card.choices?.[holder-1]];
-  if (preferred && choices.includes(preferred)) return passRallyLantern(current,preferred);
-  const ranked = shuffle(choices).map(answer => ({
-    answer, distance:Math.abs(UNLIMITED_CATEGORIES.findIndex(tier => tier.id === answer.category)-bot.approach) + Math.random()*1.8
+  const alreadyUsed = preferred && rallyHasAnswer(current,answerForms(preferred.text));
+  if (!retry) {
+    const mistake = Math.random();
+    const nearMiss = RALLY_NEAR_MISSES[card.question.prompt];
+    const duplicate = alreadyUsed ? preferred.text : current.answers.at(-1)?.answer.text;
+    if (nearMiss && mistake < bot.slip*.48) {
+      rallyBotError(current,bot,nearMiss,'Doesn’t fit');
+    } else if (duplicate && mistake < bot.slip + turn.stress*.34) {
+      rallyBotError(current,bot,duplicate,'Already used');
+    }
+    if (current.misses.length > turn.previousMisses) {
+      readTimer = setTimeout(() => playRallyBot(current,turn,true), 900 + Math.random()*2500 + turn.stress*2400);
+      return;
+    }
+  }
+
+  const choices = card.question.answers.filter(answer => !rallyHasAnswer(current,answerForms(answer.text)));
+  if (!choices.length || (retry && Math.random() < .07 + turn.stress*.50)) {
+    $('#rallyTurn').textContent = bot.name+' is stuck…';
+    return;
+  }
+  // The AI pick is a preference. Familiar, rushed and inspired turns can
+  // override it, and available answers shrink as the category fills up.
+  const flash = turn.confidence > .84;
+  const rushed = turn.confidence < .26 || retry;
+  if (preferred && !alreadyUsed && !flash && !rushed && Math.random() < .68) {
+    return passRallyLantern(current,preferred);
+  }
+  const target = flash ? Math.min(5,bot.approach+2) : rushed ? Math.max(0,bot.approach-1) : bot.approach;
+  const ranked = choices.map(answer => ({
+    answer, distance:Math.abs(UNLIMITED_CATEGORIES.findIndex(tier => tier.id === answer.category)-target) + Math.random()*2.3
   })).sort((a,b) => a.distance - b.distance);
   passRallyLantern(current,ranked[0].answer);
 }
@@ -917,6 +992,7 @@ function rallyBurst(current) {
       ${finished ? '' : `<p>${esc(current.card.question.prompt)}</p>`}
     </div>
     ${rallyAnswers(current)}
+    <div class="rally-misses">${rallyMisses(current)}</div>
     <div class="row rally-actions">
       <button id="rallyNext" class="primary">${finished ? 'PLAY AGAIN' : 'NEXT CATEGORY ↓'}</button>
       <button id="rallyHome">BACK TO SURFACE</button>
