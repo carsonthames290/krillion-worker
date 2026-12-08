@@ -14,6 +14,9 @@ button.begin:hover { background:#bbffed; }
 .mode-detail { margin:14px 0 18px; font-size:18px; color:#b8d7e2; }
 .mode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .mode-card { min-height:75px; display:grid; align-content:center; gap:4px; text-align:left; padding:10px 14px; background:#112d41; border:1px solid #5891a368; border-radius:9px; }
+#practice { grid-column:1 / -1; }
+.practice-review { margin:14px auto 3px; padding:12px 15px; border:1px solid #58899b88; border-radius:10px; background:#0c2439ed; color:#d5eff4; }
+.practice-review ul { margin:7px 0 0; padding-left:18px; }
 .mode-card:hover { background:#1c4560; }
 .mode-card strong { font-size:24px; color:#ecfcff; font-weight:normal; }
 .mode-card small { color:#acd7e1; font-size:16px; line-height:1.1; }
@@ -403,7 +406,7 @@ function drawUnlimitedQuestion(current) {
 }
 function normalizeGuess(text) {
   const guess = normalize(text);
-  return run.unlimited ? guess.replace(/^(?:a|an|the)\s+/, '').replace(/[.!?]+$/, '') : guess;
+  return run.mode === 'classic' ? guess : unlimitedWords(guess);
 }
 
 let pack=clone(DEMO),draft=null,selected=0,screen='home',dirty=false,sound=true,ctx=null,run=null,timer=null,visualDepth=0,targetDepth=0,visualSurface=0,toastTimer=null,readTimer=null,descentPulse=0;
@@ -439,6 +442,7 @@ function home() {
       <div class="mode-grid">
         <button class="mode-card" id="daily"><strong>Daily Dive</strong><small>${esc(date)} · 7 questions${best ? ' · Best '+best+' pts' : ''}</small></button>
         <button class="mode-card" id="party"><strong>Reef Rally</strong><small>5 rounds · 3 AI rivals</small></button>
+        <button class="mode-card" id="practice"><strong>Practice</strong><small>Unlimited lives · See examples after each round</small></button>
       </div>
       <details class="workshop-menu"><summary>Custom games</summary>
         <div class="launch-tools"><button id="classic">PLAY CUSTOM</button><button id="edit">EDIT GAME</button><button id="import">IMPORT PACK ↑</button><button id="share">EXPORT / SHARE ↗</button></div>
@@ -449,6 +453,7 @@ function home() {
   $('#start').onclick=()=>start('unlimited');
   $('#daily').onclick=()=>start('daily');
   $('#party').onclick=()=>start('party');
+  $('#practice').onclick=()=>start('practice');
   $('#classic').onclick=()=>start();
   $('#edit').onclick=()=>editor(false);
   $('#new').onclick=()=>editor(true);
@@ -462,6 +467,7 @@ function help() {
   dialog(`<h2>HOW TO DIVE</h2>
     <p>Think of a fitting answer before time runs out. Obvious answers score less. Each point takes you 10 metres deeper.</p>
     <p><b>Unlimited</b> starts with three air tanks. Skipping or running out of time without an accepted answer costs one. Invalid guesses can be retried while there’s time. After a rejected guess you can use one Freebie per run for 10 points.</p>
+    <p><b>Practice</b> lets you keep going after any number of skips or timeouts. Each round shows a few possible answers so you can see what scores well.</p>
     <p><b>Daily Dive</b> gives everyone the same seven prompts. Daily and Unlimited decks refresh at midnight Central.</p>
     <p><b>Reef Rally</b> pits you against three computer rivals. Play five rounds and get 15 bonus points whenever nobody else gives your answer. Rarity points still count when guesses overlap.</p>
     <p><b>Custom games</b> lets you play, edit or export a standalone question pack.</p>
@@ -765,9 +771,33 @@ function dailyBest(day, score) {
   }
 }
 
+function drawPracticeQuestion(current) {
+  if (!current.practiceDeck.length) {
+    current.practiceDeck = shuffle([...questionBank]);
+    const last = current.game.questions.at(-1);
+    if (current.practiceDeck.at(-1) === last) {
+      current.practiceDeck.unshift(current.practiceDeck.pop());
+    }
+  }
+  const band = current.total < 120 ? 0 : current.total < 300 ? 1 : 2;
+  const pattern = DEPTH_PATTERNS[band];
+  const difficulty = pattern[current.index % pattern.length];
+  const match = current.practiceDeck.findLastIndex(question => question.difficulty === difficulty);
+  return match < 0 ? current.practiceDeck.pop() : current.practiceDeck.splice(match,1)[0];
+}
+
+function practiceReview(question, answer) {
+  const examples = ['plankton','schooler','rare','deep-cut','krillion'].flatMap(id => {
+    const example = question.answers.find(item => item.category === id && item.text !== answer?.text);
+    return example ? [example] : [];
+  }).slice(0,3);
+  return `<div class="practice-review"><b>Other answers that fit</b><ul>${examples.map(example =>
+    `<li>${esc(example.text)} · ${pointsOf(example,run.game)} pts</li>`).join('')}</ul></div>`;
+}
+
 function roundLabel() {
   const round = run.index + 1;
-  return run.unlimited ? `PROMPT ${round} · UNLIMITED` :
+  return run.endless ? `PROMPT ${round} · ${run.unlimited ? 'UNLIMITED' : 'PRACTICE'}` :
     `PROMPT ${round} OF ${run.game.questions.length}`;
 }
 
@@ -775,10 +805,10 @@ function hud() {
   const n = run.game.questions.length;
   const tanks = run.unlimited ? `<div class="air" aria-label="${run.lives} of 3 lives remaining">
     <span>AIR</span>${Array.from({length:3}, (_,i) => `<i class="${i < run.lives ? 'full' : ''}" aria-hidden="true"></i>`).join('')}
-    <b>${run.lives}/3</b></div>` : '';
+    <b>${run.lives}/3</b></div>` : run.mode === 'practice' ? '<div class="air">∞ LIVES</div>' : '';
   return `<div class="hud">
     <div class="hud-box"><div class="hud-label">DEPTH</div><div class="depth" id="depth">${(run.total*10).toLocaleString()}m</div></div>
-    <div class="rounds"><div class="round-blocks">${Array.from({length:run.unlimited?0:Math.min(n,30)},(_,i)=>`<i class="${i<run.index?'done':i===run.index?'active':''}"></i>`).join('')}</div>${roundLabel()}${tanks}</div>
+    <div class="rounds"><div class="round-blocks">${Array.from({length:run.endless?0:Math.min(n,30)},(_,i)=>`<i class="${i<run.index?'done':i===run.index?'active':''}"></i>`).join('')}</div>${roundLabel()}${tanks}</div>
     <div class="hud-box"><div class="hud-label">SCORE</div><div class="score" id="score">${run.total.toLocaleString()}</div></div>
   </div>${crewScores()}`;
 }
@@ -789,14 +819,15 @@ function start(mode = 'classic') {
   const unlimited = mode === 'unlimited';
   const game = mode === 'classic' ? pack : {
     ...DEMO,
-    title:{unlimited:'Unlimited Descent',daily:'Daily Dive',party:'Reef Rally'}[mode],
+    title:{unlimited:'Unlimited Descent',practice:'Practice',daily:'Daily Dive',party:'Reef Rally'}[mode],
     categories:UNLIMITED_CATEGORIES,
     questions:mode === 'daily' ? dailyQuestions(day) : mode === 'party' ? selectPartyRounds() : []
   };
   const party = mode === 'party' ? {
     options:game.questions.map(botOptions), choices:defaultCrewChoices(), scores:[0,0,0], source:'local'
   } : null;
-  run={game,mode,day,unlimited,party,index:0,total:0,results:[],phase:'reading',attempts:0,
+  const endless = unlimited || mode === 'practice';
+  run={game,mode,day,unlimited,endless,party,index:0,total:0,results:[],phase:'reading',attempts:0,
     freebieAvailable:unlimited,lives:unlimited ? 3 : null,deck:unlimited ? makeUnlimitedDeck(day) : null,previousPrompts:[]};
   if (unlimited) {
     try {
@@ -823,6 +854,10 @@ function start(mode = 'classic') {
     }
     game.questions.push(first);
   }
+  if (mode === 'practice') {
+    run.practiceDeck = [];
+    game.questions.push(drawPracticeQuestion(run));
+  }
   if (party) loadCrew(run);
   targetDepth=0;
   setScreen('play');
@@ -831,9 +866,9 @@ function start(mode = 'classic') {
 }
 function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">descending · the clock starts in <b id="readCount">3</b></div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;if(run.mode!=='classic'){beginAnswer();return}let readEnd=performance.now()+3000;readTimer=setInterval(()=>{const left=Math.ceil((readEnd-performance.now())/1000);if(left<=0){clearInterval(readTimer);readTimer=null;beginAnswer()}else $('#readCount').textContent=left},80)}
 function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;if(run.mode==='classic'||matchMedia('(pointer:fine)').matches)$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
-function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0){if(run.unlimited||run.mode==='classic')finish(null,'Time ran out');else submit(true)}}
+function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0){if(run.endless||run.mode==='classic')finish(null,'Time ran out');else submit(true)}}
 function invalid(raw,message){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=message||`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
-function submit(lastChance=false){if(run.phase!=='answer')return;if(!lastChance&&performance.now()>=run.deadline)return run.unlimited||run.mode==='classic'?finish(null,'Time ran out'):submit(true);const raw=$('#guess').value.trim();if(!raw)return lastChance?finish(null,'Time ran out'):toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(word=>normalizeGuess(word)===n))||answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);if(lastChance)return checkUnknownGuess(raw,false,true);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.mode!=='classic'?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(run.mode==='classic')return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
+function submit(lastChance=false){if(run.phase!=='answer')return;if(!lastChance&&performance.now()>=run.deadline)return run.endless||run.mode==='classic'?finish(null,'Time ran out'):submit(true);const raw=$('#guess').value.trim();if(!raw)return lastChance?finish(null,'Time ran out'):toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(word=>normalizeGuess(word)===n))||answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);if(lastChance)return checkUnknownGuess(raw,false,true);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.mode!=='classic'?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(run.mode==='classic')return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
 function resume(){closeDialog();if(run?.phase==='confirm'){giveGuessMoreTime(run);$('#answerError').textContent='';$('#guess').focus()}}
 $('#modal').addEventListener('cancel',e=>{if(run?.phase==='confirm'){e.preventDefault();resume()}});
 function icon(c){return `<div class="glyph-icon" aria-hidden="true">${c?.id==='plankton'?'·°·':c?.id==='too-clever'?'¿?':c?.id==='schooler'?'≋':c?.id==='deep-cut'?'✦':c?'◈':'×'}</div>`}
@@ -846,7 +881,7 @@ function finish(answer, raw, corrected=false) {
   const points = (cat?.points || 0) + soloBonus;
   if (run.unlimited && !answer) run.lives--;
   const noAir = run.unlimited && run.lives === 0;
-  const finished = noAir || (!run.unlimited && run.index + 1 === run.game.questions.length);
+  const finished = noAir || (!run.endless && run.index + 1 === run.game.questions.length);
   run.total += points;
   targetDepth = run.total * 10;
   descentPulse = 1;
@@ -869,10 +904,10 @@ function finish(answer, raw, corrected=false) {
       <div class="locked-answer">${answer ? '“'+esc(answer.text)+'”' : esc(raw)}</div>
       <div class="gain">${answer ? '+'+points+' PTS · SINK '+(points*10).toLocaleString()+'m' : 'NO DESCENT THIS ROUND'}</div>
       <p>${esc(note || '')}</p>
-    </div>${crewRound()}
+    </div>${crewRound()}${run.mode === 'practice' ? practiceReview(run.game.questions[run.index],answer) : ''}
     <div class="descend-action">
       <button id="next" class="primary">${finished ? 'VIEW RESULTS ↑' : 'DESCEND ↓'}</button>
-      ${run.unlimited && !finished ? '<button id="surface">SURFACE &amp; VIEW RESULTS ↑</button>' : ''}
+      ${run.endless && !finished ? '<button id="surface">SURFACE &amp; VIEW RESULTS ↑</button>' : ''}
     </div></div></section>`;
   $('#next').onclick = () => {
     if (finished) return results();
@@ -886,6 +921,7 @@ function finish(answer, raw, corrected=false) {
       run.game.questions.push(next);
     }
     run.index++;
+    if (run.mode === 'practice') run.game.questions.push(drawPracticeQuestion(run));
     question();
   };
   if ($('#surface')) $('#surface').onclick = results;
