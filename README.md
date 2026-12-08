@@ -9,3 +9,7 @@ Cloudflare Workers Builds watches the `main` branch and runs `npx wrangler deplo
 ## Run locally
 
 With Node.js 22 or later, run `npm ci` and `npm run dev`. Cloudflare AI is optional for local play.
+
+## Production URL
+
+[Open krillionfun](https://krillionfun.mathfun.workers.dev)
