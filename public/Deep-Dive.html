@@ -522,11 +522,11 @@ $('#fileInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';i
 const FREEBIE = {id:'freebie', name:'Freebie', points:10, color:'#bdb3ff'};
 const UNLIMITED_TIER_NAMES = {
   plankton:'Plankton',
-  'too-clever':'Minnow',
-  schooler:'Reef Dweller',
+  'too-clever':'Too Clever',
+  schooler:'Schooler',
   rare:'Rare',
-  'deep-cut':'Abyssal',
-  krillion:'Deep-Sea Legend'
+  'deep-cut':'Deep Cut',
+  krillion:'One in a Deep Dive'
 };
 const UNLIMITED_CATEGORIES = [
   ...DEMO.categories.map(tier => ({...tier, name:UNLIMITED_TIER_NAMES[tier.id]})),
@@ -538,7 +538,7 @@ const AI_CATEGORY = {
 };
 const TIER_HINTS = {
   plankton:'One of the first answers most players would think of.',
-  'too-clever':'A familiar answer that many players would reach for.',
+  'too-clever':'A clever pick a lot of other players think of too.',
   schooler:'A good answer that takes a little thought.',
   rare:'Few players would think of that answer here.',
   'deep-cut':'A surprisingly specific answer that fits.',
