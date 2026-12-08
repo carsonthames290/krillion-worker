@@ -187,59 +187,56 @@ body[data-screen=home] .desc { color:#c3e0e8; max-width:360px; font-size:clamp(1
   .launch-pad { margin-top:22px; }
   .footer { margin-top:28px; }
 }
-/* Dive viewport */
-:root { --water-top:#10415c; --water-bottom:#061727; }
-body {
-  background:radial-gradient(ellipse at 50% -15%,var(--water-top),var(--water-bottom) 68%,#050f1c);
-}
-.shell { max-width:1030px; }
-body[data-screen=home] .home {
-  max-width:910px; min-height:0; margin:0 auto;
-  display:grid; align-items:center; grid-template-columns:minmax(0,370px) minmax(0,1fr);
-  grid-template-areas:"heading view" "modes view"; gap:0 28px; padding-top:clamp(28px,6vw,74px);
-}
-.masthead { grid-area:heading; padding:0; }
-body[data-screen=home] .masthead h1 {
-  font-size:clamp(55px,8vw,89px); line-height:.94; letter-spacing:-.065em;
-}
-body[data-screen=home] .desc { font-size:16px; max-width:310px; }
-.launch-pad { grid-area:modes; width:100%; margin-top:20px; }
+/* Full-screen dive scene with a clear lane for the diver above each prompt. */
 .dive-window {
-  position:relative; min-width:0; height:clamp(157px,25vw,249px);
-  border:1px solid #8ccedd49; border-radius:15px; overflow:hidden;
-  background:linear-gradient(#15596e,#072033);
-  box-shadow:0 16px 40px #030b1390,inset 0 1px #e0f8ff20;
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  margin:0; background:#071a2a;
 }
-.home .dive-window { grid-area:view; height:clamp(385px,47vw,545px); }
 .dive-window canvas { display:block; width:100%; height:100%; }
 .dive-window figcaption {
-  position:absolute; bottom:8px; left:10px; pointer-events:none;
-  font-size:10px; color:#dffbff; padding:3px 7px; border-radius:5px;
-  background:#031522e6; border:1px solid #b8ecff3e; letter-spacing:.06em;
+  position:absolute; right:clamp(12px,4vw,40px); bottom:16px;
+  padding:3px 8px; color:#e4faff; background:#061625bd;
+  border:1px solid #a8d9e044; border-radius:5px; font-size:11px;
 }
-.dive-stage { gap:11px; width:min(100%,672px); }
-.dive-window { margin:0; }
+body:not([data-screen=play]) .dive-window figcaption { visibility:hidden; }
+body[data-screen=party] .dive-window { opacity:.61; }
+body[data-screen=editor] .dive-window,body[data-screen=results] .dive-window { opacity:.38; }
+.shell { max-width:1120px; }
+header { border-color:#c6eafd47; }
+.brand { text-shadow:0 1px 5px #061828; }
+body[data-screen=home] .home {
+  display:block; text-align:center; margin:0 auto;
+  max-width:570px; min-height:0; padding-top:clamp(22px,5vh,50px);
+}
+.masthead { padding-top:0; }
+body[data-screen=home] .masthead h1 {
+  font-size:clamp(58px,10vw,104px); letter-spacing:-.075em;
+  line-height:.96; margin-bottom:9px; text-shadow:0 3px 17px #021322a8;
+}
+body[data-screen=home] .desc { font-size:15px; max-width:350px; margin:auto; text-shadow:0 2px 5px #032634; }
+.water-passage { height:clamp(92px,18vh,166px); pointer-events:none; }
+.home .water-passage { height:clamp(100px,18vh,175px); }
+.launch-pad { text-align:left; width:min(100%,480px); margin:0 auto; }
+.launch-pad .mode-card { background:#082631ef; }
+.mode-detail { text-shadow:0 1px 4px #04151d; }
+.dive-stage { gap:11px; width:min(100%,660px); }
+.play { padding-top:14px; }
 .question-card .eyebrow { display:none; }
-.question-card .prompt { font-size:clamp(21px,5vw,37px); }
+.question-card .prompt { font-size:clamp(21px,5vw,35px); }
 .question-card,.reward { padding:clamp(16px,4vw,27px); }
 .question-card small:empty { display:none; }
 .reward .locked-answer { margin:7px 0; }
 .reward p { margin:7px 0 0; }
 .reward .tier-name { margin:4px 0; }
 .reward .glyph-icon { font-size:30px; }
-.play { padding-top:14px; }
 .rally { margin-top:20px; }
 @media (max-width:690px) {
-  body[data-screen=home] .home {
-    max-width:480px; grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"heading" "view" "modes";
-    padding-top:24px; gap:13px;
-  }
-  body[data-screen=home] .masthead h1 { margin-bottom:8px; }
-  .home .dive-window { height:clamp(134px,38vw,208px); }
-  .launch-pad { margin-top:0; }
+  body[data-screen=home] .home { max-width:480px; padding-top:28px; }
+  .dive-window figcaption { bottom:9px; right:9px; font-size:10px; }
 }
-</style></head><body data-screen="home"><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
+</style></head><body data-screen="home"><figure class="dive-window" aria-label="Animated ocean">
+  <canvas aria-hidden="true"></canvas><figcaption>Sunlight zone</figcaption>
+</figure><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),clone=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEFAULT_CATEGORIES=[{id:'plankton',name:'Common',points:10,color:'#afbdcb'},{id:'too-clever',name:'Unexpected',points:15,color:'#ffb16b'},{id:'schooler',name:'Uncommon',points:30,color:'#79cfdf'},{id:'rare',name:'Rare',points:60,color:'#6af0bb'},{id:'deep-cut',name:'Obscure',points:85,color:'#c49aff'},{id:'krillion',name:'Exceptional',points:100,color:'#ff5896'}];
 const DEMO={format:'deep-dive',version:1,title:'Below the obvious',description:'Seven little tests of your big, strange brain. Find the less obvious answer.',seconds:25,questions:[
@@ -611,13 +608,6 @@ function stop(){clearInterval(timer);clearInterval(readTimer);timer=null;readTim
 function setScreen(s){screen=s;document.body.dataset.screen=s;needsPaint=true}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
-function diveWindow() {
-  return `<figure class="dive-window" aria-label="Illustrated dive view">
-    <canvas aria-hidden="true"></canvas>
-    <figcaption>Sunlight zone</figcaption>
-  </figure>`;
-}
-
 function home() {
   stop();
   if (run && run.phase !== 'done') run.phase = 'abandoned';
@@ -631,7 +621,7 @@ function home() {
   const best = dailyBest(day);
   app.innerHTML = `<section class="home">
     <div class="masthead"><h1>Deep Dive</h1><div class="desc">Find a fitting answer that few others would think of.</div></div>
-    ${diveWindow()}
+    <div class="water-passage" aria-hidden="true"></div>
     <div class="launch-pad">
       <button class="primary begin" id="start">START UNLIMITED <span aria-hidden="true">↓</span></button>
       <p class="mode-detail">3 lives · Fresh deck each day · Harder prompts at depth</p>
@@ -1318,7 +1308,7 @@ function start(mode = 'classic') {
   splash();
   question();
 }
-function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}${diveWindow()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="water-passage" aria-hidden="true"></div><div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
 function startReadingCountdown(display, ready) {
   const end = performance.now() + 5000;
   readTimer = setInterval(() => {
@@ -1361,7 +1351,7 @@ function finish(answer, raw, corrected=false) {
     cat?.id === FREEBIE.id ? 'Freebie used. Down we go.' :
     answer && run.mode !== 'classic' ? TIER_HINTS[cat?.id] :
     answer ? 'Answer locked.' : 'No points this round.';
-  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}${diveWindow()}
+  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}<div class="water-passage" aria-hidden="true"></div>
     <div class="reward pixel-panel" style="--tier:${cat?.color || '#8ea5c2'}">
       ${icon(cat)}<div class="tier-name">${esc(cat?.name || (noAir ? 'OUT OF AIR' : 'MISSED'))}</div>
       <div class="locked-answer">${answer ? '“'+esc(answer.text)+'”' : esc(raw)}</div>
@@ -1407,17 +1397,12 @@ const WATER_ZONES = [
 const motes = Array.from({length:60}, (_,i) => ({
   x:(i*73%127)/127, y:(i*31%101)/101, size:.55+(i%4)*.32, speed:6+(i%11)
 }));
-let scene, water, sceneWidth = 0, sceneHeight = 0, sceneTime = 0;
+const scene = $('.dive-window canvas');
+const water = scene.getContext('2d');
+const zoneLabel = $('.dive-window figcaption');
+let sceneWidth = 0, sceneHeight = 0, sceneTime = 0;
 let lastFrame = 0, lastPaint = 0, needsPaint = true, canvasRatio = 1, lastZone = -1;
 let lastDepthLabel;
-
-function mountDescent() {
-  const node = $('.dive-window canvas');
-  if (node === scene) return;
-  scene = node;
-  water = node?.getContext('2d');
-  resizeDescent();
-}
 
 function resizeDescent() {
   if (!scene) return;
@@ -1431,6 +1416,8 @@ function resizeDescent() {
 }
 window.addEventListener('resize',resizeDescent);
 reducedMotion.addEventListener('change',() => {needsPaint = true});
+window.addEventListener('scroll',() => {needsPaint = true},{passive:true});
+resizeDescent();
 
 function mixColor(a,b,amount) {
   return `rgb(${a.map((v,i) => Math.round(v+(b[i]-v)*amount)).join(',')})`;
@@ -1607,16 +1594,18 @@ function drawBackgroundRidges(w,h,depth) {
   }
 }
 
-function drawDepthScale(w,h,depth) {
-  const x = w-15, center=h*.52;
+function drawDepthScale(w,h,depth,deckLine) {
+  const x = w-14, center = Math.min(h-70,deckLine);
   const interval=100;
   const nearest=Math.floor(depth/interval)*interval;
+  const spacing=Math.max(.48,Math.min(1.15,h/820));
   water.font='10px system-ui,sans-serif';
   water.textAlign='right';
-  for (let step=-2;step<=3;step++) {
+  for (let step=-7;step<=12;step++) {
     const mark=nearest+step*interval;
-    const y=center+(mark-depth)*.35;
-    if (mark<0||y<13||y>h-10) continue;
+    const y=center+(mark-depth)*spacing;
+    if (mark<0||y<67||y>h-34) continue;
+    if (w<500 && Math.abs(y-center)>100) continue;
     water.fillStyle='#aadee799';water.fillRect(x-6,y,6,1);
     water.fillStyle='#d6f4fcc9';water.fillText(mark.toLocaleString()+' m',x-10,y+3);
   }
@@ -1629,15 +1618,15 @@ function drawDescent(sinking) {
   const w = sceneWidth, h = sceneHeight;
   if (!w || !h) return;
   const homeScreen = screen === 'home';
+  const passage = $('.water-passage')?.getBoundingClientRect();
+  const diverLine = passage ? passage.top + passage.height*.52 : h*.34;
   const depth = homeScreen ? 0 : Math.max(visualDepth,0);
   const zoneIndex = WATER_ZONES.findLastIndex(zone => depth >= zone.depth);
   const zone = WATER_ZONES[zoneIndex];
   const next = WATER_ZONES[zoneIndex+1] || zone;
   const fraction = next === zone ? 0 : (depth-zone.depth)/(next.depth-zone.depth)*.78;
   if (lastZone !== zoneIndex || needsPaint) {
-    document.body.style.setProperty('--water-top',mixColor(zone.palette[2],[11,32,54],.49));
-    document.body.style.setProperty('--water-bottom','#061421');
-    scene.closest('figure').querySelector('figcaption').textContent = zone.label;
+    zoneLabel.textContent = zone.label;
     lastZone = zoneIndex;
   }
   const sea = water.createLinearGradient(0,0,0,h);
@@ -1663,11 +1652,12 @@ function drawDescent(sinking) {
       });
     }
   }
-  const surfaceY = 25 - depth*.36;
+  const surfaceY = (homeScreen ? Math.min(144, h*.19) : 90) - depth*.54;
   if (surfaceY>-12) {
     const surf = water.createLinearGradient(0,0,0,Math.max(4,surfaceY+8));
-    surf.addColorStop(0,'#c9f3da');
-    surf.addColorStop(1,'#59b4be');
+    surf.addColorStop(0,'#337792');
+    surf.addColorStop(.8,'#70b3ba');
+    surf.addColorStop(1,'#b0e0d7');
     shape(surf,g=>{
       g.moveTo(0,0);g.lineTo(0,surfaceY);
       for(let x=0;x<=w+6;x+=6)g.lineTo(x,surfaceY+Math.sin(x*.039+sceneTime*.0016)*2.4+Math.sin(x*.018-sceneTime*.001)*2);
@@ -1698,30 +1688,31 @@ function drawDescent(sinking) {
     const school = ((sceneTime*.012)% (w+100))-50;
     for (let i=0;i<13;i++) {
       const x=(school+w*.54+i*14)%(w+55);
-      const y=h*.44+Math.sin(i*1.7+sceneTime*.0015)*16+(i%4)*9;
+      const y=diverLine-39+Math.sin(i*1.7+sceneTime*.0015)*16+(i%4)*9;
       swimFish(x,y,.34+(i%4)*.13,'#0d465b9c');
     }
-    drawTurtle(w*.74+Math.sin(sceneTime*.00038)*20,h*.66);
+    drawTurtle(w*(w<570 ? .20 : .73)+Math.sin(sceneTime*.00038)*20,diverLine+34);
   } else if (depth < 1200) {
-    drawJelly(w*.19,h*.38,.86,'#b8d9ffa6');
-    drawJelly(w*.77,h*.61,1.1,'#b9a6ffaa');
-    drawJelly(w*.84,h*.26,.53,'#a1f3e599');
+    drawJelly(w*.19,diverLine-31,.86,'#b8d9ffa6');
+    drawJelly(w*.76,diverLine+21,1.1,'#b9a6ffaa');
+    drawJelly(w*.70,diverLine-42,.53,'#a1f3e599');
   } else {
-    drawAngler(w*.78,h*.58);
-    drawJelly(w*.19,h*.47,.61,'#80ebe4a2');
-    if (depth >= 4000) drawJelly(w*.66,h*.24,.37,'#ffadeda8');
+    drawAngler(w*.73,diverLine+29);
+    drawJelly(w*.19,diverLine-24,.61,'#80ebe4a2');
+    if (depth >= 4000) drawJelly(w*.66,diverLine-52,.37,'#ffadeda8');
   }
 
-  const y = (homeScreen ? h*.46 : h*.47) + Math.sin(sceneTime*.002)*3 + Math.min(28,sinking*.075);
-  drawDiver(w*(homeScreen ? .43 : .47),y,.33+Math.min(.55,sinking*.0014),Math.min(1.3,Math.max(.77,w/550)));
-  if (!homeScreen) drawDepthScale(w,h,depth);
+  if (screen === 'home' || screen === 'play') {
+    const y = diverLine + Math.sin(sceneTime*.002)*3 + Math.min(31,sinking*.075);
+    drawDiver(w*.49,y,.33+Math.min(.55,sinking*.0014),Math.min(1.4,Math.max(.9,w/600)));
+  }
+  if (screen === 'play') drawDepthScale(w,h,depth,diverLine);
 }
 
 function frame(now) {
   const elapsed = Math.min(50,now-(lastFrame || now));
   lastFrame = now;
-  mountDescent();
-  if (scene && (now-lastPaint >= 31 || needsPaint)) {
+  if (now-lastPaint >= 31 || needsPaint) {
     const moving = !reducedMotion.matches;
     const distance = targetDepth-visualDepth;
     if (moving) sceneTime += Math.min(65,now-(lastPaint || now));
@@ -1735,12 +1726,6 @@ function frame(now) {
       needsPaint = false;
     }
     lastPaint = now;
-  } else if (!scene) {
-    visualDepth = targetDepth;
-    if (needsPaint) {
-      document.body.style.removeProperty('--water-top');
-      needsPaint = false;
-    }
   }
   requestAnimationFrame(frame);
 }
