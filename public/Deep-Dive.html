@@ -294,67 +294,70 @@ function diveDay(now = new Date()) {
   return {key, number: Date.parse(key) / dayMilliseconds};
 }
 
-// Each option has its own suitable answers. The changing circumstances add
-// variety without changing what makes those options useful.
-const SCENARIO_FAMILIES = [
-  {
-    difficulty:'easy',
-    prompt:(scene, detail) => `Name something you might bring to ${scene} if ${detail}.`,
-    details:['you had to spend a few hours outdoors','the forecast called for sun','you were meeting up with friends','you expected a long wait outside','you were going straight home afterward','you were carrying everything by hand','there was a chance of light rain','you wanted to stay comfortable','you were packing in a hurry','you had to walk there','you were bringing something to share','you only had a small bag'],
-    scenes:[
-      ['an outdoor concert','Water bottle|Phone|Snacks|Sunscreen|Hat|Light jacket|Poncho|Earplugs|Hand fan|Foldable seat pad|Phone power bank|A collapsible water pouch'],
-      ['a neighborhood yard sale','Cash|Bag|Phone|Water bottle|Wallet|Hat|Umbrella|Tape measure|Coins|Flashlight|Shopping list|A compact luggage scale'],
-      ['a school sports day','Water bottle|Sunscreen|Snack|Hat|Towel|Sweatshirt|Sunglasses|Bandages|Stopwatch|Cooling towel|Spare shoelaces|A folding sit mat'],
-      ['a fishing pier','Fishing rod|Bait|Water bottle|Hat|Sunscreen|Bucket|Pliers|Tackle box|Hand towel|Line clippers|Fish ruler|A compact hook remover'],
-      ['an open-air market','Shopping bag|Wallet|Cash|Water bottle|Phone|Hat|Shopping list|Raincoat|Reusable produce bag|Cooler bag|Egg carrier|A foldable bottle carrier'],
-      ['an outdoor drawing session','Pencil|Sketchbook|Eraser|Paper|Water bottle|Pens|Pencil sharpener|Clipboard|Brush pen|Binder clips|Kneaded eraser|A viewfinder card'],
-      ['a picnic in a public park','Sandwich|Water bottle|Blanket|Chips|Fruit|Napkins|Sunscreen|Hand wipes|Utensils|Reusable snack bag|Small food dome|A folding spork'],
-      ['an outdoor movie night','Blanket|Popcorn|Chips|Phone|Water bottle|Jacket|Gum|Flashlight|Seat cushion|Hand warmers|A red-light keychain|An inflatable seat pad']
-    ]
-  },
-  {
-    difficulty:'medium',
-    prompt:(scene, detail) => `Name something you could use to ${scene} when ${detail}.`,
-    details:['you had to improvise','you were helping a friend','you wanted a quick fix','you could use an everyday object','you were working at a picnic table','you only needed it to work once','you had to clean up afterward','you were trying to keep things tidy','you had no kit made for the job','you needed to set it up by yourself','you wanted to reuse something you already owned'],
-    scenes:[
-      ['corral a handful of loose buttons','Bowl|Cup|Jar|Bag|Box|Envelope|Tray|Tin|Zipper pouch|Egg carton|Pill organizer|A folded paper packet'],
-      ['separate a stack of freshly painted cards','Paper|Cardboard|Wax paper|Plastic wrap|Zip bag|Baking parchment|Foil|Acrylic spacer|Clothespins|Silicone sheet|Release liner|A sheet of glassine'],
-      ['get a tight lid to turn','Towel|Rubber band|Grippy glove|Jar opener|Warm water|Silicone mat|Pliers|Rubber spatula grip|Strap wrench|Shelf liner|Mouse pad|A scrap of inner tube'],
-      ['carry a few muddy garden tools','Bucket|Bag|Crate|Box|Wheelbarrow|Tote|Tarp|Old towel|Plastic tub|Boot tray|A folded newspaper bundle|A mesh tool caddy'],
-      ['keep a loose cord coiled','Rubber band|Tape|Twist tie|Zip tie|String|Velcro strap|Pipe cleaner|Bungee cord|Reused bread tie|Hook and loop strip|Shoe lace|A section of cardboard tube'],
-      ['move a pile of paper scraps','Broom|Dustpan|Hands|Bag|Box|Paper plate|Dust cloth|Tray|Cardboard flap|Folder|Squeegee|A bench scraper'],
-      ['make a short sign stand upright','Tape|Easel|Clip|Cardboard|Box|Bookend|Clothespin|Binder clip|Picture stand|Wire coat hanger|A slotted wooden block|A fork bent into a stand'],
-      ['cushion a glass jar in transit','Bubble wrap|Paper|Towel|Foam|Cloth|Cardboard|Sock|Plastic bag|Packing peanuts|Crinkle paper|An oven mitt|A molded pulp insert']
-    ]
-  },
-  {
-    difficulty:'challenge',
-    prompt:(scene, detail) => `Name something that helps with ${scene} when ${detail}.`,
-    details:['you are trying to avoid damage','you need a temporary setup','space is limited','you have a small workbench','you can’t leave marks','you’re working by hand','you need to pack up quickly','precision matters','you’re away from your workbench','you only need a quick fix'],
-    scenes:[
-      ['holding two lightweight parts in alignment','Clamp|Tape|Rubber band|Vise|Spring clamp|Magnet|Binder clip|Clothespin|Painter’s tape|Corner clamp|Temporary locating pins|A small alignment jig'],
-      ['checking a small part for an uneven edge','Ruler|Light|Magnifying glass|Square|Straightedge|Camera zoom|Calipers|Feeler gauge|Inspection mirror|Engineer’s square|Machinist’s blue|A flat reference block'],
-      ['reducing rattles between objects','Cloth|Foam|Paper|Rubber|Tape|Towel|Felt pad|Cardboard spacer|Elastic strap|Silicone bumper|Neoprene shim|Cork gasket sheet'],
-      ['keeping a small container steady on a smooth table','Mat|Tape|Towel|Rubber pad|Clamp|Tray|Shelf liner|Felt strip|Silicone coaster|Removable mounting putty|A non-slip router mat|A soft-jaw clamp'],
-      ['seeing the inside corner of a narrow recess','Flashlight|Mirror|Phone camera|Lamp|Dental mirror|Reading light|Magnifying mirror|Inspection mirror|Reflective card|Borescope|A tiny angled inspection mirror|A fiber optic light guide'],
-      ['keeping track of nearly identical small parts','Labels|Sticky notes|Bags|Tray|Marker|Tape|Envelopes|Color stickers|Small jars|Compartment box|A grid drawn on paper|A magnetic screw mat'],
-      ['making a delicate object easier to grip','Gloves|Cloth|Rubber band|Grip tape|Silicone pad|Tweezers|Foam pad|Nylon-jaw pliers|Friction tape|Rubber thimble|A soft-jaw vise|Micro-suction tape'],
-      ['moving delicate loose pieces one at a time','Tweezers|Spoon|Tongs|Chopsticks|Finger|Small scoop|Gloves|Paper funnel|Soft-tipped tweezers|Tacky pencil|A bead scoop|A vacuum pickup pen']
-    ]
-  }
-];
+// Each prompt and its answer list are written together.
+const DATED_QUESTIONS = {
+  easy:[
+    ["Name something you might bring to an outdoor concert.", "Water bottle|Phone|Snacks|Sunscreen|Hat|Light jacket|Poncho|Earplugs|Hand fan|Foldable seat pad|Phone power bank|A collapsible water pouch"],
+    ["Name something you might bring to a neighborhood yard sale.", "Cash|Bag|Phone|Water bottle|Wallet|Hat|Umbrella|Tape measure|Coins|Flashlight|Shopping list|A compact luggage scale"],
+    ["Name something you might bring to a school sports day.", "Water bottle|Sunscreen|Snack|Hat|Towel|Sweatshirt|Sunglasses|Bandages|Stopwatch|Cooling towel|Spare shoelaces|A folding sit mat"],
+    ["Name something you might bring to a fishing pier.", "Fishing rod|Bait|Water bottle|Hat|Sunscreen|Bucket|Pliers|Tackle box|Hand towel|Line clippers|Fish ruler|A compact hook remover"],
+    ["Name something you might bring to an open-air market.", "Shopping bag|Wallet|Cash|Water bottle|Phone|Hat|Shopping list|Raincoat|Reusable produce bag|Cooler bag|Egg carrier|A foldable bottle carrier"],
+    ["Name something you might bring to an outdoor drawing session.", "Pencil|Sketchbook|Eraser|Paper|Water bottle|Pens|Pencil sharpener|Clipboard|Brush pen|Binder clips|Kneaded eraser|A viewfinder card"],
+    ["Name something you might bring to a picnic in a public park.", "Sandwich|Water bottle|Blanket|Chips|Fruit|Napkins|Sunscreen|Hand wipes|Utensils|Reusable snack bag|Small food dome|A folding spork"],
+    ["Name something you might bring to an outdoor movie night.", "Blanket|Popcorn|Chips|Phone|Water bottle|Jacket|Gum|Flashlight|Seat cushion|Hand warmers|A red-light keychain|An inflatable seat pad"],
+    ["Name something you might put in a care package.", "Snacks|Candy|Socks|A card|Tea bags|Hand lotion|Lip balm|Puzzle book|Hot chocolate mix|Playing cards|A sleep mask|A handwritten recipe"],
+    ["Name something you might bring for a long train ride.", "Phone|Headphones|Water bottle|Snacks|Book|Charger|Jacket|Neck pillow|Crossword book|Hand wipes|Travel blanket|A window shade"],
+    ["Name something you might buy at a school book fair.", "Book|Bookmark|Pencil|Eraser|Poster|Comic|Journal|Pen|Sticker sheet|Reading light|Book cover|A pencil topper"],
+    ["Name something that can leave a ring on a table.", "Glass|Mug|Cup|Can|Water bottle|Vase|Flowerpot|Jar|Pitcher|Wet coaster|Metal mixing bowl|A damp paint tin"],
+    ["Name something people might use to decorate a backpack.", "Keychain|Pin|Sticker|Patch|Ribbon|Button|Badge|Charm|Zipper pull|Reflective tag|Beaded lanyard|Embroidered name tape"],
+    ["Name something you might find in a hotel bathroom.", "Soap|Towel|Shampoo|Sink|Mirror|Toilet paper|Shower curtain|Hair dryer|Bath mat|Shower cap|Laundry bag|A vanity kit"],
+    ["Name something you might lose between the seats of a car.", "Coins|Phone|Keys|Snack|Pen|Receipt|Sunglasses|Hair clip|Earbud|Parking ticket|Game cartridge|A tire-pressure gauge"],
+    ["Name something you might hand to a friend who is shivering.", "Blanket|Jacket|Sweater|Hot drink|Gloves|Hat|Scarf|Warm socks|Hot water bottle|Hand warmers|Heated seat pad|A microwavable rice pack"],
+  ],
+  medium:[
+    ["Name something you could use to keep loose buttons together.", "Bowl|Cup|Jar|Bag|Box|Envelope|Tray|Tin|Zipper pouch|Egg carton|Pill organizer|A folded paper packet"],
+    ["Name something you could put between painted cards to keep them from sticking together.", "Paper|Cardboard|Wax paper|Plastic wrap|Zip bag|Baking parchment|Foil|Acrylic spacer|Clothespins|Silicone sheet|Release liner|A sheet of glassine"],
+    ["Name something you could use to open a stuck jar lid.", "Towel|Rubber band|Grippy glove|Jar opener|Warm water|Silicone mat|Pliers|Rubber spatula grip|Strap wrench|Shelf liner|Mouse pad|A scrap of inner tube"],
+    ["Name something you could use to carry a few muddy garden tools.", "Bucket|Bag|Crate|Box|Wheelbarrow|Tote|Tarp|Old towel|Plastic tub|Boot tray|A folded newspaper bundle|A mesh tool caddy"],
+    ["Name something you could use to keep a loose cord coiled.", "Rubber band|Tape|Twist tie|Zip tie|String|Velcro strap|Pipe cleaner|Bungee cord|Reused bread tie|Hook and loop strip|Shoe lace|A section of cardboard tube"],
+    ["Name something you could use to move a pile of paper scraps.", "Broom|Dustpan|Hands|Bag|Box|Paper plate|Dust cloth|Tray|Cardboard flap|Folder|Squeegee|A bench scraper"],
+    ["Name something you could use to make a short sign stand upright.", "Tape|Easel|Clip|Cardboard|Box|Bookend|Clothespin|Binder clip|Picture stand|Wire coat hanger|A slotted wooden block|A fork bent into a stand"],
+    ["Name something you could use to cushion a glass jar in transit.", "Bubble wrap|Paper|Towel|Foam|Cloth|Cardboard|Sock|Plastic bag|Packing peanuts|Crinkle paper|An oven mitt|A molded pulp insert"],
+    ["Name something you can use to scoop spilled dry rice into a bowl.", "Spoon|Cup|Hand|Dustpan|Measuring cup|Serving spoon|Spatula|Paper plate|Jar lid|Stiff piece of cardboard|Dough scraper|A folded index card"],
+    ["Name something you might use to lift a hot baking tray.", "Oven mitt|Potholder|Dry towel|Gloves|Silicone grip|Dry washcloth|Heat-resistant mitts|Dry folded apron|Leather barbecue glove|Baking pan gripper|Camping pot lifter|A cast-iron handle cover"],
+    ["Name something you could use to keep a book open to the same page.", "Hand|Paperweight|Rock|Clip|Pen|Binder clip|Book stand|Elastic band|Easel|Wooden spoon|Thumb page holder|A weighted book snake"],
+    ["Name something you could use to carry several drinks at once.", "Tray|Drink carrier|Bag|Box|Basket|Cooler|Tote|Crate|Picnic basket|Bottle caddy|Reusable cup holder|A divided milk crate"],
+    ["Name something you could use to stop a drawer from sliding open.", "Latch|Lock|Tape|Wedge|Doorstop|Hook|Child lock|Magnet|Bungee cord|A scrap of rubber|Magnetic cabinet catch|A spring-loaded catch"],
+    ["Name something you can use to keep a scarf from blowing away.", "Knot|Pin|Clip|Hand|Safety pin|Brooch|Hair tie|Clothespin|Scarf ring|Metal clasp|A key clip|A loop sewn onto a coat"],
+    ["Name something that can make a bag easier to spot on a luggage belt.", "Tag|Sticker|Ribbon|Bright color|Tape|Luggage strap|Patch|Bag cover|Handkerchief|Colorful zipper pull|Reflective tape|A stitched name panel"],
+    ["Name something you can use to keep the bottom of a wet umbrella off the floor.", "Umbrella stand|Bucket|Drip tray|Bin|Boot tray|Basin|Plastic tub|Umbrella sleeve|Hook|A large planter saucer|A mop bucket|A shallow dishpan"],
+  ],
+  challenge:[
+    ["Name something you could use to hold two small parts in place while you line them up.", "Clamp|Tape|Rubber band|Vise|Spring clamp|Magnet|Binder clip|Clothespin|Painter’s tape|Corner clamp|Temporary locating pins|A small alignment jig"],
+    ["Name something you could use to check whether a small edge is straight.", "Ruler|Light|Magnifying glass|Square|Straightedge|Camera zoom|Calipers|Feeler gauge|Inspection mirror|Engineer’s square|Machinist’s blue|A flat reference block"],
+    ["Name something that helps with reducing rattles between objects.", "Cloth|Foam|Paper|Rubber|Tape|Towel|Felt pad|Cardboard spacer|Elastic strap|Silicone bumper|Neoprene shim|Cork gasket sheet"],
+    ["Name something that helps with keeping a small container steady on a smooth table.", "Mat|Tape|Towel|Rubber pad|Clamp|Tray|Shelf liner|Felt strip|Silicone coaster|Removable mounting putty|A non-slip router mat|A soft-jaw clamp"],
+    ["Name something you could use to see into a gap you can’t look into directly.", "Flashlight|Mirror|Phone camera|Lamp|Dental mirror|Reading light|Magnifying mirror|Inspection mirror|Reflective card|Borescope|A tiny angled inspection mirror|A fiber optic light guide"],
+    ["Name something that helps with keeping track of nearly identical small parts.", "Labels|Sticky notes|Bags|Tray|Marker|Tape|Envelopes|Color stickers|Small jars|Compartment box|A grid drawn on paper|A magnetic screw mat"],
+    ["Name something that helps with making a delicate object easier to grip.", "Gloves|Cloth|Rubber band|Grip tape|Silicone pad|Tweezers|Foam pad|Nylon-jaw pliers|Friction tape|Rubber thimble|A soft-jaw vise|Micro-suction tape"],
+    ["Name something you could use to pick up small, fragile pieces one at a time.", "Tweezers|Spoon|Tongs|Chopsticks|Finger|Small scoop|Gloves|Paper funnel|Soft-tipped tweezers|Tacky pencil|A bead scoop|A vacuum pickup pen"],
+    ["Name something you can use to detect a slow air leak in an inflated tire.", "Soapy water|Pressure gauge|Water tub|Spray bottle|Sponge with soap|Dish detergent solution|A bucket of water|Tire pressure monitor|Leak detection fluid|A valve cap pressure indicator|An ultrasonic leak detector|A mechanic’s listening probe"],
+    ["Name something that keeps the edge of a rug from curling up.", "Tape|Rug pad|Heavy furniture|Weights|Double-sided tape|Rubber mat|Carpet gripper|Corner adhesive|Silicone corner grip|Hook-and-loop tape|A flat threshold strip|A stitched rug corner weight"],
+    ["Name a tool that can measure the width of a slot narrower than a finger.", "Ruler|Caliper|Measuring tape|Feeler gauge|Pin gauge|Gap gauge|Inside caliper|Digital caliper|Taper gauge|Gauge block|A calibrated shim|A toolmaker’s microscope"],
+    ["Name something that helps stop a glass panel from rattling in its frame.", "Rubber|Padding|Foam|Tape|Caulk|Felt strip|Rubber seal|Gasket|Weatherstripping|Glazing tape|A neoprene setting block|A glazing wedge"],
+    ["Name a way to tell whether an outdoor table is sloping.", "Level|Water|Rolling ball|Marble|Bubble level|Phone level app|Straightedge with a level|A spirit level|A digital inclinometer|A clear tube of water|A steel ball bearing|A precision machinist’s level"],
+    ["Name something that lets a rope turn a corner without rubbing against the edge.", "Pulley|Roller|Wheel|Ring|Guide|Carabiner|Plastic sleeve|Corner protector|Fairlead|Cable sheave|Roller fairlead|A low-friction rigging ring"],
+    ["Name something you could use to spot a hairline crack in a piece of metal.", "Magnifying glass|Flashlight|Phone camera|Microscope|Hand lens|Inspection light|Macro lens|Dye penetrant|Magnifying lamp|Ultrasonic flaw detector|Eddy-current probe|A fluorescent penetrant kit"],
+    ["Name something you can put under a loose table leg to stop it wobbling.", "Cardboard|Paper|Wedge|Coaster|Felt pad|Folded napkin|Thin wood scrap|Rubber shim|Furniture leveler|A playing card|A tapered plastic shim|A threaded leveling foot"],
+  ],
+};
+const datedBank = Object.entries(DATED_QUESTIONS).flatMap(([difficulty, prompts]) =>
+  prompts.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
+);
 
-function datedQuestions(day, family, count, offset = 0) {
-  const size = family.scenes.length * family.details.length;
-  return Array.from({length:count}, (_, index) => {
-    const span = Math.floor(size / 4);
-    const group = day.number % 4;
-    const start = Math.floor(day.number / 4);
-    const position = (group * span + (start + offset + index) % span) * 19 % size;
-    const [scene, answers] = family.scenes[position % family.scenes.length];
-    const detail = family.details[Math.floor(position / family.scenes.length)];
-    return {...makeLocalQuestion([family.prompt(scene, detail),answers]),difficulty:family.difficulty};
-  });
+function datedQuestions(day, difficulty) {
+  const questions = datedBank.filter(question => question.difficulty === difficulty);
+  return rotateBank(questions,day,4);
 }
 
 function rotateBank(questions, day, count, offset = 0) {
@@ -365,7 +368,7 @@ function rotateBank(questions, day, count, offset = 0) {
 function dailyQuestions(day) {
   const handcrafted = ['easy','medium','challenge'].map((difficulty, index) =>
     rotateBank(questionBank.filter(q => q.difficulty === difficulty), day, 2, index * 11));
-  const generated = SCENARIO_FAMILIES.map((family,index) => datedQuestions(day,family,1,17+index*3)[0]);
+  const generated = ['easy','medium','challenge'].map((difficulty,index) => datedQuestions(day,difficulty)[(Math.floor(day.number / 4)+index) % 4]);
   const warmup = [handcrafted[0][0], handcrafted[0][1]];
   const middle = handcrafted[1];
   const deep = handcrafted[2];
@@ -385,10 +388,10 @@ const DEPTH_PATTERNS = [
 
 function makeUnlimitedDeck(day) {
   const dailyPrompts = new Set(dailyQuestions(day).map(q => q.prompt));
-  return SCENARIO_FAMILIES.flatMap((family, index) => [
-    ...rotateBank(questionBank.filter(q => q.difficulty === family.difficulty), day, 12, index * 7)
+  return Object.keys(DATED_QUESTIONS).flatMap((difficulty, index) => [
+    ...rotateBank(questionBank.filter(q => q.difficulty === difficulty), day, 12, index * 7)
       .filter(q => !dailyPrompts.has(q.prompt)),
-    ...datedQuestions(day, family, 6, index * 11).filter(q => !dailyPrompts.has(q.prompt))
+    ...datedQuestions(day,difficulty).filter(q => !dailyPrompts.has(q.prompt))
   ]);
 }
 
@@ -410,18 +413,11 @@ function drawUnlimitedQuestion(current) {
   const preferred = pattern[index % pattern.length];
   const candidates = fresh.filter(q => q.difficulty === preferred);
   const available = candidates.length ? candidates : fresh;
-  // Open the rest of the date's scenario bank once its initial deck is used.
   const dailyPrompts = new Set(dailyQuestions(day).map(q => q.prompt));
-  const overflow = available.length ? [] : SCENARIO_FAMILIES.flatMap(family => {
-    const count = Math.floor(family.scenes.length * family.details.length / 4);
-    return datedQuestions(day,family,count);
-  }).filter(q => !seen.has(q.prompt) && !withinRun.has(q.prompt) && !dailyPrompts.has(q.prompt));
-  const matchingOverflow = overflow.filter(q => q.difficulty === preferred);
-  const reserves = available.length || overflow.length ? [] : questionBank.filter(q =>
+  const reserves = available.length ? [] : [...questionBank,...datedBank].filter(q =>
     !seen.has(q.prompt) && !withinRun.has(q.prompt) && !dailyPrompts.has(q.prompt));
   const matchingReserves = reserves.filter(q => q.difficulty === preferred);
-  const pool = available.length ? available : matchingOverflow.length ? matchingOverflow :
-    overflow.length ? overflow : matchingReserves.length ? matchingReserves : reserves;
+  const pool = available.length ? available : matchingReserves.length ? matchingReserves : reserves;
   if (!pool.length) return null;
   const selection = pool[Math.floor(Math.random() * pool.length)];
   used = [...used,selection.prompt];
@@ -744,11 +740,11 @@ function startRally() {
 }
 
 function refillRallyDeck(current) {
-  let pool = shuffle(questionBank.filter(q => q.answers.length >= 10 && !rallySeen.has(q.prompt)));
+  let pool = shuffle([...questionBank,...datedBank].filter(q => q.answers.length >= 10 && !rallySeen.has(q.prompt)));
   if (!pool.length) {
     const previous = [...rallySeen].at(-1);
     rallySeen.clear();
-    pool = shuffle(questionBank.filter(q => q.answers.length >= 10 && q.prompt !== previous));
+    pool = shuffle([...questionBank,...datedBank].filter(q => q.answers.length >= 10 && q.prompt !== previous));
   }
   const cards = pool.slice(0,5).map(question => ({
     question,
@@ -795,7 +791,7 @@ function nextRallyCategory(current) {
   current.deadline = undefined;
   current.hiddenAt = undefined;
   current.notice = 'New category';
-  showRallyTurn(current);
+  showRallyTurn(current,true);
 }
 
 function nextRallyPlayer(current) {
@@ -832,9 +828,9 @@ function rallyPuffer(popped = false) {
   </div></div>`;
 }
 
-function showRallyTurn(current) {
+function showRallyTurn(current, reading = false) {
   stop();
-  current.phase = 'turn';
+  current.phase = reading ? 'reading' : 'turn';
   const turn = current.turn = {previousMisses:current.misses.length};
   const yours = current.holder === 0;
   const holder = current.players[current.holder];
@@ -843,17 +839,22 @@ function showRallyTurn(current) {
     ${rallySeats(current)}
     <div class="rally-stage">
       ${rallyPuffer()}
-      <div id="rallyTurn" role="status">${yours ? 'Your turn' : holder.name+' is thinking…'}</div>
+      <div id="rallyTurn" role="status">${reading ? 'Read the prompt · starts in <b id="rallyRead">5</b> s' : yours ? 'Your turn' : holder.name+' is thinking…'}</div>
       <h2>${esc(current.card.question.prompt)}</h2>
     </div>
     <form id="rallyForm" class="rally-form">
-      <input id="rallyGuess" maxlength="150" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="${yours ? 'Name something that fits…' : 'Wait for your turn'}" ${yours ? '' : 'disabled'}>
-      <button id="rallySend" class="primary" type="submit" ${yours ? '' : 'disabled'}>PASS →</button>
+      <input id="rallyGuess" maxlength="150" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="${yours ? 'Name something that fits…' : 'Wait for your turn'}" ${yours && !reading ? '' : 'disabled'}>
+      <button id="rallySend" class="primary" type="submit" ${yours && !reading ? '' : 'disabled'}>PASS →</button>
     </form>
     <p id="rallyFeedback" role="status">${esc(current.notice || '')}</p>
     <div id="rallyMisses" class="rally-misses" aria-live="polite">${rallyMisses(current)}</div>
     ${rallyAnswers(current)}
   </section>`;
+  if (reading) {
+    $('#rallyForm').onsubmit = event => event.preventDefault();
+    startReadingCountdown($('#rallyRead'),() => showRallyTurn(current));
+    return;
+  }
   current.notice = '';
   $('#rallyForm').onsubmit = event => {
     event.preventDefault();
@@ -1060,7 +1061,7 @@ function dailyBest(day, score) {
 
 function drawPracticeQuestion(current) {
   if (!current.practiceDeck.length) {
-    current.practiceDeck = shuffle([...questionBank]);
+    current.practiceDeck = shuffle([...questionBank,...datedBank]);
     const last = current.game.questions.at(-1);
     if (current.practiceDeck.at(-1) === last) {
       current.practiceDeck.unshift(current.practiceDeck.pop());
@@ -1147,7 +1148,20 @@ function start(mode = 'classic') {
   splash();
   question();
 }
-function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">descending · the clock starts in <b id="readCount">3</b></div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;if(run.mode!=='classic'){beginAnswer();return}let readEnd=performance.now()+3000;readTimer=setInterval(()=>{const left=Math.ceil((readEnd-performance.now())/1000);if(left<=0){clearInterval(readTimer);readTimer=null;beginAnswer()}else $('#readCount').textContent=left},80)}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
+function startReadingCountdown(display, ready) {
+  const end = performance.now() + 5000;
+  readTimer = setInterval(() => {
+    const left = Math.ceil((end-performance.now())/1000);
+    if (left > 0) {
+      display.textContent = left;
+      return;
+    }
+    clearInterval(readTimer);
+    readTimer = null;
+    ready();
+  },80);
+}
 function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;if(run.mode==='classic'||matchMedia('(pointer:fine)').matches)$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
 function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0){if(run.endless||run.mode==='classic')finish(null,'Time ran out');else submit(true)}}
 function invalid(raw,message){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=message||`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
@@ -1210,7 +1224,7 @@ function finish(answer, raw, corrected=false) {
 function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const best=run.mode==='daily'?dailyBest(run.day,run.total):0;const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game))),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p>${run.mode==='daily' ? `<p class="daily-best">Best today: ${best} points</p>` : ''}<div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore built-in answers ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
 app.querySelectorAll('.log-question').forEach(el=>{const i=+el.dataset.question,q=run.game.questions[i],r=run.results[i];function reveal(filter=''){const n=normalize(filter);const groups=run.game.categories.slice().sort((a,b)=>b.points-a.points).map(cat=>{const list=q.answers.filter(a=>a.category===cat.id&&[a.text,...a.aliases].some(s=>normalize(s).includes(n))).sort((a,b)=>a.text.localeCompare(b.text));if(!list.length)return '';return `<section class="reveal-category" style="--tier:${cat.color}"><h3><span>${esc(cat.name)} (${list.length})</span><span>${cat.points} pts</span></h3>${list.map(a=>`<div class="reveal-answer ${r.answer===a.text?'mine':''}"><span>${esc(a.text)}</span>${r.answer===a.text?'<small>YOUR ANSWER ✓</small>':''}</div>`).join('')}</section>`}).join('');el.querySelector('.answer-scroll').innerHTML=groups||'<p>No matching answers.</p>'}el.addEventListener('toggle',()=>{if(el.open&&!el.dataset.loaded){reveal();el.dataset.loaded='true'}});el.querySelector('input').oninput=e=>reveal(e.target.value)});
 $('#replay').onclick=()=>start(run.mode);$('#back').onclick=home;const txt=()=>`DEEP DIVE — ${run.game.title}\n${run.total*10} m • ${run.total}/${max} points\n`+run.results.map((r,i)=>`${i+1}. ${r.answer?'◆':'◇'} ${r.points} pts${r.category?' · '+category(r.category,run.game).name:''}`).join('\n');$('#saveResults').onclick=()=>download(txt(),slug()+'-results.txt','text/plain');$('#copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Results copied.')}catch{dialog(`<h2>COPY YOUR RESULTS</h2><textarea id="copyText" rows="12" readonly>${esc(txt())}</textarea><p>Press Ctrl+C (or Cmd+C).</p><button id="copyDone">DONE</button>`);$('#copyText').select();$('#copyDone').onclick=closeDialog}}}
-$('#homeBtn').onclick=()=>{if((screen==='play'||(screen==='party'&&rally?.phase==='turn'))&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
+$('#homeBtn').onclick=()=>{if((screen==='play'||(screen==='party'&&['reading','turn'].includes(rally?.phase)))&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
 // Pixel ocean renderer. Its artwork is embedded so it also works offline.
 const canvas=$('#ocean'),c=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w=0,h=0,last=0,sceneTime=0,surfaceY=0;const bubbles=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.016+.005,r:Math.random()<.7?1:2})),fish=Array.from({length:25},()=>({x:Math.random(),y:Math.random()*1500,s:Math.random()*.014+.009,size:Math.floor(Math.random()*3)+2,dir:Math.random()<.5?-1:1}));
