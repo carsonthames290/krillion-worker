@@ -119,9 +119,10 @@ function makeLocalQuestion([prompt, choices]) {
   const ordered = choices.split('|');
   const answers = ordered.map((choice, index) => {
     const [text, ...aliases] = choice.split('/');
-    const rank = index / (ordered.length - 1);
-    const tier = DEFAULT_CATEGORIES[Math.round(rank * (DEFAULT_CATEGORIES.length - 1))].id;
-    return {text, aliases, category: tier};
+    const rank = index / Math.max(1, ordered.length - 1);
+    const tier = index === 0 ? 0 : index === 1 ? 1 :
+      rank <= 0.35 ? 2 : rank <= 0.65 ? 3 : rank <= 0.90 ? 4 : 5;
+    return {text, aliases, category: DEFAULT_CATEGORIES[tier].id};
   });
   return {prompt, answers};
 }
@@ -261,7 +262,18 @@ const UNLIMITED_CATEGORIES = [
   ...DEMO.categories.map(tier => ({...tier, name:UNLIMITED_TIER_NAMES[tier.id]})),
   FREEBIE
 ];
-const AI_CATEGORY = {common:'plankton', uncommon:'schooler', rare:'rare', obscure:'deep-cut'};
+const AI_CATEGORY = {
+  common:'plankton', familiar:'too-clever', uncommon:'schooler',
+  rare:'rare', obscure:'deep-cut', exceptional:'krillion'
+};
+const TIER_HINTS = {
+  plankton:'One of the first answers most players would think of.',
+  'too-clever':'A familiar answer that many players would reach for.',
+  schooler:'A good answer that takes a little thought.',
+  rare:'Few players would think of that answer here.',
+  'deep-cut':'A surprisingly specific answer that fits.',
+  krillion:'An answer almost nobody would think to give.'
+};
 
 const LOCAL_SYNONYMS = [
   'sweat|perspiration', 'saliva|spit', 'stomach acid|gastric acid|gastric juice',
@@ -366,13 +378,18 @@ async function checkUnknownGuess(raw, fromSuggestion=false) {
   current.answerChecks++;
   $('#answerError').textContent = 'Checking your answer with AI…';
   try {
+    const question = current.game.questions[current.index];
+    const anchors = Object.fromEntries(Object.entries(AI_CATEGORY).map(([rarity, tier]) => [
+      rarity, question.answers.find(answer => answer.category === tier)?.text ?? null
+    ]));
     const response = await fetch('/api/check-answer', {
       method:'POST',
       credentials:'omit',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        prompt:current.game.questions[current.index].prompt,
-        answer:raw
+        prompt:question.prompt,
+        answer:raw,
+        anchors
       }),
       signal:AbortSignal.timeout(6500)
     });
@@ -418,11 +435,11 @@ function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0
 function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
 function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0)finish(null,'Time ran out')}
 function invalid(raw,message){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=message||`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
-function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.unlimited?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(!run.unlimited)return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
+function submit(){if(run.phase!=='answer')return;if(performance.now()>=run.deadline)return finish(null,'Time ran out');const raw=$('#guess').value.trim();if(!raw)return toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(word=>normalizeGuess(word)===n))||answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.unlimited?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(!run.unlimited)return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
 function resume(){closeDialog();if(run?.phase==='confirm'){giveGuessMoreTime(run);$('#answerError').textContent='';$('#guess').focus()}}
 $('#modal').addEventListener('cancel',e=>{if(run?.phase==='confirm'){e.preventDefault();resume()}});
 function icon(c){return `<div class="glyph-icon" aria-hidden="true">${c?.id==='plankton'?'·°·':c?.id==='too-clever'?'¿?':c?.id==='schooler'?'≋':c?.id==='deep-cut'?'✦':c?'◈':'×'}</div>`}
-function finish(answer,raw,corrected=false){if(!run||!['answer','confirm'].includes(run.phase))return;stop();run.phase='result';const cat=answer?category(answer.category,run.game):null,points=cat?.points||0;run.total+=points;targetDepth=run.total*10;descentPulse=1;run.results.push({prompt:run.game.questions[run.index].prompt,raw,answer:answer?.text||null,category:cat?.id||null,points,corrected,attempts:run.attempts});if(answer){chime(points);splash()}else tone(110,.45,0,'triangle');app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="reward pixel-panel" style="--tier:${cat?.color||'#8ea5c2'}">${icon(cat)}<div class="tier-name">${esc(cat?.name||'DRIFTING')}</div><div class="locked-answer">${answer?'“'+esc(answer.text)+'”':esc(raw)}</div><div class="gain">${answer?'+'+points+' PTS · SINK '+(points*10).toLocaleString()+'m':'NO DESCENT THIS ROUND'}</div><p>${corrected?'Typo corrected. Answer locked.':cat?.id===FREEBIE.id?'Freebie used. Down we go.':answer?'Answer locked. Down we go.':'Another question waits below.'}</p></div><div class="descend-action"><button id="next" class="primary">${!run.unlimited&&run.index+1===run.game.questions.length?'▲ SURFACE & VIEW RESULTS':'DESCEND ▼'}</button>${run.unlimited?'<button id="surface">▲ SURFACE &amp; VIEW RESULTS</button>':''}</div></div></section>`;
+function finish(answer,raw,corrected=false){if(!run||!['answer','confirm'].includes(run.phase))return;stop();run.phase='result';const cat=answer?category(answer.category,run.game):null,points=cat?.points||0;run.total+=points;targetDepth=run.total*10;descentPulse=1;run.results.push({prompt:run.game.questions[run.index].prompt,raw,answer:answer?.text||null,category:cat?.id||null,points,corrected,attempts:run.attempts});if(answer){chime(points);splash()}else tone(110,.45,0,'triangle');app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="reward pixel-panel" style="--tier:${cat?.color||'#8ea5c2'}">${icon(cat)}<div class="tier-name">${esc(cat?.name||'DRIFTING')}</div><div class="locked-answer">${answer?'“'+esc(answer.text)+'”':esc(raw)}</div><div class="gain">${answer?'+'+points+' PTS · SINK '+(points*10).toLocaleString()+'m':'NO DESCENT THIS ROUND'}</div><p>${corrected?'Typo corrected. Answer locked.':cat?.id===FREEBIE.id?'Freebie used. Down we go.':answer?(run.unlimited?TIER_HINTS[cat?.id]:'')||'Answer locked. Down we go.':'Another question waits below.'}</p></div><div class="descend-action"><button id="next" class="primary">${!run.unlimited&&run.index+1===run.game.questions.length?'▲ SURFACE & VIEW RESULTS':'DESCEND ▼'}</button>${run.unlimited?'<button id="surface">▲ SURFACE &amp; VIEW RESULTS</button>':''}</div></div></section>`;
   $('#next').onclick=()=>{
     if(run.unlimited)run.game.questions.push(drawUnlimitedQuestion());
     if(run.index+1>=run.game.questions.length)results();
