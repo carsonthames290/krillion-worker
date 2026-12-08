@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Dive</title><style>*{box-sizing:border-box}:root{color-scheme:dark;--ink:#e0e9f5;--muted:#93a6c4;--cyan:#5de3f9;--pink:#ff528d;--line:#49607d;--cut:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}body{margin:0;min-height:100vh;background:#06101e;color:var(--ink);font:22px system-ui,sans-serif}#ocean{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;pointer-events:none}.shell{position:relative;z-index:2;max-width:1160px;margin:auto;padding:22px 32px 35px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:3}.brand{font-size:21px;letter-spacing:3px;color:#102638;text-shadow:1px 1px #ffffff60}.brand span{color:#bd2461}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}button,input,textarea,select{font:inherit}button{cursor:pointer;background:#111f34;color:var(--ink);border:1px solid #657b98;padding:10px 17px;letter-spacing:1px;box-shadow:3px 3px 0 #0310247a;min-height:42px;transition:background .15s}button:hover{background:#223b56;border-color:var(--cyan)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #031024}button:disabled{opacity:.45;cursor:default}button.primary{border:2px solid var(--cyan);background:#122037;box-shadow:0 0 0 4px #081b2c99,0 0 20px #5de3f922}button.primary:hover{background:#193249;box-shadow:0 0 20px #5de3f955}button.pink{background:var(--pink);border-color:#ff8eb8;color:#11182d;box-shadow:3px 3px 0 #750a3f}button.quiet{background:#0c1c2cbb;color:#c2d2e6}button.danger{color:#ff9cba}input,textarea,select{width:100%;border:1px solid #617995;background:#081426;color:var(--ink);padding:12px;min-width:0;border-radius:0}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}label{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:15px 0 7px}h1,h2,h3,p{margin-top:0}h2{font-size:36px;font-weight:400;line-height:1.1;margin-bottom:20px}h3{font-size:27px;font-weight:400;margin-bottom:14px}p{line-height:1.45;color:var(--muted)}small,.muted{color:var(--muted)}.eyebrow{font-size:17px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.panel{background:#0c182bef;border:1px solid #354963;padding:26px;box-shadow:5px 5px 0 #02081177}.pixel-panel{clip-path:var(--cut);background:#0c182bef;padding:28px}.footer{text-align:center;font-size:14px;color:#90a8c6;letter-spacing:1px;margin:30px 0 0}.footer button{font-size:14px;min-height:0;padding:2px 8px;box-shadow:none;border:0;background:none}.home{min-height:calc(100svh - 135px);display:flex;align-items:center;flex-direction:column;text-align:center}.masthead{margin-top:clamp(35px,7vh,90px);color:#132a49}.masthead h1{font-size:clamp(62px,9vw,112px);font-weight:400;letter-spacing:9px;color:#def9ff;text-shadow:-4px 3px #f34c8f,4px -2px #52d2e9;margin:0}.masthead .subtitle{color:#188aa8;font-size:28px;letter-spacing:6px;margin:16px 0 22px}.masthead .desc{color:#466981;font-size:20px;letter-spacing:1px}.launch-pad{margin-top:auto;padding-top:150px;width:min(600px,100%)}.game-title{font-size:25px;color:#f0ecff;margin:0 0 6px}.pack-desc{font-size:19px;color:#a7bcd4;margin:0 auto 15px;max-width:600px}.begin{width:100%;font-size:27px;letter-spacing:5px;padding:21px 12px}.launch-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:13px 0}.launch-tools button{font-size:19px;padding:10px}.small-tools{justify-content:center}.small-tools button{border:0;box-shadow:none;background:transparent;color:#a6bed6;font-size:18px;padding:6px}.standalone-note{font-size:14px;letter-spacing:2px;color:#7a94b1;margin-top:12px}.editor{margin-top:30px;font:15px system-ui,sans-serif}.editor h2,.editor h3,.editor .eyebrow{font-family:system-ui,sans-serif}.editor h2{font-size:40px}.editor button{font-size:14px;letter-spacing:0}.editor-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.editor aside{align-self:start;position:sticky;top:20px}.editor label{font-size:13px}.editor input,.editor textarea,.editor select{font-size:14px}.question-tab{display:block;width:100%;text-align:left;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px}.question-tab.active{border-color:var(--cyan);color:var(--cyan)}.answer-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(90px,1fr) minmax(150px,1.3fr) 36px;gap:8px;margin:8px 0}.answer-row button{padding:4px}.answer-head{font-size:12px;color:var(--muted)}.category-manager{margin:22px 0;border:1px solid #354963;background:#0c182bed;padding:18px 24px}.category-manager summary{font:25px system-ui,sans-serif;color:var(--cyan);cursor:pointer}.category-row{display:grid;grid-template-columns:44px 1fr 110px 36px;gap:10px;margin:10px 0;align-items:center}.category-row input[type=color]{padding:3px;height:43px}.category-row button{padding:6px}.editor .help{font-size:13px;margin:10px 0}.status-note{min-height:20px;font-size:13px;color:var(--muted);margin-top:12px}.hud{display:grid;grid-template-columns:150px 1fr 150px;max-width:700px;margin:0 auto;gap:20px;align-items:start}.hud-box{background:#0d1c30ec;clip-path:var(--cut);padding:12px 18px;min-height:77px}.hud-box:last-child{text-align:right}.hud-label{font-size:13px;letter-spacing:4px;color:#a4b6d3}.depth,.score{font-size:35px;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.2}.score{color:var(--pink)}.rounds{text-align:center;padding-top:18px;font-size:13px;letter-spacing:2px;color:#9bbad0}.round-blocks{display:flex;gap:4px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.round-blocks i{display:block;width:13px;height:13px;background:#09172b;border:1px solid #7d8fa8}.round-blocks .active{background:var(--pink);border-color:#ff91bc;box-shadow:0 0 8px #ff528d88}.round-blocks .done{background:var(--cyan);border-color:#93e4f2}.dive-stage{position:relative;min-height:calc(100svh - 160px);max-width:760px;margin:0 auto;display:flex;flex-direction:column}.play .hud{width:100%}.question-card{width:min(510px,100%);margin:clamp(35px,8vh,100px) auto 0;box-shadow:4px 6px #0006}.question-card .eyebrow{font-size:17px;margin-bottom:14px}.prompt{font-size:36px;line-height:1.15;font-weight:400;margin:0 0 15px;overflow-wrap:anywhere}.question-card small{font-size:16px;letter-spacing:1px}.play-controls{margin-top:auto;padding-top:38px;width:min(640px,100%);align-self:center}.input-row{display:grid;grid-template-columns:60px minmax(0,1fr) 90px;gap:12px;align-items:center}.clock{border:2px solid #67dced88;box-shadow:0 0 0 6px #4ed7ef12,0 0 22px #38c0e533;color:var(--cyan);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;position:relative}.clock.urgent{color:var(--pink);border-color:var(--pink)}.answer-input{font-size:27px;padding:14px;border:2px solid #4aa6c1;height:59px}.input-row button{height:57px;font-size:24px}.progress{height:4px;margin:5px 102px 0 72px;background:#102336}.progress i{display:block;background:var(--cyan);height:100%;width:100%}.below-input{display:flex;justify-content:space-between;align-items:center;min-height:49px;gap:12px}.below-input small{font-size:16px}.below-input button{font-size:17px;border:0;box-shadow:none;padding:6px 0;min-height:25px;background:none;color:var(--muted)}.inline-error{color:#ffbad0;min-height:28px;font-size:20px;margin:7px 0 0;text-align:center}.countdown-panel{text-align:center;align-self:center;margin-top:auto;letter-spacing:2px;font-size:22px;padding:16px 30px;color:#abc4db}.countdown-panel b{color:var(--cyan)}.reward{width:min(530px,100%);text-align:center;margin:clamp(30px,6vh,70px) auto 0;padding:28px}.reward .tier-name{font-size:40px;letter-spacing:2px;margin:8px 0;color:var(--tier)}.reward .locked-answer{font-size:32px;color:#e6edff;overflow-wrap:anywhere;margin:14px 0}.reward .gain{font-size:25px;color:var(--tier)}.reward p{font-size:20px}.tier-icon{width:85px;height:85px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}.glyph-icon{height:70px;font-size:57px;color:var(--tier);text-shadow:3px 3px #020b19}.descend-action{margin-top:auto;width:min(570px,100%);align-self:center;padding-top:26px}.descend-action button{width:100%;font-size:26px;letter-spacing:4px;padding:20px}.results{max-width:730px;margin:35px auto 0}.results-head{text-align:center}.results-head h1{font-size:55px;letter-spacing:5px;font-weight:400;margin:0 0 15px;color:var(--cyan)}.big-depth{font-size:80px;line-height:1;color:var(--cyan);text-shadow:3px 3px #10394b}.big-depth span{font-size:35px}.results-head p{margin:16px 0}.results-actions{justify-content:center}.log{margin-top:28px}.log-question{margin:10px 0;background:#0b172bea;border:1px solid #425671}.log-question summary{cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none}.log-question summary::-webkit-details-marker{display:none}.log-question summary:hover{background:#1a2b44}.log-question summary small{display:block;font-size:18px;margin-top:5px}.log-number{color:#667c9d;font-size:28px}.log-score{text-align:right;color:var(--tier);font-size:27px}.log-score small{font-size:16px}.answer-browser{border-top:1px solid #354963;padding:20px}.answer-filter{font-size:19px;padding:10px;margin-bottom:14px}.answer-scroll{max-height:370px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-color:#496980 #0b182a}.reveal-category{margin:0 0 18px}.reveal-category h3{font-size:22px;display:flex;justify-content:space-between;color:var(--tier);border-bottom:1px solid #35465c;padding-bottom:6px}.reveal-answer{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-bottom:1px solid #253951;font-size:21px}.reveal-answer.mine{background:#26483f99;color:#abf0d5}.reveal-answer small{font-size:16px}.credits{font-size:18px}.credits a{color:var(--cyan)}dialog{color:var(--ink);background:#101c30;border:2px solid #5da7bb;padding:28px;max-width:620px;width:calc(100% - 32px);max-height:85vh;overflow:auto;box-shadow:8px 8px 0 #0005}dialog::backdrop{background:#00091bba;backdrop-filter:blur(3px)}dialog h2{color:var(--cyan)}dialog p{font-size:21px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 22px;border:1px solid #5db4bd;background:#142b3c;color:#e1f2ff;z-index:20;max-width:90vw;box-shadow:4px 4px #030915;font-size:21px}.shake{animation:shake .25s}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}:focus-visible{outline:3px solid #fff19d;outline-offset:3px}[hidden]{display:none!important}body[data-screen=editor] .brand,body[data-screen=results] .brand{color:var(--cyan)}body[data-screen=editor] .brand span,body[data-screen=results] .brand span{color:var(--pink)}body[data-screen=play] header{margin-bottom:4px}body[data-screen=play] .brand{color:#132a49;font-size:15px}body[data-screen=play] .footer{display:none}.results .panel{padding:30px}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Dive</title><style>*{box-sizing:border-box}:root{color-scheme:dark;--ink:#e0e9f5;--muted:#93a6c4;--cyan:#5de3f9;--pink:#ff528d;--line:#49607d;--cut:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}body{margin:0;min-height:100vh;background:#06101e;color:var(--ink);font:22px system-ui,sans-serif}.shell{position:relative;z-index:2;max-width:1160px;margin:auto;padding:22px 32px 35px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:3}.brand{font-size:21px;letter-spacing:3px;color:#102638;text-shadow:1px 1px #ffffff60}.brand span{color:#bd2461}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}button,input,textarea,select{font:inherit}button{cursor:pointer;background:#111f34;color:var(--ink);border:1px solid #657b98;padding:10px 17px;letter-spacing:1px;box-shadow:3px 3px 0 #0310247a;min-height:42px;transition:background .15s}button:hover{background:#223b56;border-color:var(--cyan)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #031024}button:disabled{opacity:.45;cursor:default}button.primary{border:2px solid var(--cyan);background:#122037;box-shadow:0 0 0 4px #081b2c99,0 0 20px #5de3f922}button.primary:hover{background:#193249;box-shadow:0 0 20px #5de3f955}button.pink{background:var(--pink);border-color:#ff8eb8;color:#11182d;box-shadow:3px 3px 0 #750a3f}button.quiet{background:#0c1c2cbb;color:#c2d2e6}button.danger{color:#ff9cba}input,textarea,select{width:100%;border:1px solid #617995;background:#081426;color:var(--ink);padding:12px;min-width:0;border-radius:0}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}label{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:15px 0 7px}h1,h2,h3,p{margin-top:0}h2{font-size:36px;font-weight:400;line-height:1.1;margin-bottom:20px}h3{font-size:27px;font-weight:400;margin-bottom:14px}p{line-height:1.45;color:var(--muted)}small,.muted{color:var(--muted)}.eyebrow{font-size:17px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.panel{background:#0c182bef;border:1px solid #354963;padding:26px;box-shadow:5px 5px 0 #02081177}.pixel-panel{clip-path:var(--cut);background:#0c182bef;padding:28px}.footer{text-align:center;font-size:14px;color:#90a8c6;letter-spacing:1px;margin:30px 0 0}.footer button{font-size:14px;min-height:0;padding:2px 8px;box-shadow:none;border:0;background:none}.home{min-height:calc(100svh - 135px);display:flex;align-items:center;flex-direction:column;text-align:center}.masthead{margin-top:clamp(35px,7vh,90px);color:#132a49}.masthead h1{font-size:clamp(62px,9vw,112px);font-weight:400;letter-spacing:9px;color:#def9ff;text-shadow:-4px 3px #f34c8f,4px -2px #52d2e9;margin:0}.masthead .subtitle{color:#188aa8;font-size:28px;letter-spacing:6px;margin:16px 0 22px}.masthead .desc{color:#466981;font-size:20px;letter-spacing:1px}.launch-pad{margin-top:auto;padding-top:150px;width:min(600px,100%)}.game-title{font-size:25px;color:#f0ecff;margin:0 0 6px}.pack-desc{font-size:19px;color:#a7bcd4;margin:0 auto 15px;max-width:600px}.begin{width:100%;font-size:27px;letter-spacing:5px;padding:21px 12px}.launch-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:13px 0}.launch-tools button{font-size:19px;padding:10px}.small-tools{justify-content:center}.small-tools button{border:0;box-shadow:none;background:transparent;color:#a6bed6;font-size:18px;padding:6px}.standalone-note{font-size:14px;letter-spacing:2px;color:#7a94b1;margin-top:12px}.editor{margin-top:30px;font:15px system-ui,sans-serif}.editor h2,.editor h3,.editor .eyebrow{font-family:system-ui,sans-serif}.editor h2{font-size:40px}.editor button{font-size:14px;letter-spacing:0}.editor-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.editor aside{align-self:start;position:sticky;top:20px}.editor label{font-size:13px}.editor input,.editor textarea,.editor select{font-size:14px}.question-tab{display:block;width:100%;text-align:left;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px}.question-tab.active{border-color:var(--cyan);color:var(--cyan)}.answer-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(90px,1fr) minmax(150px,1.3fr) 36px;gap:8px;margin:8px 0}.answer-row button{padding:4px}.answer-head{font-size:12px;color:var(--muted)}.category-manager{margin:22px 0;border:1px solid #354963;background:#0c182bed;padding:18px 24px}.category-manager summary{font:25px system-ui,sans-serif;color:var(--cyan);cursor:pointer}.category-row{display:grid;grid-template-columns:44px 1fr 110px 36px;gap:10px;margin:10px 0;align-items:center}.category-row input[type=color]{padding:3px;height:43px}.category-row button{padding:6px}.editor .help{font-size:13px;margin:10px 0}.status-note{min-height:20px;font-size:13px;color:var(--muted);margin-top:12px}.hud{display:grid;grid-template-columns:150px 1fr 150px;max-width:700px;margin:0 auto;gap:20px;align-items:start}.hud-box{background:#0d1c30ec;clip-path:var(--cut);padding:12px 18px;min-height:77px}.hud-box:last-child{text-align:right}.hud-label{font-size:13px;letter-spacing:4px;color:#a4b6d3}.depth,.score{font-size:35px;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.2}.score{color:var(--pink)}.rounds{text-align:center;padding-top:18px;font-size:13px;letter-spacing:2px;color:#9bbad0}.round-blocks{display:flex;gap:4px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.round-blocks i{display:block;width:13px;height:13px;background:#09172b;border:1px solid #7d8fa8}.round-blocks .active{background:var(--pink);border-color:#ff91bc;box-shadow:0 0 8px #ff528d88}.round-blocks .done{background:var(--cyan);border-color:#93e4f2}.dive-stage{position:relative;min-height:calc(100svh - 160px);max-width:760px;margin:0 auto;display:flex;flex-direction:column}.play .hud{width:100%}.question-card{width:min(510px,100%);margin:clamp(35px,8vh,100px) auto 0;box-shadow:4px 6px #0006}.question-card .eyebrow{font-size:17px;margin-bottom:14px}.prompt{font-size:36px;line-height:1.15;font-weight:400;margin:0 0 15px;overflow-wrap:anywhere}.question-card small{font-size:16px;letter-spacing:1px}.play-controls{margin-top:auto;padding-top:38px;width:min(640px,100%);align-self:center}.input-row{display:grid;grid-template-columns:60px minmax(0,1fr) 90px;gap:12px;align-items:center}.clock{border:2px solid #67dced88;box-shadow:0 0 0 6px #4ed7ef12,0 0 22px #38c0e533;color:var(--cyan);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;position:relative}.clock.urgent{color:var(--pink);border-color:var(--pink)}.answer-input{font-size:27px;padding:14px;border:2px solid #4aa6c1;height:59px}.input-row button{height:57px;font-size:24px}.progress{height:4px;margin:5px 102px 0 72px;background:#102336}.progress i{display:block;background:var(--cyan);height:100%;width:100%}.below-input{display:flex;justify-content:space-between;align-items:center;min-height:49px;gap:12px}.below-input small{font-size:16px}.below-input button{font-size:17px;border:0;box-shadow:none;padding:6px 0;min-height:25px;background:none;color:var(--muted)}.inline-error{color:#ffbad0;min-height:28px;font-size:20px;margin:7px 0 0;text-align:center}.countdown-panel{text-align:center;align-self:center;margin-top:auto;letter-spacing:2px;font-size:22px;padding:16px 30px;color:#abc4db}.countdown-panel b{color:var(--cyan)}.reward{width:min(530px,100%);text-align:center;margin:clamp(30px,6vh,70px) auto 0;padding:28px}.reward .tier-name{font-size:40px;letter-spacing:2px;margin:8px 0;color:var(--tier)}.reward .locked-answer{font-size:32px;color:#e6edff;overflow-wrap:anywhere;margin:14px 0}.reward .gain{font-size:25px;color:var(--tier)}.reward p{font-size:20px}.tier-icon{width:85px;height:85px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}.glyph-icon{height:70px;font-size:57px;color:var(--tier);text-shadow:3px 3px #020b19}.descend-action{margin-top:auto;width:min(570px,100%);align-self:center;padding-top:26px}.descend-action button{width:100%;font-size:26px;letter-spacing:4px;padding:20px}.results{max-width:730px;margin:35px auto 0}.results-head{text-align:center}.results-head h1{font-size:55px;letter-spacing:5px;font-weight:400;margin:0 0 15px;color:var(--cyan)}.big-depth{font-size:80px;line-height:1;color:var(--cyan);text-shadow:3px 3px #10394b}.big-depth span{font-size:35px}.results-head p{margin:16px 0}.results-actions{justify-content:center}.log{margin-top:28px}.log-question{margin:10px 0;background:#0b172bea;border:1px solid #425671}.log-question summary{cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none}.log-question summary::-webkit-details-marker{display:none}.log-question summary:hover{background:#1a2b44}.log-question summary small{display:block;font-size:18px;margin-top:5px}.log-number{color:#667c9d;font-size:28px}.log-score{text-align:right;color:var(--tier);font-size:27px}.log-score small{font-size:16px}.answer-browser{border-top:1px solid #354963;padding:20px}.answer-filter{font-size:19px;padding:10px;margin-bottom:14px}.answer-scroll{max-height:370px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-color:#496980 #0b182a}.reveal-category{margin:0 0 18px}.reveal-category h3{font-size:22px;display:flex;justify-content:space-between;color:var(--tier);border-bottom:1px solid #35465c;padding-bottom:6px}.reveal-answer{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-bottom:1px solid #253951;font-size:21px}.reveal-answer.mine{background:#26483f99;color:#abf0d5}.reveal-answer small{font-size:16px}.credits{font-size:18px}.credits a{color:var(--cyan)}dialog{color:var(--ink);background:#101c30;border:2px solid #5da7bb;padding:28px;max-width:620px;width:calc(100% - 32px);max-height:85vh;overflow:auto;box-shadow:8px 8px 0 #0005}dialog::backdrop{background:#00091bba;backdrop-filter:blur(3px)}dialog h2{color:var(--cyan)}dialog p{font-size:21px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 22px;border:1px solid #5db4bd;background:#142b3c;color:#e1f2ff;z-index:20;max-width:90vw;box-shadow:4px 4px #030915;font-size:21px}.shake{animation:shake .25s}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}:focus-visible{outline:3px solid #fff19d;outline-offset:3px}[hidden]{display:none!important}body[data-screen=editor] .brand,body[data-screen=results] .brand{color:var(--cyan)}body[data-screen=editor] .brand span,body[data-screen=results] .brand span{color:var(--pink)}body[data-screen=play] header{margin-bottom:4px}body[data-screen=play] .footer{display:none}.results .panel{padding:30px}
 @media(max-width:760px){.shell{padding:16px 18px 25px}.brand{font-size:16px;letter-spacing:1px}header button{font-size:17px;padding:7px 10px;min-height:35px}.masthead h1{font-size:72px;letter-spacing:4px}.masthead .subtitle{font-size:23px;letter-spacing:3px}.masthead .desc{font-size:18px}.launch-pad{padding-top:150px}.launch-tools{gap:5px}.launch-tools button{font-size:17px;padding:9px 5px}.editor-grid{grid-template-columns:1fr}.editor aside{position:static}.panel{padding:18px}.answer-row{grid-template-columns:1fr 1fr 135px 30px;gap:5px}.answer-row input,.answer-row select{font-size:12px;padding:8px}.category-row{grid-template-columns:36px 1fr 80px 30px;gap:7px}.hud{grid-template-columns:110px 1fr 110px;gap:8px}.hud-box{padding:10px 13px}.hud-label{font-size:12px;letter-spacing:2px}.depth,.score{font-size:30px}.rounds{font-size:11px;letter-spacing:1px}.round-blocks{gap:3px}.round-blocks i{width:9px;height:10px}.question-card{margin-top:40px}.prompt{font-size:31px}.dive-stage{min-height:calc(100svh - 105px)}.input-row{grid-template-columns:44px minmax(0,1fr) 70px;gap:8px}.clock{width:40px;height:40px;font-size:23px}.answer-input{font-size:24px}.progress{margin-left:52px;margin-right:78px}.log-question summary{padding:14px 12px;gap:8px;grid-template-columns:25px 1fr auto}.log-score{font-size:23px}.log-score small{max-width:105px}.pixel-panel{padding:23px}.results .panel{padding:20px}}
 @media(max-width:520px){.answer-row{grid-template-columns:1fr 32px}.answer-row input[data-k=text]{grid-column:1}.answer-row input[data-k=aliases]{grid-column:1}.answer-row select{grid-column:1}.answer-row button{grid-column:2;grid-row:1 / 4}.answer-head{display:none}.answer-row{padding:12px 0;border-bottom:1px solid #354963}.masthead h1{font-size:60px}.category-manager{padding:16px}.category-row{grid-template-columns:32px 1fr 65px 28px}.category-row input{padding:7px}.big-depth{font-size:65px}.hud-label{font-size:11px;letter-spacing:1px}.prompt{font-size:28px}.below-input small{font-size:14px}.launch-pad{padding-top:110px}.home{min-height:calc(100svh - 110px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .freebie-action{text-align:center}.freebie-action button{border-color:#bdb3ff;color:#e2d9ff}
@@ -69,7 +69,7 @@ button.begin:hover { background:#bbffed; }
 .rally-actions { margin-top:16px; }
 .daily-best { color:#a4f8dc; }
 
-#ocean { image-rendering:auto; }
+
 .play .rounds { text-shadow:0 1px 3px #041525,0 1px 6px #041525; color:#dcf6ff; }
 .hud .hud-box { border-radius:9px; }
 body[data-screen=home] .desc { text-wrap:balance; }
@@ -88,7 +88,7 @@ body[data-screen=home] .desc { text-wrap:balance; }
   --panel: #091e29ed;
 }
 body { background:#04131e; font:16px/1.5 var(--ui); -webkit-font-smoothing:antialiased; }
-#ocean { image-rendering:auto; opacity:.68; }
+
 .shell { max-width:1240px; padding:24px clamp(16px,4vw,48px) 26px; }
 header { border-bottom:1px solid #a4d8e82b; padding-bottom:16px; gap:10px; }
 .brand { color:#f0fbff; text-shadow:none; font-size:15px; font-weight:800; letter-spacing:.095em; white-space:nowrap; }
@@ -114,7 +114,7 @@ h2, h3 { font-weight:680; letter-spacing:-.026em; }
 .panel, .pixel-panel, .hud-box { clip-path:none; border-radius:15px; border:1px solid var(--line); background:var(--panel); box-shadow:0 12px 40px #010c174f; }
 .footer { font-size:12px; margin-top:25px; letter-spacing:0; }
 
-body[data-screen=home] #ocean { opacity:1; }
+
 
 body[data-screen=home] .home { display:block; position:relative; isolation:isolate; text-align:left; padding:0; min-height:min(685px,80svh); max-width:none; }
 .masthead { position:relative; z-index:1; padding-top:clamp(42px,10vh,100px); margin:0; }
@@ -187,7 +187,59 @@ body[data-screen=home] .desc { color:#c3e0e8; max-width:360px; font-size:clamp(1
   .launch-pad { margin-top:22px; }
   .footer { margin-top:28px; }
 }
-</style></head><body data-screen="home"><canvas id="ocean" aria-hidden="true"></canvas><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
+/* Dive viewport */
+:root { --water-top:#10415c; --water-bottom:#061727; }
+body {
+  background:radial-gradient(ellipse at 50% -15%,var(--water-top),var(--water-bottom) 68%,#050f1c);
+}
+.shell { max-width:1030px; }
+body[data-screen=home] .home {
+  max-width:910px; min-height:0; margin:0 auto;
+  display:grid; align-items:center; grid-template-columns:minmax(0,370px) minmax(0,1fr);
+  grid-template-areas:"heading view" "modes view"; gap:0 28px; padding-top:clamp(28px,6vw,74px);
+}
+.masthead { grid-area:heading; padding:0; }
+body[data-screen=home] .masthead h1 {
+  font-size:clamp(55px,8vw,89px); line-height:.94; letter-spacing:-.065em;
+}
+body[data-screen=home] .desc { font-size:16px; max-width:310px; }
+.launch-pad { grid-area:modes; width:100%; margin-top:20px; }
+.dive-window {
+  position:relative; min-width:0; height:clamp(157px,25vw,249px);
+  border:1px solid #8ccedd49; border-radius:15px; overflow:hidden;
+  background:linear-gradient(#15596e,#072033);
+  box-shadow:0 16px 40px #030b1390,inset 0 1px #e0f8ff20;
+}
+.home .dive-window { grid-area:view; height:clamp(385px,47vw,545px); }
+.dive-window canvas { display:block; width:100%; height:100%; }
+.dive-window figcaption {
+  position:absolute; bottom:8px; left:10px; pointer-events:none;
+  font-size:10px; color:#dffbff; padding:3px 7px; border-radius:5px;
+  background:#031522e6; border:1px solid #b8ecff3e; letter-spacing:.06em;
+}
+.dive-stage { gap:11px; width:min(100%,672px); }
+.dive-window { margin:0; }
+.question-card .eyebrow { display:none; }
+.question-card .prompt { font-size:clamp(21px,5vw,37px); }
+.question-card,.reward { padding:clamp(16px,4vw,27px); }
+.question-card small:empty { display:none; }
+.reward .locked-answer { margin:7px 0; }
+.reward p { margin:7px 0 0; }
+.reward .tier-name { margin:4px 0; }
+.reward .glyph-icon { font-size:30px; }
+.play { padding-top:14px; }
+.rally { margin-top:20px; }
+@media (max-width:690px) {
+  body[data-screen=home] .home {
+    max-width:480px; grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"heading" "view" "modes";
+    padding-top:24px; gap:13px;
+  }
+  body[data-screen=home] .masthead h1 { margin-bottom:8px; }
+  .home .dive-window { height:clamp(134px,38vw,208px); }
+  .launch-pad { margin-top:0; }
+}
+</style></head><body data-screen="home"><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),clone=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEFAULT_CATEGORIES=[{id:'plankton',name:'Common',points:10,color:'#afbdcb'},{id:'too-clever',name:'Unexpected',points:15,color:'#ffb16b'},{id:'schooler',name:'Uncommon',points:30,color:'#79cfdf'},{id:'rare',name:'Rare',points:60,color:'#6af0bb'},{id:'deep-cut',name:'Obscure',points:85,color:'#c49aff'},{id:'krillion',name:'Exceptional',points:100,color:'#ff5896'}];
 const DEMO={format:'deep-dive',version:1,title:'Below the obvious',description:'Seven little tests of your big, strange brain. Find the less obvious answer.',seconds:25,questions:[
@@ -559,6 +611,13 @@ function stop(){clearInterval(timer);clearInterval(readTimer);timer=null;readTim
 function setScreen(s){screen=s;document.body.dataset.screen=s;needsPaint=true}
 function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
 function closeDialog(){$('#modal').close()}
+function diveWindow() {
+  return `<figure class="dive-window" aria-label="Illustrated dive view">
+    <canvas aria-hidden="true"></canvas>
+    <figcaption>Sunlight zone</figcaption>
+  </figure>`;
+}
+
 function home() {
   stop();
   if (run && run.phase !== 'done') run.phase = 'abandoned';
@@ -572,6 +631,7 @@ function home() {
   const best = dailyBest(day);
   app.innerHTML = `<section class="home">
     <div class="masthead"><h1>Deep Dive</h1><div class="desc">Find a fitting answer that few others would think of.</div></div>
+    ${diveWindow()}
     <div class="launch-pad">
       <button class="primary begin" id="start">START UNLIMITED <span aria-hidden="true">↓</span></button>
       <p class="mode-detail">3 lives · Fresh deck each day · Harder prompts at depth</p>
@@ -1258,7 +1318,7 @@ function start(mode = 'classic') {
   splash();
   question();
 }
-function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}${diveWindow()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
 function startReadingCountdown(display, ready) {
   const end = performance.now() + 5000;
   readTimer = setInterval(() => {
@@ -1301,7 +1361,7 @@ function finish(answer, raw, corrected=false) {
     cat?.id === FREEBIE.id ? 'Freebie used. Down we go.' :
     answer && run.mode !== 'classic' ? TIER_HINTS[cat?.id] :
     answer ? 'Answer locked.' : 'No points this round.';
-  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}
+  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}${diveWindow()}
     <div class="reward pixel-panel" style="--tier:${cat?.color || '#8ea5c2'}">
       ${icon(cat)}<div class="tier-name">${esc(cat?.name || (noAir ? 'OUT OF AIR' : 'MISSED'))}</div>
       <div class="locked-answer">${answer ? '“'+esc(answer.text)+'”' : esc(raw)}</div>
@@ -1334,136 +1394,353 @@ function results(){stop();setScreen('results');run.phase='done';targetDepth=0;sp
 app.querySelectorAll('.log-question').forEach(el=>{const i=+el.dataset.question,q=run.game.questions[i],r=run.results[i];function reveal(filter=''){const n=normalize(filter);const groups=run.game.categories.slice().sort((a,b)=>b.points-a.points).map(cat=>{const list=q.answers.filter(a=>a.category===cat.id&&[a.text,...a.aliases].some(s=>normalize(s).includes(n))).sort((a,b)=>a.text.localeCompare(b.text));if(!list.length)return '';return `<section class="reveal-category" style="--tier:${cat.color}"><h3><span>${esc(cat.name)} (${list.length})</span><span>${cat.points} pts</span></h3>${list.map(a=>`<div class="reveal-answer ${r.answer===a.text?'mine':''}"><span>${esc(a.text)}</span>${r.answer===a.text?'<small>YOUR ANSWER ✓</small>':''}</div>`).join('')}</section>`}).join('');el.querySelector('.answer-scroll').innerHTML=groups||'<p>No matching answers.</p>'}el.addEventListener('toggle',()=>{if(el.open&&!el.dataset.loaded){reveal();el.dataset.loaded='true'}});el.querySelector('input').oninput=e=>reveal(e.target.value)});
 $('#replay').onclick=()=>start(run.mode);$('#back').onclick=home;const txt=()=>`DEEP DIVE — ${run.game.title}\n${run.total*10} m • ${run.total}/${max} points\n`+run.results.map((r,i)=>`${i+1}. ${r.answer?'◆':'◇'} ${r.points} pts${r.category?' · '+category(r.category,run.game).name:''}`).join('\n');$('#saveResults').onclick=()=>download(txt(),slug()+'-results.txt','text/plain');$('#copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Results copied.')}catch{dialog(`<h2>COPY YOUR RESULTS</h2><textarea id="copyText" rows="12" readonly>${esc(txt())}</textarea><p>Press Ctrl+C (or Cmd+C).</p><button id="copyDone">DONE</button>`);$('#copyText').select();$('#copyDone').onclick=closeDialog}}}
 $('#homeBtn').onclick=()=>{if((screen==='play'||(screen==='party'&&['reading','turn'].includes(rally?.phase)))&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">The ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
-// Draw in viewport coordinates and use a high-resolution canvas backing store.
-const canvas = $('#ocean');
-const c = canvas.getContext('2d');
+// The viewport follows the player's depth. Sea life and light are drawn at
+// each frame so the move into a different zone is continuous.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let w = 0, h = 0, previousFrame = 0, sceneTime = 0, needsPaint = true;
-const particles = Array.from({length:95}, () => ({
-  x:Math.random(), y:Math.random(), size:.4+Math.random()*1.6, speed:4+Math.random()*13
+const WATER_ZONES = [
+  {depth:0, label:'Sunlight zone', palette:[[49,166,190],[18,100,138],[9,51,91]]},
+  {depth:200, label:'Twilight zone', palette:[[16,89,140],[13,57,107],[10,33,76]]},
+  {depth:1000, label:'Midnight zone', palette:[[16,37,76],[10,21,53],[7,13,37]]},
+  {depth:4000, label:'Abyss', palette:[[13,19,45],[8,11,33],[4,9,25]]},
+  {depth:6000, label:'Trench', palette:[[12,15,33],[7,10,25],[3,7,17]]}
+];
+const motes = Array.from({length:60}, (_,i) => ({
+  x:(i*73%127)/127, y:(i*31%101)/101, size:.55+(i%4)*.32, speed:6+(i%11)
 }));
-const shoal = Array.from({length:21}, () => ({
-  x:Math.random(), y:Math.random(), size:2+Math.random()*6, speed:8+Math.random()*12
-}));
+let scene, water, sceneWidth = 0, sceneHeight = 0, sceneTime = 0;
+let lastFrame = 0, lastPaint = 0, needsPaint = true, canvasRatio = 1, lastZone = -1;
+let lastDepthLabel;
 
-function resizeOcean() {
-  w = innerWidth;
-  h = innerHeight;
-  const density = Math.min(devicePixelRatio || 1,2);
-  canvas.width = Math.ceil(w*density);
-  canvas.height = Math.ceil(h*density);
-  c.setTransform(density,0,0,density,0,0);
+function mountDescent() {
+  const node = $('.dive-window canvas');
+  if (node === scene) return;
+  scene = node;
+  water = node?.getContext('2d');
+  resizeDescent();
+}
+
+function resizeDescent() {
+  if (!scene) return;
+  sceneWidth = scene.clientWidth;
+  sceneHeight = scene.clientHeight;
+  canvasRatio = Math.min(devicePixelRatio || 1,2);
+  scene.width = Math.max(1,Math.round(sceneWidth*canvasRatio));
+  scene.height = Math.max(1,Math.round(sceneHeight*canvasRatio));
+  water.setTransform(canvasRatio,0,0,canvasRatio,0,0);
   needsPaint = true;
 }
-window.addEventListener('resize',resizeOcean);
-reducedMotion.addEventListener('change',() => { needsPaint = true });
-resizeOcean();
+window.addEventListener('resize',resizeDescent);
+reducedMotion.addEventListener('change',() => {needsPaint = true});
 
-function oceanLight(deep) {
-  const lightX = w * .73;
-  const lightY = -h * .18;
-  const bloom = c.createRadialGradient(lightX,lightY,5,lightX,lightY,Math.max(w*.76,h*.92));
-  bloom.addColorStop(0,`rgba(98,227,213,${.47*(1-deep)})`);
-  bloom.addColorStop(.43,`rgba(31,139,150,${.31*(1-deep)})`);
-  bloom.addColorStop(1,'rgba(10,80,105,0)');
-  c.fillStyle = bloom;
-  c.fillRect(0,0,w,h);
-  for (let i=0; i<9; i++) {
-    const x = lightX + Math.sin(sceneTime*.00029+i*.9)*36 + (i-4)*23;
-    const shade = c.createLinearGradient(0,0,0,h*.88);
-    shade.addColorStop(0,`rgba(132,237,220,${(i%3===0 ? .14 : .08)*(1-deep)})`);
-    shade.addColorStop(1,'rgba(40,135,160,0)');
-    c.fillStyle = shade;
-    c.beginPath();
-    c.moveTo(x,-40);
-    c.lineTo(x+6,-40);
-    c.lineTo(x+w*(i*.038-.47)+48,h);
-    c.lineTo(x+w*(i*.038-.47),h);
-    c.closePath();
-    c.fill();
-  }
+function mixColor(a,b,amount) {
+  return `rgb(${a.map((v,i) => Math.round(v+(b[i]-v)*amount)).join(',')})`;
 }
 
-function drawContours() {
-  const mobile = w < 600;
-  const centerX = w*(mobile ? .85 : .78);
-  const centerY = h*(mobile ? .30 : .59);
-  const mapSize = Math.min(w*.47,h*.57);
-  c.save();
-  c.translate(centerX,centerY);
-  c.rotate(-.28);
-  for (let ring=0; ring<24; ring++) {
-    const radius = mapSize*(.16+ring*.035);
-    c.beginPath();
-    for (let step=0; step<=80; step++) {
-      const angle = step*Math.PI/40;
-      const shape = 1 + Math.cos(angle*3+.24)*.13 + Math.sin(angle*5-1.2)*.075 + Math.cos(angle*2+ring*.06)*.13;
-      const x = Math.cos(angle)*radius*shape;
-      const y = Math.sin(angle)*radius*shape*.66;
-      if (!step) c.moveTo(x,y); else c.lineTo(x,y);
+function shape(color,path) {
+  water.beginPath();
+  path(water);
+  water.fillStyle = color;
+  water.fill();
+}
+
+function oval(x,y,rx,ry,color,tilt=0) {
+  shape(color,g => g.ellipse(x,y,rx,ry,tilt,0,Math.PI*2));
+}
+
+function swimFish(x,y,size,color) {
+  water.save();
+  water.translate(x,y);
+  water.scale(size,size);
+  shape(color,g => {
+    g.moveTo(12,0);g.bezierCurveTo(7,-5,-1,-6,-7,-1);
+    g.lineTo(-14,-5);g.lineTo(-12,0);g.lineTo(-14,5);g.lineTo(-7,1);
+    g.bezierCurveTo(-1,6,9,4,12,0);
+  });
+  water.fillStyle = '#aaf2f066';
+  water.fillRect(7,-1,1.2,1.2);
+  water.restore();
+}
+
+function drawTurtle(x,y) {
+  water.save();
+  water.translate(x,y);
+  for (const side of [-1,1]) {
+    const flap = Math.sin(sceneTime*.003+side)*.22;
+    oval(-15,side*14,21,6,'#639d91',side*.68+flap);
+    oval(11,side*11,10,5,'#608d7e',side*-.63);
+  }
+  oval(-2,0,24,13,'#3c746c');
+  const shell = water.createLinearGradient(0,-14,0,13);
+  shell.addColorStop(0,'#a9c395');shell.addColorStop(.55,'#688f74');shell.addColorStop(1,'#456d68');
+  oval(-3,-3,22,10,shell);
+  water.strokeStyle='#285a5859';
+  water.lineWidth=.85;
+  for (const [ox,oy,rx,ry] of [[-3,-4,9,5],[-16,-4,6,3],[-10,3,5,2],[10,-3,5,4],[4,3,5,2]]) {
+    water.beginPath();
+    for (let i=0;i<=6;i++) {
+      const angle=i*Math.PI/3;
+      const dx=ox+Math.cos(angle)*rx,dy=oy+Math.sin(angle)*ry;
+      if (!i) water.moveTo(dx,dy); else water.lineTo(dx,dy);
     }
-    c.closePath();
-    c.lineWidth = ring%5===0 ? 1.2 : .65;
-    c.strokeStyle = ring%5===0 ? '#85eddb64' : '#70dcc631';
-    c.stroke();
+    water.stroke();
   }
-  c.rotate(.28);
-  c.strokeStyle = '#7fdfd072';
-  c.lineWidth = 1;
-  c.beginPath();
-  c.moveTo(-13,0);c.lineTo(13,0);c.moveTo(0,-13);c.lineTo(0,13);
-  c.stroke();
-  c.restore();
+  oval(21,-1,8,6,'#72b1a2');
+  oval(25,-3,1.1,1.1,'#102f36');
+  water.restore();
 }
 
-function swim(x,y,size) {
-  c.beginPath();
-  c.moveTo(x+size,y);
-  c.quadraticCurveTo(x,y-size*.62,x-size*.62,y-size*.09);
-  c.lineTo(x-size*1.33,y-size*.45);
-  c.lineTo(x-size*1.2,y+size*.46);
-  c.lineTo(x-size*.62,y+size*.09);
-  c.quadraticCurveTo(x,y+size*.62,x+size,y);
-  c.fill();
+function drawJelly(x,y,size,light) {
+  water.save();
+  water.translate(x,y);
+  water.scale(size,size);
+  water.shadowColor = light;
+  water.shadowBlur = 10;
+  for (let i=-2;i<=2;i++) {
+    water.beginPath();
+    water.moveTo(i*4,2);
+    water.bezierCurveTo(i*4+6,13,i*4-4,16,i*5+Math.cos(sceneTime*.003+i)*5,27+Math.abs(i)*2);
+    water.strokeStyle = light;
+    water.lineWidth = .7;
+    water.stroke();
+  }
+  shape(light,g => {
+    g.moveTo(-13,2);g.bezierCurveTo(-13,-17,13,-17,13,2);
+    g.quadraticCurveTo(0,8,-13,2);
+  });
+  water.shadowBlur = 0;
+  oval(-4,-6,4,2,'#ccf6ff90',-.38);
+  water.restore();
 }
 
-function paintOcean(deep) {
-  const water = c.createLinearGradient(0,0,w*.1,h);
-  water.addColorStop(0, deep > .65 ? '#091b2d' : '#092b39');
-  water.addColorStop(.64,'#061a28');
-  water.addColorStop(1,'#040f1b');
-  c.fillStyle = water;
-  c.fillRect(0,0,w,h);
-  oceanLight(deep);
-  if (screen === 'home') drawContours();
-  if (screen === 'editor') return;
-  c.fillStyle = deep > .6 ? '#64a6cc3d' : '#aff9e448';
-  for (const mote of particles) {
-    const y = ((mote.y*h - sceneTime*mote.speed*.001 - visualDepth*.06)%h + h)%h;
-    c.beginPath();
-    c.arc(mote.x*w,y,mote.size,0,Math.PI*2);
-    c.fill();
+function drawAngler(x,y) {
+  water.save();
+  water.translate(x,y);
+  oval(0,0,22,13,'#29244a');
+  shape('#302550',g => {
+    g.moveTo(-15,1);g.lineTo(-30,-10);g.lineTo(-27,10);g.closePath();
+  });
+  oval(15,5,10,5,'#141b35');
+  oval(9,-4,2.1,2.1,'#a4f7e3');
+  water.beginPath();
+  water.moveTo(3,-10);water.quadraticCurveTo(15,-35,27,-21);
+  water.strokeStyle='#6cb3ae';water.lineWidth=1.2;water.stroke();
+  water.shadowColor='#83ffd7';water.shadowBlur=12;
+  oval(28,-20,3.2,3.2,'#b9ffe3');
+  water.restore();
+}
+
+function drawDiver(x,y,tilt,scale) {
+  const lighter = Math.max(.65,1-visualDepth/4200);
+  water.save();
+  water.translate(x,y);
+  water.scale(scale,scale);
+  water.rotate(tilt);
+  // Fins and bent legs.
+  water.lineCap='round';
+  water.strokeStyle='#141e31';
+  water.lineWidth=8;
+  for (const pos of [-5,5]) {
+    water.beginPath();
+    water.moveTo(-13,pos);water.lineTo(-28,pos+4);water.lineTo(-39,pos-1);
+    water.stroke();
+    shape('#172638',g=>{
+      g.moveTo(-36,pos+1);g.lineTo(-53,pos+5);g.lineTo(-55,pos-6);g.lineTo(-41,pos-5);g.closePath();
+    });
+    shape('#478b91',g=>{
+      g.moveTo(-43,pos-4);g.lineTo(-53,pos-6);g.lineTo(-53,pos-3);g.lineTo(-45,pos);g.closePath();
+    });
   }
-  c.fillStyle = deep > .6 ? '#69c0d42d' : '#75e0dc51';
-  for (const fish of shoal) {
-    const x = (fish.x*(w+100) + sceneTime*fish.speed*.001) % (w+100) - 50;
-    const y = h*.44 + fish.y*h*.24 + Math.sin(sceneTime*.00035+fish.x*8)*12;
-    swim(x,y,fish.size);
+  oval(-2,0,19,10,'#142637');
+  oval(-6,-7,15,5,'#9ab0b8',-.035);
+  oval(6,-7,3,4,'#c3ccd0');
+  water.strokeStyle='#2c4457';
+  water.lineWidth=4;
+  water.beginPath();
+  water.moveTo(6,-9);water.quadraticCurveTo(15,-12,19,-3);water.stroke();
+  water.strokeStyle='#305263';water.lineWidth=5;
+  water.beginPath();
+  water.moveTo(7,5);water.lineTo(16,10);water.lineTo(27,7);water.stroke();
+  oval(18,-1,9,8,'#253746');
+  oval(23,0,5,4.6,'#91dbd8');
+  oval(24,-1.8,2,1,'#d4ffff');
+  oval(25,3,3,1.5,'#506f7b');
+  water.strokeStyle=`rgba(128,224,223,${lighter*.58})`;
+  water.lineWidth=.9;
+  water.beginPath();
+  water.moveTo(-17,-5);water.quadraticCurveTo(-7,-12,10,-8);water.stroke();
+  // The lamp is visible through the water even after sunlight fades.
+  const lamp = water.createLinearGradient(27,7,130,22);
+  lamp.addColorStop(0,'rgba(160,245,222,.34)');
+  lamp.addColorStop(1,'rgba(98,210,196,0)');
+  shape(lamp,g=>{g.moveTo(27,7);g.lineTo(125,-5);g.lineTo(130,47);g.closePath()});
+  oval(28,7,3.7,2.5,'#dafff0',.12);
+  water.restore();
+  for (let i=0;i<5;i++) {
+    const drift = (sceneTime*.035+i*11)%52;
+    const bx = x+scale*18+Math.sin(drift*.2+i)*4;
+    const by = y-11-drift;
+    water.strokeStyle=`rgba(210,250,255,${(1-drift/52)*.6})`;
+    water.lineWidth=.75;
+    water.beginPath();
+    water.arc(bx,by,1+drift/30,0,Math.PI*2);
+    water.stroke();
   }
+}
+
+function drawBackgroundRidges(w,h,depth) {
+  for (let layer=0;layer<2;layer++) {
+    const ledge = h*(.77+layer*.13);
+    for (const side of [0,1]) {
+      water.save();
+      if (side) { water.translate(w,0);water.scale(-1,1); }
+      const fade = water.createLinearGradient(0,ledge-40,0,h);
+      fade.addColorStop(0,depth<300 ? '#254d6c00' : '#20254900');
+      fade.addColorStop(1,layer ? '#030f2680' : '#24485c65');
+      shape(fade,g=>{
+        g.moveTo(0,ledge-70+side*38);
+        g.bezierCurveTo(w*.028,ledge-66,w*.075,ledge-19,w*.12,ledge-24);
+        g.bezierCurveTo(w*.17,ledge-31,w*.235,ledge+12,w*.34,h);
+        g.lineTo(0,h);g.closePath();
+      });
+      water.restore();
+    }
+  }
+}
+
+function drawDepthScale(w,h,depth) {
+  const x = w-15, center=h*.52;
+  const interval=100;
+  const nearest=Math.floor(depth/interval)*interval;
+  water.font='10px system-ui,sans-serif';
+  water.textAlign='right';
+  for (let step=-2;step<=3;step++) {
+    const mark=nearest+step*interval;
+    const y=center+(mark-depth)*.35;
+    if (mark<0||y<13||y>h-10) continue;
+    water.fillStyle='#aadee799';water.fillRect(x-6,y,6,1);
+    water.fillStyle='#d6f4fcc9';water.fillText(mark.toLocaleString()+' m',x-10,y+3);
+  }
+  shape('#7bf5d9',g=>{
+    g.moveTo(x+7,center);g.lineTo(x+1,center-3);g.lineTo(x+1,center+3);g.closePath();
+  });
+}
+
+function drawDescent(sinking) {
+  const w = sceneWidth, h = sceneHeight;
+  if (!w || !h) return;
+  const homeScreen = screen === 'home';
+  const depth = homeScreen ? 0 : Math.max(visualDepth,0);
+  const zoneIndex = WATER_ZONES.findLastIndex(zone => depth >= zone.depth);
+  const zone = WATER_ZONES[zoneIndex];
+  const next = WATER_ZONES[zoneIndex+1] || zone;
+  const fraction = next === zone ? 0 : (depth-zone.depth)/(next.depth-zone.depth)*.78;
+  if (lastZone !== zoneIndex || needsPaint) {
+    document.body.style.setProperty('--water-top',mixColor(zone.palette[2],[11,32,54],.49));
+    document.body.style.setProperty('--water-bottom','#061421');
+    scene.closest('figure').querySelector('figcaption').textContent = zone.label;
+    lastZone = zoneIndex;
+  }
+  const sea = water.createLinearGradient(0,0,0,h);
+  zone.palette.forEach((color,i) => sea.addColorStop(i/2,mixColor(color,next.palette[i],fraction)));
+  water.fillStyle=sea;
+  water.fillRect(0,0,w,h);
+
+  if (depth<1000) {
+    const sunlight = Math.max(0,1-depth/1000);
+    const glow = water.createRadialGradient(w*.57,-h*.12,1,w*.57,-h*.12,Math.max(w*.5,h));
+    glow.addColorStop(0,`rgba(196,255,240,${sunlight*.5})`);
+    glow.addColorStop(1,'rgba(80,215,220,0)');
+    water.fillStyle=glow;
+    water.fillRect(0,0,w,h);
+    for (let i=0;i<6;i++) {
+      const origin=w*(.28+i*.083)+Math.sin(sceneTime*.0006+i)*8;
+      const beam=water.createLinearGradient(0,0,0,h);
+      beam.addColorStop(0,`rgba(202,255,237,${sunlight*.2})`);
+      beam.addColorStop(1,'rgba(77,224,229,0)');
+      shape(beam,g=>{
+        g.moveTo(origin,0);g.lineTo(origin+7,0);
+        g.lineTo(origin+w*(.16+i*.017),h);g.lineTo(origin+w*(.03+i*.02),h);g.closePath();
+      });
+    }
+  }
+  const surfaceY = 25 - depth*.36;
+  if (surfaceY>-12) {
+    const surf = water.createLinearGradient(0,0,0,Math.max(4,surfaceY+8));
+    surf.addColorStop(0,'#c9f3da');
+    surf.addColorStop(1,'#59b4be');
+    shape(surf,g=>{
+      g.moveTo(0,0);g.lineTo(0,surfaceY);
+      for(let x=0;x<=w+6;x+=6)g.lineTo(x,surfaceY+Math.sin(x*.039+sceneTime*.0016)*2.4+Math.sin(x*.018-sceneTime*.001)*2);
+      g.lineTo(w,0);g.closePath();
+    });
+    for(let i=0;i<3;i++){
+      water.beginPath();water.strokeStyle=['#ddfff178','#96eadd66','#d6fff066'][i];
+      water.lineWidth=1;
+      for(let x=0;x<=w;x+=5){
+        const y=surfaceY+4+i*5+Math.sin(x*.032+i+sceneTime*.0016)*(2+i);
+        if(!x)water.moveTo(x,y);else water.lineTo(x,y);
+      }
+      water.stroke();
+    }
+  }
+
+  drawBackgroundRidges(w,h,depth);
+  const slide = depth*.57;
+  for (const mote of motes) {
+    const y = ((mote.y*h-sceneTime*mote.speed*.001-slide)%h+h)%h;
+    oval(mote.x*w,y,mote.size,mote.size,depth>=1000 ? '#a4bad555' : '#cff9f285');
+    if (sinking > 80) {
+      water.fillStyle='#bcf6ec42';
+      water.fillRect(mote.x*w,y,1,Math.min(15,sinking*.035));
+    }
+  }
+  if (depth < 250) {
+    const school = ((sceneTime*.012)% (w+100))-50;
+    for (let i=0;i<13;i++) {
+      const x=(school+w*.54+i*14)%(w+55);
+      const y=h*.44+Math.sin(i*1.7+sceneTime*.0015)*16+(i%4)*9;
+      swimFish(x,y,.34+(i%4)*.13,'#0d465b9c');
+    }
+    drawTurtle(w*.74+Math.sin(sceneTime*.00038)*20,h*.66);
+  } else if (depth < 1200) {
+    drawJelly(w*.19,h*.38,.86,'#b8d9ffa6');
+    drawJelly(w*.77,h*.61,1.1,'#b9a6ffaa');
+    drawJelly(w*.84,h*.26,.53,'#a1f3e599');
+  } else {
+    drawAngler(w*.78,h*.58);
+    drawJelly(w*.19,h*.47,.61,'#80ebe4a2');
+    if (depth >= 4000) drawJelly(w*.66,h*.24,.37,'#ffadeda8');
+  }
+
+  const y = (homeScreen ? h*.46 : h*.47) + Math.sin(sceneTime*.002)*3 + Math.min(28,sinking*.075);
+  drawDiver(w*(homeScreen ? .43 : .47),y,.33+Math.min(.55,sinking*.0014),Math.min(1.3,Math.max(.77,w/550)));
+  if (!homeScreen) drawDepthScale(w,h,depth);
 }
 
 function frame(now) {
-  const elapsed = Math.min(40,now-(previousFrame || now));
-  previousFrame = now;
-  const moving = !reducedMotion.matches;
-  if (moving) sceneTime += elapsed;
-  if (moving || needsPaint || targetDepth !== visualDepth) {
+  const elapsed = Math.min(50,now-(lastFrame || now));
+  lastFrame = now;
+  mountDescent();
+  if (scene && (now-lastPaint >= 31 || needsPaint)) {
+    const moving = !reducedMotion.matches;
     const distance = targetDepth-visualDepth;
-    visualDepth += moving && Math.abs(distance) > .1 ? distance*.045 : distance;
-    const counter = $('#depth');
-    if (counter) counter.textContent = Math.round(visualDepth).toLocaleString()+'m';
-    paintOcean(Math.min(.96,visualDepth/5400));
-    needsPaint = false;
+    if (moving) sceneTime += Math.min(65,now-(lastPaint || now));
+    visualDepth += moving && Math.abs(distance) > .1 ? distance*Math.min(1,.11+elapsed*.001) : distance;
+    if (moving || needsPaint || distance) {
+      const counter = $('#depth');
+      const label = Math.round(visualDepth).toLocaleString()+'m';
+      if (counter && (label !== lastDepthLabel || counter.textContent !== label)) counter.textContent = label;
+      lastDepthLabel = label;
+      drawDescent(Math.max(0,distance));
+      needsPaint = false;
+    }
+    lastPaint = now;
+  } else if (!scene) {
+    visualDepth = targetDepth;
+    if (needsPaint) {
+      document.body.style.removeProperty('--water-top');
+      needsPaint = false;
+    }
   }
   requestAnimationFrame(frame);
 }
