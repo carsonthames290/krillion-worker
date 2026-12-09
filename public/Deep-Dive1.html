@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Dive</title><style>@font-face{font-family:Pixel;src:url('data:font/woff2;base64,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') format('woff2');font-display:swap}*{box-sizing:border-box}:root{color-scheme:dark;--ink:#e0e9f5;--muted:#93a6c4;--cyan:#5de3f9;--pink:#ff528d;--line:#49607d;--cut:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}body{margin:0;min-height:100vh;background:#06101e;color:var(--ink);font:22px Pixel,monospace}#ocean{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;pointer-events:none}#scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,#00102120 0px,#00102120 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:9;opacity:.48}.shell{position:relative;z-index:2;max-width:1160px;margin:auto;padding:22px 32px 35px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:3}.brand{font-size:21px;letter-spacing:3px;color:#102638;text-shadow:1px 1px #ffffff60}.brand span{color:#bd2461}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}button,input,textarea,select{font:inherit}button{cursor:pointer;background:#111f34;color:var(--ink);border:1px solid #657b98;padding:10px 17px;letter-spacing:1px;box-shadow:3px 3px 0 #0310247a;min-height:42px;transition:background .15s}button:hover{background:#223b56;border-color:var(--cyan)}button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #031024}button:disabled{opacity:.45;cursor:default}button.primary{border:2px solid var(--cyan);background:#122037;box-shadow:0 0 0 4px #081b2c99,0 0 20px #5de3f922}button.primary:hover{background:#193249;box-shadow:0 0 20px #5de3f955}button.pink{background:var(--pink);border-color:#ff8eb8;color:#11182d;box-shadow:3px 3px 0 #750a3f}button.quiet{background:#0c1c2cbb;color:#c2d2e6}button.danger{color:#ff9cba}input,textarea,select{width:100%;border:1px solid #617995;background:#081426;color:var(--ink);padding:12px;min-width:0;border-radius:0}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}label{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:15px 0 7px}h1,h2,h3,p{margin-top:0}h2{font-size:36px;font-weight:400;line-height:1.1;margin-bottom:20px}h3{font-size:27px;font-weight:400;margin-bottom:14px}p{line-height:1.45;color:var(--muted)}small,.muted{color:var(--muted)}.eyebrow{font-size:17px;letter-spacing:3px;color:var(--pink);text-transform:uppercase}.panel{background:#0c182bef;border:1px solid #354963;padding:26px;box-shadow:5px 5px 0 #02081177}.pixel-panel{clip-path:var(--cut);background:#0c182bef;padding:28px}.footer{text-align:center;font-size:14px;color:#90a8c6;letter-spacing:1px;margin:30px 0 0}.footer button{font-size:14px;min-height:0;padding:2px 8px;box-shadow:none;border:0;background:none}.home{min-height:calc(100svh - 135px);display:flex;align-items:center;flex-direction:column;text-align:center}.masthead{margin-top:clamp(35px,7vh,90px);color:#132a49}.masthead h1{font-size:clamp(62px,9vw,112px);font-weight:400;letter-spacing:9px;color:#def9ff;text-shadow:-4px 3px #f34c8f,4px -2px #52d2e9;margin:0}.masthead .subtitle{color:#188aa8;font-size:28px;letter-spacing:6px;margin:16px 0 22px}.masthead .desc{color:#466981;font-size:20px;letter-spacing:1px}.launch-pad{margin-top:auto;padding-top:150px;width:min(600px,100%)}.game-title{font-size:25px;color:#f0ecff;margin:0 0 6px}.pack-desc{font-size:19px;color:#a7bcd4;margin:0 auto 15px;max-width:600px}.begin{width:100%;font-size:27px;letter-spacing:5px;padding:21px 12px}.launch-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:13px 0}.launch-tools button{font-size:19px;padding:10px}.small-tools{justify-content:center}.small-tools button{border:0;box-shadow:none;background:transparent;color:#a6bed6;font-size:18px;padding:6px}.standalone-note{font-size:14px;letter-spacing:2px;color:#7a94b1;margin-top:12px}.editor{margin-top:30px;font:15px system-ui,sans-serif}.editor h2,.editor h3,.editor .eyebrow{font-family:Pixel,monospace}.editor h2{font-size:40px}.editor button{font-size:14px;letter-spacing:0}.editor-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.editor aside{align-self:start;position:sticky;top:20px}.editor label{font-size:13px}.editor input,.editor textarea,.editor select{font-size:14px}.question-tab{display:block;width:100%;text-align:left;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px}.question-tab.active{border-color:var(--cyan);color:var(--cyan)}.answer-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(90px,1fr) minmax(150px,1.3fr) 36px;gap:8px;margin:8px 0}.answer-row button{padding:4px}.answer-head{font-size:12px;color:var(--muted)}.category-manager{margin:22px 0;border:1px solid #354963;background:#0c182bed;padding:18px 24px}.category-manager summary{font:25px Pixel,monospace;color:var(--cyan);cursor:pointer}.category-row{display:grid;grid-template-columns:44px 1fr 110px 36px;gap:10px;margin:10px 0;align-items:center}.category-row input[type=color]{padding:3px;height:43px}.category-row button{padding:6px}.editor .help{font-size:13px;margin:10px 0}.status-note{min-height:20px;font-size:13px;color:var(--muted);margin-top:12px}.hud{display:grid;grid-template-columns:150px 1fr 150px;max-width:700px;margin:0 auto;gap:20px;align-items:start}.hud-box{background:#0d1c30ec;clip-path:var(--cut);padding:12px 18px;min-height:77px}.hud-box:last-child{text-align:right}.hud-label{font-size:13px;letter-spacing:4px;color:#a4b6d3}.depth,.score{font-size:35px;color:var(--cyan);font-variant-numeric:tabular-nums;line-height:1.2}.score{color:var(--pink)}.rounds{text-align:center;padding-top:18px;font-size:13px;letter-spacing:2px;color:#9bbad0}.round-blocks{display:flex;gap:4px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.round-blocks i{display:block;width:13px;height:13px;background:#09172b;border:1px solid #7d8fa8}.round-blocks .active{background:var(--pink);border-color:#ff91bc;box-shadow:0 0 8px #ff528d88}.round-blocks .done{background:var(--cyan);border-color:#93e4f2}.dive-stage{position:relative;min-height:calc(100svh - 160px);max-width:760px;margin:0 auto;display:flex;flex-direction:column}.play .hud{width:100%}.question-card{width:min(510px,100%);margin:clamp(35px,8vh,100px) auto 0;box-shadow:4px 6px #0006}.question-card .eyebrow{font-size:17px;margin-bottom:14px}.prompt{font-size:36px;line-height:1.15;font-weight:400;margin:0 0 15px;overflow-wrap:anywhere}.question-card small{font-size:16px;letter-spacing:1px}.play-controls{margin-top:auto;padding-top:38px;width:min(640px,100%);align-self:center}.input-row{display:grid;grid-template-columns:60px minmax(0,1fr) 90px;gap:12px;align-items:center}.clock{border:2px solid #67dced88;box-shadow:0 0 0 6px #4ed7ef12,0 0 22px #38c0e533;color:var(--cyan);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;position:relative}.clock.urgent{color:var(--pink);border-color:var(--pink)}.answer-input{font-size:27px;padding:14px;border:2px solid #4aa6c1;height:59px}.input-row button{height:57px;font-size:24px}.progress{height:4px;margin:5px 102px 0 72px;background:#102336}.progress i{display:block;background:var(--cyan);height:100%;width:100%}.below-input{display:flex;justify-content:space-between;align-items:center;min-height:49px;gap:12px}.below-input small{font-size:16px}.below-input button{font-size:17px;border:0;box-shadow:none;padding:6px 0;min-height:25px;background:none;color:var(--muted)}.inline-error{color:#ffbad0;min-height:28px;font-size:20px;margin:7px 0 0;text-align:center}.countdown-panel{text-align:center;align-self:center;margin-top:auto;letter-spacing:2px;font-size:22px;padding:16px 30px;color:#abc4db}.countdown-panel b{color:var(--cyan)}.reward{width:min(530px,100%);text-align:center;margin:clamp(30px,6vh,70px) auto 0;padding:28px}.reward .tier-name{font-size:40px;letter-spacing:2px;margin:8px 0;color:var(--tier)}.reward .locked-answer{font-size:32px;color:#e6edff;overflow-wrap:anywhere;margin:14px 0}.reward .gain{font-size:25px;color:var(--tier)}.reward p{font-size:20px}.tier-icon{width:85px;height:85px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}.glyph-icon{height:70px;font-size:57px;color:var(--tier);text-shadow:3px 3px #020b19}.descend-action{margin-top:auto;width:min(570px,100%);align-self:center;padding-top:26px}.descend-action button{width:100%;font-size:26px;letter-spacing:4px;padding:20px}.results{max-width:730px;margin:35px auto 0}.results-head{text-align:center}.results-head h1{font-size:55px;letter-spacing:5px;font-weight:400;margin:0 0 15px;color:var(--cyan)}.big-depth{font-size:80px;line-height:1;color:var(--cyan);text-shadow:3px 3px #10394b}.big-depth span{font-size:35px}.results-head p{margin:16px 0}.results-actions{justify-content:center}.log{margin-top:28px}.log-question{margin:10px 0;background:#0b172bea;border:1px solid #425671}.log-question summary{cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none}.log-question summary::-webkit-details-marker{display:none}.log-question summary:hover{background:#1a2b44}.log-question summary small{display:block;font-size:18px;margin-top:5px}.log-number{color:#667c9d;font-size:28px}.log-score{text-align:right;color:var(--tier);font-size:27px}.log-score small{font-size:16px}.answer-browser{border-top:1px solid #354963;padding:20px}.answer-filter{font-size:19px;padding:10px;margin-bottom:14px}.answer-scroll{max-height:370px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-color:#496980 #0b182a}.reveal-category{margin:0 0 18px}.reveal-category h3{font-size:22px;display:flex;justify-content:space-between;color:var(--tier);border-bottom:1px solid #35465c;padding-bottom:6px}.reveal-answer{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-bottom:1px solid #253951;font-size:21px}.reveal-answer.mine{background:#26483f99;color:#abf0d5}.reveal-answer small{font-size:16px}.credits{font-size:18px}.credits a{color:var(--cyan)}dialog{color:var(--ink);background:#101c30;border:2px solid #5da7bb;padding:28px;max-width:620px;width:calc(100% - 32px);max-height:85vh;overflow:auto;box-shadow:8px 8px 0 #0005}dialog::backdrop{background:#00091bba;backdrop-filter:blur(3px)}dialog h2{color:var(--cyan)}dialog p{font-size:21px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 22px;border:1px solid #5db4bd;background:#142b3c;color:#e1f2ff;z-index:20;max-width:90vw;box-shadow:4px 4px #030915;font-size:21px}.shake{animation:shake .25s}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}:focus-visible{outline:3px solid #fff19d;outline-offset:3px}[hidden]{display:none!important}body[data-screen=editor] .brand,body[data-screen=results] .brand{color:var(--cyan)}body[data-screen=editor] .brand span,body[data-screen=results] .brand span{color:var(--pink)}body[data-screen=play] header{margin-bottom:4px}body[data-screen=play] .brand{color:#132a49;font-size:15px}body[data-screen=play] .footer{display:none}.results .panel{padding:30px}
+@media(max-width:760px){.shell{padding:16px 18px 25px}.brand{font-size:16px;letter-spacing:1px}header button{font-size:17px;padding:7px 10px;min-height:35px}.masthead h1{font-size:72px;letter-spacing:4px}.masthead .subtitle{font-size:23px;letter-spacing:3px}.masthead .desc{font-size:18px}.launch-pad{padding-top:150px}.launch-tools{gap:5px}.launch-tools button{font-size:17px;padding:9px 5px}.editor-grid{grid-template-columns:1fr}.editor aside{position:static}.panel{padding:18px}.answer-row{grid-template-columns:1fr 1fr 135px 30px;gap:5px}.answer-row input,.answer-row select{font-size:12px;padding:8px}.category-row{grid-template-columns:36px 1fr 80px 30px;gap:7px}.hud{grid-template-columns:110px 1fr 110px;gap:8px}.hud-box{padding:10px 13px}.hud-label{font-size:12px;letter-spacing:2px}.depth,.score{font-size:30px}.rounds{font-size:11px;letter-spacing:1px}.round-blocks{gap:3px}.round-blocks i{width:9px;height:10px}.question-card{margin-top:40px}.prompt{font-size:31px}.dive-stage{min-height:calc(100svh - 105px)}.input-row{grid-template-columns:44px minmax(0,1fr) 70px;gap:8px}.clock{width:40px;height:40px;font-size:23px}.answer-input{font-size:24px}.progress{margin-left:52px;margin-right:78px}.log-question summary{padding:14px 12px;gap:8px;grid-template-columns:25px 1fr auto}.log-score{font-size:23px}.log-score small{max-width:105px}.pixel-panel{padding:23px}.results .panel{padding:20px}}
+@media(max-width:520px){.answer-row{grid-template-columns:1fr 32px}.answer-row input[data-k=text]{grid-column:1}.answer-row input[data-k=aliases]{grid-column:1}.answer-row select{grid-column:1}.answer-row button{grid-column:2;grid-row:1 / 4}.answer-head{display:none}.answer-row{padding:12px 0;border-bottom:1px solid #354963}.masthead h1{font-size:60px}.category-manager{padding:16px}.category-row{grid-template-columns:32px 1fr 65px 28px}.category-row input{padding:7px}.big-depth{font-size:65px}.hud-label{font-size:11px;letter-spacing:1px}.prompt{font-size:28px}.below-input small{font-size:14px}.launch-pad{padding-top:110px}.home{min-height:calc(100svh - 110px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#scanlines{opacity:.25}}
+
+.freebie-action{text-align:center}.freebie-action button{border-color:#bdb3ff;color:#e2d9ff}
+.prompt-difficulty{display:inline-block;font-size:17px;letter-spacing:1px;margin-bottom:12px;color:#a1f1d7}.prompt-difficulty[data-difficulty=medium]{color:#ffd18b}.prompt-difficulty[data-difficulty=challenge]{color:#ffc0e4}
+.practice-review { margin:14px auto 3px; padding:12px 15px; border:1px solid #58899b88; border-radius:10px; background:#0c2439ed; color:#d5eff4; }
+.practice-review ul { margin:7px 0 0; padding-left:18px; }
+.air { display:flex; gap:5px; align-items:center; justify-content:center; padding-top:5px; color:#bceaf2; font-size:17px; }
+.air i { height:12px; width:7px; border:1px solid #73b0c5; border-radius:4px 4px 2px 2px; opacity:.55; }
+.air i.full { background:#87f5e2; border-color:#b7fbee; box-shadow:0 0 7px #75f3e190; opacity:1; }
+.air b { font-weight:normal; padding-left:3px; }
+
+.home .launch-tools { margin:18px auto 6px; }
+.home .secondary-modes { flex-direction:column; align-items:center; gap:10px; }
+.home .mode-detail { margin:0; font-size:17px; color:#bbdce7; }
+.home .workshop-menu { margin:16px auto 6px; }
+.home .workshop-menu summary { cursor:pointer; }
+</style></head><body data-screen="home"><canvas id="ocean" aria-hidden="true"></canvas><div id="scanlines" aria-hidden="true"></div><div class="shell"><header><div class="brand">DEEP<span> DIVE</span></div><div class="row"><button id="homeBtn" class="quiet">⌂ HOME</button><button id="soundBtn" class="quiet" aria-pressed="true">♫ SOUND ON</button></div></header><main id="app"></main><div class="footer">DEEP DIVE · <button id="creditsBtn">ABOUT / CREDITS</button></div></div><input type="file" id="fileInput" accept=".json,.deepdive,application/json" hidden><dialog id="modal" aria-label="Deep Dive dialog"><div id="modalBody"></div></dialog><div id="toast" role="status" hidden></div><script id="embedded-pack" type="application/json">null</script><script>'use strict';
+const $=s=>document.querySelector(s),app=$('#app'),clone=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEFAULT_CATEGORIES=[{id:'plankton',name:'Common',points:10,color:'#afbdcb'},{id:'too-clever',name:'Unexpected',points:15,color:'#ffb16b'},{id:'schooler',name:'Uncommon',points:30,color:'#79cfdf'},{id:'rare',name:'Rare',points:60,color:'#6af0bb'},{id:'deep-cut',name:'Obscure',points:85,color:'#c49aff'},{id:'krillion',name:'Exceptional',points:100,color:'#ff5896'}];
+const DEMO={format:'deep-dive',version:1,title:'Below the obvious',description:'Seven little tests of your big, strange brain. Find the less obvious answer.',seconds:25,questions:[
+{prompt:'Name a planet in our solar system.',answers:[['Earth',10,'Terra'],['Mars',20,''],['Jupiter',30,''],['Saturn',40,''],['Venus',55,''],['Mercury',70,''],['Neptune',85,''],['Uranus',100,'']]},
+{prompt:'Name a piece in standard chess.',answers:[['King',10,''],['Queen',20,''],['Pawn',35,''],['Knight',65,''],['Bishop',80,''],['Rook',100,'']]},
+{prompt:'Name a country that shares a land border with Myanmar.',answers:[['Thailand',10,''],['China',25,''],['India',50,''],['Bangladesh',80,''],['Laos',100,'Lao PDR']]},
+{prompt:'Name one of the eight living species of bear.',answers:[['Polar bear',10,'Polar'],['Giant panda',20,'Panda|Panda bear'],['Brown bear',30,'Brown|Grizzly|Grizzly bear'],['American black bear',45,'Black bear'],['Asian black bear',65,'Asiatic black bear|Moon bear'],['Sun bear',80,''],['Sloth bear',90,''],['Spectacled bear',100,'Andean bear']]},
+{prompt:'Name one of the five Platonic solids.',answers:[['Cube',10,'Hexahedron'],['Tetrahedron',35,''],['Octahedron',60,''],['Dodecahedron',85,''],['Icosahedron',100,'']]},
+{prompt:'Name a month with exactly 30 days.',answers:[['April',10,''],['June',40,''],['September',75,''],['November',100,'']]},
+{prompt:'Name a noble gas element.',answers:[['Helium',10,'He'],['Neon',25,'Ne'],['Argon',45,'Ar'],['Krypton',65,'Kr'],['Xenon',85,'Xe'],['Radon',95,'Rn'],['Oganesson',100,'Og']]}].map(q=>({...q,answers:q.answers.map(([text,points,aliases])=>({text,points,aliases:aliases?aliases.split('|'):[]}))}))};
+
+// Demo scores use the six standard categories. Version 1 user imports retain their exact scores.
+DEMO.version=2;DEMO.categories=clone(DEFAULT_CATEGORIES);for(const q of DEMO.questions)for(const a of q.answers){a.category=DEFAULT_CATEGORIES.reduce((b,c)=>Math.abs(c.points-a.points)<Math.abs(b.points-a.points)?c:b).id;delete a.points}
+// Common guesses are listed first. Scores are local estimates.
+const OPEN_PROMPTS = [
+  ['Name a fluid your body produces.', 'Blood|Sweat/Perspiration|Tears|Saliva/Spit|Urine/Pee|Mucus/Snot|Stomach acid/Gastric acid/Gastric juice|Breast milk/Milk|Bile|Lymph|Cerebrospinal fluid/CSF'],
+  ['Name a food that gets all over your hands.', 'Ribs|Pizza|Chicken wings/Wings|Barbecue/BBQ|Tacos|Burgers/Burger|Sloppy joe|Nachos|Mango|Watermelon|Powdered doughnut/Powdered donut|Cotton candy|S’mores|Pomegranate'],
+  ['Name something that floats.', 'Boat|Wood|Leaf|Balloon|Ice|Cork|Rubber duck|Pool noodle|Feather|Life jacket|Ping-pong ball/Ping pong ball|Pumice|Foam|Empty bottle|Buoy|Raft'],
+  ['Name something that can be sticky.', 'Glue|Tape|Honey|Gum|Syrup|Candy|Jam|Sticker|Sap|Caramel|Duct tape|Molasses|Resin|Lint roller|Flypaper|Marshmallow'],
+  ['Name something that could wake you up.', 'Alarm clock/Alarm|Phone|Dog barking/Barking dog|Thunder|Sunlight|Someone talking|Doorbell|Baby crying/Crying baby|Rooster|Nightmare|Car horn|Leaf blower|Smoke alarm|Garbage truck|Cat jumping on the bed|Sprinkler'],
+  ['Name something small enough to lose in a couch.', 'Remote/Remote control|Coin|Key|Phone|Pen|Earbud|Hair tie|Lego brick/Lego|Crumb|Ring|Earring|Button|Dice/Die|Paper clip|Guitar pick|SD card'],
+  ['Name something you might do while waiting in line.', 'Check your phone/Look at your phone|Talk|Text|Listen to music|Look around|Read|Play a game|Take a photo|Check the time|Fix your hair|Count people|Stretch|Tie your shoes|Hum|Plan what to order|People-watch/People watch'],
+  ['Name something people fill with air.', 'Balloon|Tire/Tyre|Basketball|Soccer ball/Football|Air mattress|Pool float|Beach ball|Bike tire/Bicycle tire|Life raft|Bubble wrap|Inflatable kayak|Exercise ball|Bounce house|Life jacket|Whoopee cushion|Inflatable costume'],
+  ['Name something you can open with one hand.', 'Door|Drawer|Book|Fridge/Refrigerator|Phone|Umbrella|Water bottle|Notebook|Gate|Laptop|Mailbox|Wallet|Folding fan|Carabiner|Clothespin|Stapler'],
+  ['Name something that leaves a stain.', 'Blood|Coffee|Wine|Mud|Ink|Paint|Ketchup|Grass|Chocolate|Grease|Berry juice|Turmeric|Beet juice|Rust|Hair dye|Mustard'],
+  ['Name something you might tuck into a pocket.', 'Phone|Keys/Key|Wallet|Money/Cash|Pen|Tissue|Gum|Earbuds|Lip balm|Comb|Receipts/Receipt|Hand warmer|Lucky coin|Pocket notebook|Thimble|Ticket stub'],
+  ['Name something that makes a clicking sound.', 'Mouse/Computer mouse|Keyboard|Pen|Camera|Light switch|Mouse button|Seat belt/Seatbelt|Timer|Stapler|Remote control|Turn signal|Geiger counter|Ratchet|Metronome|Tap shoes|Bike freehub/Freehub'],
+  ['Name something you can roll up.', 'Paper|Rug|Mat|Blanket|Sleeves/Sleeve|Poster|Shirt|Towel|Sleeping bag|Yoga mat|Burrito|Extension cord|Garden hose|Sushi mat|Blueprint|Tent'],
+  ['Name something with holes in it.', 'Sponge|Cheese/Swiss cheese|Strainer|Net|Shoe|Sock|Belt|Colander|Grater|Waffle|Flute|Button|Pegboard|Perforated paper|Pumice|Showerhead/Shower head'],
+  ['Name something you might put on a wall.', 'Picture|Poster|Painting|Clock|Shelf|Mirror|Calendar|Photo|Wallpaper|Map|Coat hook|Thermostat|Tapestry|Medal rack|Pegboard|Acoustic panel'],
+  ['Name something you might want to keep dry.', 'Phone|Money|Books/Book|Clothes|Shoes|Passport|Matches|Paper|Laptop|Camera|Headphones|Medicine|Trading cards|Seed packets|Flour|Paper tickets'],
+  ['Name something with a handle.', 'Door|Cup|Bag|Suitcase|Mug|Pan|Umbrella|Shovel|Bucket|Scissors|Toolbox|Wheelbarrow|Rolling pin|Dustpan|Drawer|Adjustable wrench'],
+  ['Name something that comes in a tube.', 'Toothpaste|Glue|Paint|Lip balm|Sunscreen|Ointment|Caulk|Frosting/Icing|Tomato paste|Wasabi|Shaving cream|Hand cream|Pesto|Watercolor paint|Super glue|Denture cream'],
+  ['Name an animal that can climb a tree.', 'Monkey|Squirrel|Cat|Bear|Koala|Raccoon|Sloth|Leopard|Opossum/Possum|Chameleon|Iguana|Porcupine|Tree frog|Ant|Red panda|Goanna'],
+  ['Name an animal that has a hard shell.', 'Turtle|Snail|Crab|Lobster|Clam|Oyster|Tortoise|Mussel|Scallop|Hermit crab|Nautilus|Abalone|Barnacle|Armadillo|Horseshoe crab|Conch'],
+  ['Name something you could discover under a rock.', 'Bug/Insect|Worm|Ant|Spider|Dirt|Slug|Beetle|Pill bug/Roly poly/Woodlouse|Centipede|Millipede|Lizard|Salamander|Scorpion|Moss|Termite|Crayfish'],
+  ['Name something you might hear before you see it.', 'Car|Thunder|Dog|Airplane/Plane|Train|Siren|Bird|Fireworks|Motorcycle|Ice cream truck|Lawn mower|Helicopter|Woodpecker|Skateboard|Frog|Grocery cart'],
+  ['Name a food you peel before eating.', 'Banana|Orange|Potato|Apple|Carrot|Boiled egg/Egg|Cucumber|Kiwi|Mango|Pineapple|Grapefruit|Plantain|Lychee|Cassava|Jicama|Tamarind'],
+  ['Name something a person might collect.', 'Coins/Coin|Stamps/Stamp|Cards/Trading cards|Rocks/Rock|Shoes/Sneakers|Books/Book|Records/Vinyl|Comics/Comic books|Magnets/Magnet|Keychains/Keychain|Bottle caps/Bottle cap|Postcards/Postcard|License plates|Hotel keycards|Pressed flowers|Vintage lunchboxes'],
+  ['Name a reason you might turn around on a walk.', 'Forgot something|Rain|Wrong way/Wrong turn|Got lost|Tired|Saw a friend|Dog barking|Road closed|Dropped your keys/Dropped keys|Shoelace untied|Too hot|Trail flooded|Phone died|Smelled smoke|Stepped in mud|Saw a snake'],
+  ['Name something you would avoid stepping on barefoot.', 'Lego/Lego brick|Glass/Broken glass|Rock|Hot pavement|Nail|Thumbtack|Sticker burr/Burr|Thorn|Bee|Hot sand|Sea urchin|Ant hill|Broken shell|Slug|Pinecone/Pine cone|Crab'],
+  ['Name something that uses a remote control.', 'TV/Television|Car/RC car|Fan|Air conditioner/AC|Garage door|Streaming stick|Projector|Drone|Soundbar|DVD player|Electric fireplace|Motorized blinds|Adjustable bed|Robot vacuum|Camera shutter|LED strip'],
+  ['Name something people often do before taking a photo.', 'Smile|Pose|Set a timer|Fix their hair|Hold still|Say cheese|Turn on the flash|Zoom in|Wipe the lens|Check the light|Straighten their shirt|Find a background|Move closer|Count down|Take off sunglasses|Switch to portrait mode'],
+  ['Name something that can blow away in the wind.', 'Leaf|Paper|Hat|Umbrella|Balloon|Plastic bag|Trash|Napkin|Receipt|Beach towel|Lawn chair|Dry grass|Tent|Dandelion seed|Paper lantern|For-sale sign'],
+  ['Name a reason someone might take off their shoes.', 'Go inside|Go to bed|Take a shower|Go swimming|Shoes hurt|Shoes are dirty|Change shoes|Go through security|Walk on sand|Get a pedicure|Practice yoga|Enter a place of worship|Use a trampoline|Weigh themselves|Borrow socks|Shake out a pebble'],
+  ['Name something a family might pack for a road trip.', 'Snacks|Water|Suitcase|Clothes|Phone charger|Pillow|Headphones|Blanket|Map|Cooler|Sunglasses|First aid kit|Wet wipes|Trash bags|Neck pillow|Spare key'],
+  ['Name something made to fold.', 'Chair/Folding chair|Paper|Umbrella|Map|Table/Folding table|Towel|Clothes|Fan|Pocketknife/Pocket knife|Step stool|Camp cot|Travel crib|Room divider|Clothes drying rack|Windshield sunshade|Music stand'],
+];
+
+const SCENES = [
+  ['a park', 'Bench|Tree|Grass|Dog|Playground|People|Trash can/Bin|Picnic table|Swing|Bike|Water fountain|Jogger|Leash|Bird feeder|Trail marker|Squirrel'],
+  ['a beach', 'Sand|Water/Ocean/Sea|Towel|Umbrella|Shell|Cooler|Sunscreen|Beach ball|Sandcastle|Lifeguard|Seagull|Flip-flops/Flip flops|Wetsuit|Tide pool|Sand dollar|Driftwood'],
+  ['a grocery store', 'Food|Cart/Shopping cart|Cashier|Milk|Bread|Produce|Shelf|Checkout|Shopping basket|Price tag|Frozen pizza|Floral display|Coupon|Scale|Spray mister|Bagging station'],
+  ['a library', 'Books/Book|Shelves/Shelf|Librarian|Computer|Desk|Chair|Bookmark|Book cart|Library card|Printer|Newspaper|Globe|Reading lamp|Return slot|Microfilm reader|Bookend'],
+  ['a bike shop', 'Bike/Bicycle|Helmet|Tire/Tyre|Pump|Wheel|Handlebar|Chain|Lock|Pedals/Pedal|Seat/Saddle|Gloves|Chain lube|Spoke wrench|Repair stand|Derailleur|Valve cap'],
+  ['a stadium', 'Seats/Seat|Field|Scoreboard|Fans|Players|Referee|Concession stand|Goalpost|Tickets/Ticket|Jumbotron|Mascot|Press box|Turnstile|Chain crew|Yard marker|T-shirt cannon', {Field:'plankton', Scoreboard:'plankton'}],
+  ['a kitchen', 'Fridge/Refrigerator|Stove|Sink|Oven|Plate|Food|Pan|Microwave|Spoon|Dish towel|Cutting board|Colander|Trivet|Basting brush|Zester|Bench scraper'],
+  ['a garage', 'Car|Tools/Tool|Bike/Bicycle|Ladder|Box|Workbench|Paint|Toolbox|Tire/Tyre|Extension cord|Shop vacuum|Socket|Jack stand|Stud finder|Pegboard|Oil drain pan'],
+  ['an aquarium', 'Fish|Water|Tank|Shark|Turtle|Glass|Coral|Jellyfish|Octopus|Ray|Filter|Kelp|Seahorse|Anemone|Touch pool|Feeding tongs'],
+  ['a movie theater', 'Screen|Popcorn|Seat|Tickets/Ticket|Soda|Candy|Projector|Speaker|Curtain|Cup holder|Poster|Concession counter|Ticket scanner|Booster seat|Exit sign|Velvet rope'],
+  ['a campground', 'Tent|Fire/Campfire|Sleeping bag|Cooler|Lantern|Picnic table|Trees/Tree|Flashlight|Backpack|Fire ring|Logs/Log|Hammock|Tent stakes/Tent stake|Bear locker|Rain fly|Ground tarp'],
+  ['a swimming pool', 'Water|Float|Swimsuit|Ladder|Towel|Goggles|Lifeguard|Kickboard|Lane rope|Pool noodle|Diving board|Pool skimmer|Depth marker|Starting block|Leaf net|Pool cover'],
+  ['an airport', 'Plane/Airplane|Luggage/Suitcase|Gate|Pilot|Passport|Runway|Escalator|Security line|Boarding pass|Arrival board|Baggage carousel|Jet bridge|Luggage cart|Deicing truck|Windsock|Luggage scale'],
+  ['a museum', 'Painting|Statue|Art|Display|Guide|Ticket|Label|Glass case|Bench|Map|Display pedestal|Audio guide|Restoration brush|Donor plaque|Archival box|Humidity gauge'],
+  ['a bakery', 'Bread|Cake|Cookies/Cookie|Flour|Oven|Dough|Mixer|Cupcake|Frosting/Icing|Apron|Baking sheet|Rolling pin|Pastry bag|Cooling rack|Proofing basket|Dough scraper'],
+  ['a skatepark', 'Skateboard|Ramp|Rail|Helmet|Scooter|Bike/Bicycle|Knee pads|Bowl|Half-pipe/Half pipe|Grind box|Wheels/Wheel|Wax|Quarter pipe|Truck/Skateboard truck|Coping|Deck grip tape'],
+  ['a fishing pier', 'Fish|Fishing rod/Rod|Water|Bait|Boat|Cooler|Bucket|Hook|Tackle box|Fishing line|Life ring|Cleat|Fish ruler|Crab trap|Landing net|Bait knife'],
+  ['a music studio', 'Microphone/Mic|Headphones|Guitar|Drums|Keyboard|Computer|Speakers/Speaker|Mixer|Music stand|Cables/Cable|Pop filter|Pedalboard|Isolation booth|Audio interface|Acoustic panel|Mic shock mount'],
+  ['a birthday party', 'Cake|Balloons/Balloon|Presents/Gifts|Candles/Candle|People|Ice cream|Party hats/Party hat|Confetti|Banners/Banner|Cupcakes/Cupcake|Goodie bag|Paper crown|Party blower|Photo backdrop|Pinata/Piñata|Cake server'],
+  ['a pet store', 'Dog food|Cat food|Fish|Toys/Toy|Leash|Cage|Collar|Treats/Treat|Aquarium|Pet bed|Hamster wheel|Bird perch|Litter scoop|Tank heater|Fish net|Grooming brush'],
+];
+
+const QUICK_PROMPTS = [
+  ['Name something to drink on a hot day.', 'Water|Lemonade|Iced tea|Soda|Sports drink|Smoothie|Orange juice|Milkshake|Iced coffee|Coconut water|Iced hibiscus tea|Limeade|Frozen horchata'],
+  ['Name a fruit that has seeds.', 'Apple|Watermelon|Orange|Grapes/Grape|Strawberry|Peach|Pear|Kiwi|Mango|Papaya|Passion fruit|Guava|Dragon fruit'],
+  ['Name something you might wear on your head.', 'Hat/Cap|Helmet|Beanie|Headband|Hood|Crown|Bandana|Headphones|Wig|Shower cap|Sun visor|Sleep mask|Hairnet'],
+  ['Name an animal someone might keep as a pet.', 'Dog|Cat|Fish|Hamster|Rabbit|Bird|Turtle|Guinea pig|Parakeet|Gecko|Ferret|Axolotl|Hermit crab'],
+  ['Name a kind of footwear.', 'Sneaker/Trainer|Boot|Sandal|Flip-flop/Flip flop|Slipper|High heel/Heel|Cleat|Hiking boot|Rain boot|Clog|Ballet slipper|Felt overshoe|Espadrille'],
+  ['Name something you might eat for breakfast.', 'Eggs/Egg|Cereal|Toast|Pancakes/Pancake|Bacon|Oatmeal|Waffles/Waffle|Yogurt|Bagel|Breakfast burrito|Congee|Shakshuka|Arepa'],
+  ['Name something you can write with.', 'Pencil|Pen|Marker|Crayon|Chalk|Colored pencil|Highlighter|Whiteboard marker|Fountain pen|Charcoal|Grease pencil|Quill|Dip pen'],
+  ['Name something you might keep in a freezer.', 'Ice cream|Ice|Frozen pizza|Meat|Frozen vegetables|Popsicles/Popsicle|French fries|Frozen berries|Ice pack|Frozen waffles|Dumplings/Dumpling|Puff pastry|Edamame|Pie crust'],
+];
+
+const CHOICE_PROMPTS = [
+  ['Name something you check before leaving on a bike ride.', 'Tires/Tire pressure|Brakes|Helmet|Chain|Weather|Water bottle|Pedals|Lights|Seat height/Saddle height|Wheel axle|Stem bolts|Quick release|Spoke tension'],
+  ['Name something people do to get ready for a race.', 'Warm up|Stretch|Drink water|Tie their shoes|Practice|Eat a snack|Check gear|Review the course|Take deep breaths|Put on a race number|Check their tire pressure|Visualize the start|Walk the course'],
+  ['Name something you could use as a bookmark in a pinch.', 'Paper|Receipt|Sticky note|Ticket|Business card|Ribbon|Envelope|Photo/Photograph|Playing card|Paper clip|Dry leaf|Clothing tag|Takeout menu|Index tab'],
+  ['Name a sound you might add to a short sports video.', 'Music|Crowd cheering/Cheering|Whistle|Clapping|Footsteps|Announcer|Drum hit|Whoosh|Bass drop|Shoe squeak|Scoreboard buzzer|Breathing|Camera shutter|Tape rewind'],
+  ['Name something someone might fix with a piece of tape.', 'Torn paper|Broken box|Poster|Loose cable|Ripped book cover|Torn bag|A cracked case|A loose sign|A ripped tent|Broken glasses|A frayed shoelace|A peeling label|A loose hem'],
+  ['Name something you might grab on the way out if it starts raining.', 'Umbrella|Jacket/Raincoat|Boots/Rain boots|Hat|Hoodie|Poncho|Towel|Backpack cover|Plastic bag|Spare socks|Windbreaker|Waterproof phone pouch|Dry bag'],
+  ['Name something that can make a room seem bigger.', 'Mirror|Light paint|More light|Open blinds|Less furniture|Removing clutter|Big windows|Lighter curtains|Wall shelves|Glass table|Low furniture|A large rug|Furniture with exposed legs'],
+  ['Name something that could help you stay cool without air conditioning.', 'Fan|Water|Ice|Shade|Cold shower|Cold towel|Swimming|Open window|Light clothing|Ice pack|Spray bottle|Hand fan|Blackout curtains|Cooling towel'],
+  ['Name a thing you might have to untangle.', 'Headphones/Earbuds|Hair|Shoelaces|Christmas lights|Rope|Fishing line|Necklace|Cord|Garden hose|Dog leashes|Yarn|Kite string|Jump rope|Net'],
+  ['Name something you might do with an empty cardboard box.', 'Recycle it|Store things|Move stuff|Make a fort|Use it for shipping|Make a costume|Give it to a cat|Make a sign|Use it for crafts|Sort tools|Protect the floor|Build a model|Make a drawer divider'],
+  ['Name something you might bring to share with a group.', 'Food|Pizza|Snacks|Drinks|Cookies|Chips|Cake|Game/Board game|Blanket|Speaker|Playing cards|Photo album|Phone charger|First aid kit'],
+  ['Name a detail that could tell you it rained while you were inside.', 'Puddles|Wet sidewalk|Wet grass|Water drops on a window|Mud|Wet car|Wet roof|Dripping gutters|Clearer air|Wet doormat|Petrichor/Smell of rain|Wet tire tracks|Insects under cover'],
+];
+
+const THINK_PROMPTS = [
+  ['Name something that makes noise without batteries and fits in a pocket.', 'Keys|Whistle|Coins|Bell|Kazoo|Harmonica|Click pen|Snap bracelet|Finger cymbals|Wind-up toy|Jaw harp|Cricket clicker|Pocket ratchet'],
+  ['Name something you can fold but can’t easily crease.', 'Blanket|Towel|Shirt|Bedding|Curtain|Yoga mat|Silicone mat|Rubber sheet|Soft leather|Fleece|Wetsuit|Neoprene sleeve|Fabric hammock'],
+  ['Name something that becomes easier to use after you wet it.', 'Soap|Sponge|Washcloth|Paintbrush|Watercolor paint|A mop|Shaving soap|Dishcloth|Sandpaper/Wet sandpaper|Suction cup|Wallpaper paste|Whetstone|Clay'],
+  ['Name something meant to protect you that you don’t wear.', 'Seat belt/Seatbelt|Airbag|Umbrella|Fence|Guardrail|Smoke alarm|Fire extinguisher|Safety net|Handrail|Storm shelter|Screen protector|Windshield|Surge protector'],
+  ['Name something you can read without using any letters.', 'Clock|Number|Map|Emoji|Traffic sign|Barcode|QR code|Music/Sheet music|Thermometer|Weather radar|Hand signals|A spirit level|A ruler|A waveform'],
+  ['Name something with wheels that’s usually pushed by hand.', 'Shopping cart|Stroller|Wheelbarrow|Lawn mower|Wheelchair|Push scooter|Hand truck/Dolly|Luggage cart|Cleaning cart|Library book cart|Rolling toolbox|Golf push cart|Pastry trolley'],
+  ['Name a kitchen item useful for a job outside the kitchen.', 'Scissors|Spoon|Towel|Measuring cup|Sponge|Rolling pin|Baking sheet|Colander|Rubber spatula|Funnel|Chopsticks|Salad spinner|Vegetable peeler|Turkey baster'],
+  ['Name something that can be useful on both a rainy day and a sunny day.', 'Umbrella|Hat|Shoes|Glasses|Car|Jacket|Water bottle|Phone|Awnings/Awning|Backpack|Tarp|Outdoor mat|Weather app|Carport'],
+  ["Name something you might steady with a hand when the ground is uneven.", "Table|Chair|Ladder|Bike|Camera tripod|Cooler|Wagon|Wheelbarrow|Grill|Music stand|Camping stove|Telescope|A folding display rack"],
+  ['Name something designed to keep a drink from spilling while you move.', 'Lid|Water bottle|Travel mug|Cup holder|Thermos|Reusable bottle|Sippy cup|Leakproof tumbler|Bottle cap|Drink carrier|Flip-top flask|Gimbaled cup holder|Sealed drink pouch'],
+  ['Name something that moves in a circle but doesn’t roll down the road.', 'Fan|Clock hands|Ceiling fan|Carousel|Turntable|Ferris wheel|Fidget spinner|Microwave turntable|Washing machine drum|Spinning top|Wind turbine|Record player|Pottery wheel'],
+  ['Name something you might later wish you had labeled.', 'Box|Bottle|Leftovers|Keys|Cables/Cable|Charger|Suitcase|Bag|Notebook|Plant pots|Fuses|Memory cards|Paint cans|Clear spice jars'],
+  ['Name an object you can use to show direction without writing words.', 'Arrow|Compass|Finger|Map|Sign|Flag|Hand|Laser pointer|Glow stick|Flagging tape|Footprint|Trail blaze|Weathervane'],
+  ['Name something you can hold that usually changes shape as you use it.', 'Soap|Pencil|Eraser|Chalk|Candle|Clay|Glue stick|Sandpaper|Sponge|Ice cube|Crayon|Lip balm|Bath bomb|Deodorant stick'],
+  ['Name something that could leave a trail without leaving footprints.', 'Car|Plane|Boat|Snail|Slug|Comet|Bike|Candle|Sparkler|Leaky bottle|Bicycle tire|Sprinkler|Melting ice|Soap bubble wand'],
+  ['Name something people use to measure things without a ruler.', 'Tape measure|Scale|Stopwatch|Measuring cup|Thermometer|Pedometer|Hand span|Measuring spoon|Speedometer|Calipers|Marked rope|Odometry wheel|Sound meter'],
+  ["Name something that opens wider to give you more room.", "Door|Folding table|Umbrella|Suitcase|Tent|Window|Gate|Expandable backpack|Folding playpen|Accordion folder|Pop-up canopy|Extendable dining table|A fold-out sewing box"],
+  ['Name something that can reflect an image and isn’t a mirror.', 'Water|Glass|Window|Shiny metal|Phone screen|Spoon|Puddle|Sunglasses|Chrome bumper|Polished hubcap|Glossy tile|Still pond|Black laptop screen'],
+  ['Name a thing that could use both a wheel and a handle.', 'Bike|Luggage|Wheelbarrow|Shopping cart|Stroller|Hand truck|Lawn mower|Scooter|Rolling toolbox|Pizza cutter|Garden hose reel|Wheeled cooler|Measuring wheel'],
+  ['Name something people might use to hold a page down outside.', 'Rock|Paperweight|Hand|Phone|Book|Water bottle|Binder clip|Pen|Clipboard|Coffee mug|Toolbox|A small sandbag|Paint can'],
+  ['Name a reusable thing often mistaken for disposable trash.', 'Plastic bottle|Glass jar|Paper bag|Cardboard box|Plastic container|Tin can|Shopping bag|Gift bag|Packing paper|Bubble wrap|Mesh produce bag|Takeout tub|Ice cream tub'],
+  ['Name something very small that helps a larger object move.', 'Wheel|Bearing|Gear|Axle|Motor|Caster|Chain|Ball bearing|Pulley|Spring|Hinge pin|Servo|Ratchet pawl'],
+  ['Name something you can make louder without using electronics.', 'Voice|Clap|Whistle|Drum|Guitar|Piano|Bell|Footsteps|Bicycle bell|Kettle whistle|Megaphone|Squeaky door|Metal lid'],
+  ['Name something useful for moving several objects that doesn’t have wheels.', 'Basket|Box|Bag|Backpack|Tray|Bucket|Crate|Tote|Suitcase|Sack|Tarp|Laundry hamper|Folding carrier|Serving platter'],
+];
+
+// Authored answers run from obvious to increasingly overlooked.
+const EXTRA_PROMPTS = {
+  easy:[
+    ['Name something you would check before lending it to a friend.', 'Car|Phone|Bike|Book|Jacket|Charger|Camera|Umbrella|Toolbox|Tent|Trailer|Board game|Inflatable paddleboard'],
+    ['Name something you might find under a couch cushion.', 'Coins|Remote control|Crumbs|Keys|Pen|Hair tie|Toy|Earring|Receipt|Guitar pick|Bobby pin|Puzzle piece|A loose upholstery staple'],
+    ['Name something that could roll down a driveway.', 'Ball|Bicycle|Skateboard|Tire|Scooter|Marble|Wheelie bin|Orange|Roll of tape|Watermelon|Dog food can|Cable spool|Croquet ball'],
+    ['Name something people often put back in the wrong drawer.', 'Spoon|Fork|Socks|Scissors|Pen|Measuring cup|Allen key|Bottle opener|Batteries|Vegetable peeler|Seam ripper|Pastry brush'],
+    ['Name something that makes a crunchy noise when stepped on.', 'Leaves|Snow|Chips|Gravel|Twigs|Cereal|Pine cones|Eggshells|Packing peanuts|A pretzel|Dried seaweed|Seed pods'],
+    ['Name something you shake before using it.', 'Paint|Juice|Spray paint|Salad dressing|Ketchup|Protein shake|Nail polish|Chalk marker|Coconut milk|Fabric paint|Liquid watercolor|Snap-activated glow stick'],
+    ['Name something a dog might carry around without eating it.', 'Ball|Stick|Toy|Shoe|Sock|Frisbee|Blanket|Leash|Tennis racket cover|Pine cone|Oven mitt|A knotted towel'],
+    ['Name something you can use to prop a door open.', 'Doorstop|Rock|Brick|Book|Chair|Shoe|Backpack|Box|Rubber wedge|Bucket of sand|Rolled-up towel|A wheel chock'],
+    ['Name something you might find in a kitchen junk drawer.', 'Batteries|Pens|Rubber bands|Keys|Scissors|Tape|Takeout menus|Twist ties|Tape measure|Bread clips|Chip clips|Appliance manual|A spare cabinet knob'],
+    ['Name something you might wrap in a towel.', 'Hair|Baby|Wet dog|Ice pack|Bottle|Lunch|Breakable mug|A plant pot|Warm bread|A chipped vase|A heating pad|Freshly washed lettuce'],
+    ['Name something people sometimes keep even after it breaks.', 'Phone|Watch|Toy|Chair|Jewelry|Mug|Record player|Family ornament|Pocketknife|Camera lens|Music box|Grandparent’s sewing machine'],
+    ['Name something you could write on with your finger.', 'Touchscreen|Foggy window|Sand|Dust|Snow|Wet paint|Shaving cream|Flour|Frosted glass|A steamed-up mirror|Condensation on a glass|A chalky blackboard']
+  ],
+  medium:[
+    ['Name something with holes that is still meant to keep things inside.', 'Basket|Net|Cage|Colander|Mesh bag|Laundry hamper|Tea infuser|Pencil cup|Garlic keeper|Produce crate|Fishing creel|Vented cricket keeper'],
+    ['Name a job that sometimes involves wearing hearing protection.', 'Construction worker|Factory worker|Airport ground crew|Mechanic|Lawn care worker|Drummer|Logger|Road crew worker|Metal fabricator|Arborist|Ice rink maintenance worker|Aviation mechanic'],
+    ['Name something people buy by length instead of by the piece.', 'Rope|Fabric|Wire|Carpet|Ribbon|Chain|Hose|Lumber|Flexible conduit|Weatherstripping|Elastic cord|Upholstery trim'],
+    ['Name something you can use to see around a corner.', 'Mirror|Phone camera|Periscope|Security camera|Inspection mirror|Dental mirror|Reflective window|Bike mirror|A polished spoon|Rear-facing action camera|A convex blind-spot mirror|An articulating borescope'],
+    ['Name something designed to be lighter when it is empty.', 'Bottle|Backpack|Suitcase|Gas can|Cooler|Water tank|Wheelbarrow|Sandbag|Cargo container|Ballast tank|Water-filled barbell|Portable flood barrier'],
+    ['Name something a gardener might label by date.', 'Seeds|Seedlings|Plant pots|Seed packets|Plant cuttings|Compost bags|Produce boxes|Garden journal|Seed trays|Plant tags|Bulb storage bags|A grafting tag'],
+    ['Name something that can be worn for both safety and warmth.', 'Gloves|Jacket|Boots|Helmet|Scarf|Coveralls|Wetsuit|Work gloves|Insulated hard-hat liner|Motorcycle gauntlets|Snowmobile suit|Neoprene paddling hood'],
+    ["Name a place where people often check the time before they leave.", "School|Work|Airport|Train station|Hotel|Movie theater|Bus stop|Parking garage|Doctor’s office|Concert venue|Library|Ferry terminal|A timed parking lot"],
+    ['Name something that often has two handles for one person to use.', 'Scissors|Wheelbarrow|Shopping bag|Pot|Pliers|Loppers|Boltcutter|Duffel bag|Wooden rolling pin|Drawknife|Gym ab roller|A two-handled mezzaluna'],
+    ['Name something people use to mark a trail without leaving a permanent mark.', 'Chalk|Ribbon|Flagging tape|Sticks|Rocks|Cones|Temporary signs|Reflective clips|Freestanding arrows|Reusable pin flags|A handheld GPS waypoint|Biodegradable survey tape'],
+    ["Name something people might polish so it works or looks better.", "Shoes|Car|Silverware|Jewelry|Floor|Brass doorknob|Eyeglasses|Furniture|Trophy|Guitar frets|Skate blades|A boat propeller|A trumpet valve"],
+    ['Name something that comes with its own stand for storage or charging.', 'Toothbrush|Phone|Watch|Headphones|Tablet|Razor|Electric drill|Vacuum|Soldering iron|Probe thermometer|Wireless barcode scanner|A hand blender']
+  ],
+  challenge:[
+    ['Name something where a controlled amount of friction helps it work.', 'Brakes|Tires|Shoes|Matches|Clutch|Belt drive|Violin bow|Rubber grip|Bowling ball|Bicycle rim brake|Capstan|A fidget spinner brake pad'],
+    ['Name something that can change shape to fit into a tighter space.', 'Tent|Umbrella|Folding chair|Air mattress|Pocketknife|Bicycle|Collapsible ladder|Telescoping rod|Retractable hose|Folding kayak|Bellows|An origami satellite panel'],
+    ['Name a small part that helps keep a connection from coming loose.', 'Screw|Nut|Clip|Washer|Pin|Latch|Cotter pin|Lock washer|Snap ring|Split pin|Safety wire|A castle nut'],
+    ['Name something designed to bend repeatedly instead of snapping.', 'Spring|Rubber band|Hinge|Fishing rod|Paper clip|Measuring tape|Cable|Plastic living hinge|Ski|Windshield wiper|Flex PCB|A bellows coupling'],
+    ["Name something whose textured surface helps it do its job.", "Tire|Shoe sole|Grip tape|Basketball|Sponge|Doormat|Sandpaper|Non-slip gloves|Golf ball|Washboard|Knurled wrench handle|Tactile paving|A rubber jar grip"],
+    ['Name a tool that measures something without touching the surface it checks.', 'Thermometer|Radar gun|Laser measure|Stud finder|Infrared thermometer|Rangefinder|Sonar|Lidar scanner|Thermal camera|Laser tachometer|A noncontact voltage tester|A laser vibrometer'],
+    ['Name something designed with a channel for water to drain through.', 'Gutter|Sink|Shower|Storm drain|Bathtub|Swimming pool|Window frame|Plant pot|Windshield cowl|Boat scupper|Paving channel|A window-frame weep hole'],
+    ['Name a place where glare can get in the way of someone doing their job.', 'Road|Airport|Office|Operating room|TV studio|Projection booth|Laboratory|Observatory|Traffic control room|Machine shop|Film color grading suite|A museum conservation studio'],
+    ["Name something you remove before using a new product.", "Packaging|Price tag|Plastic wrap|Foam insert|Protective film|Tape|Cardboard sleeve|Bottle seal|Safety tab|Instructions|Cable tie|Battery pull tab|Shipping bolt"],
+    ['Name something that can keep moving briefly after its power is turned off.', 'Fan|Car|Bike wheel|Blender|Ceiling fan|Drill|Washing machine drum|Turbine|Flywheel|Pottery wheel|Gramophone platter|A reaction wheel'],
+    ['Name a thing people use to check whether two surfaces are aligned.', 'Level|Ruler|Straightedge|Square|String|Laser level|Plumb bob|Chalk line|Dial indicator|Machinist’s straightedge|Optical flat|A laser shaft alignment tool'],
+    ["Name something that needs a tight seal to work properly.", "Jar|Water bottle|Refrigerator|Pressure cooker|Hose connector|Scuba mask|Vacuum cleaner|Dishwasher|Espresso machine|Suction cup|Paint can|A dry bag with a zipper|A submarine hatch"],
+  ]
+};
+
+const QUESTION_GROUPS = {
+  easy:[...OPEN_PROMPTS,...QUICK_PROMPTS,...EXTRA_PROMPTS.easy],
+  medium:[
+    ...CHOICE_PROMPTS,
+    ...SCENES.map(([place, choices, categories]) => [`Name something you might see at ${place}.`,choices,categories]),
+    ...EXTRA_PROMPTS.medium
+  ],
+  challenge:[...THINK_PROMPTS,...EXTRA_PROMPTS.challenge]
+};
+const DIFFICULTY_LABELS = {easy:'Easy',medium:'Medium',challenge:'Challenge'};
+const questionBank = Object.entries(QUESTION_GROUPS).flatMap(([difficulty, questions]) =>
+  questions.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
+);
+
+function makeLocalQuestion([prompt, choices, categories = {}]) {
+  const ordered = choices.split('|');
+  const answers = ordered.map((choice, index) => {
+    const [text, ...aliases] = choice.split('/');
+    const rank = index / Math.max(1, ordered.length - 1);
+    const tier = index === 0 ? 0 : index <= (ordered.length >= 12 ? 2 : 1) ? 1 :
+      rank <= 0.35 ? 2 : rank <= 0.65 ? 3 : rank <= 0.90 ? 4 : 5;
+    return {text, aliases, category: categories[text] ?? DEFAULT_CATEGORIES[tier].id};
+  });
+  return {prompt, answers};
+}
+
+function shuffle(values) {
+  for (let index = values.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [values[index], values[other]] = [values[other], values[index]];
+  }
+  return values;
+}
+
+const dailyCalendar = new Intl.DateTimeFormat('en-CA', {
+  timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit'
+});
+const dayMilliseconds = 86_400_000;
+
+function diveDay(now = new Date()) {
+  const fields = Object.fromEntries(dailyCalendar.formatToParts(now).map(({type,value}) => [type,value]));
+  const key = `${fields.year}-${fields.month}-${fields.day}`;
+  return {key, number: Date.parse(key) / dayMilliseconds};
+}
+
+// Each prompt and its answer list are written together.
+const DATED_QUESTIONS = {
+  easy:[
+    ["Name something you might bring to an outdoor concert.", "Water bottle|Phone|Snacks|Sunscreen|Hat|Light jacket|Poncho|Earplugs|Hand fan|Foldable seat pad|Phone power bank|A collapsible water pouch"],
+    ["Name something you might bring to a neighborhood yard sale.", "Cash|Bag|Phone|Water bottle|Wallet|Hat|Umbrella|Tape measure|Coins|Flashlight|Shopping list|A compact luggage scale"],
+    ["Name something you might bring to a school sports day.", "Water bottle|Sunscreen|Snack|Hat|Towel|Sweatshirt|Sunglasses|Bandages|Stopwatch|Cooling towel|Spare shoelaces|A folding sit mat"],
+    ["Name something you might bring to a fishing pier.", "Fishing rod|Bait|Water bottle|Hat|Sunscreen|Bucket|Pliers|Tackle box|Hand towel|Line clippers|Fish ruler|A compact hook remover"],
+    ["Name something you might bring to an open-air market.", "Shopping bag|Wallet|Cash|Water bottle|Phone|Hat|Shopping list|Raincoat|Reusable produce bag|Cooler bag|Egg carrier|A foldable bottle carrier"],
+    ["Name something you might bring to an outdoor drawing session.", "Pencil|Sketchbook|Eraser|Paper|Water bottle|Pens|Pencil sharpener|Clipboard|Brush pen|Binder clips|Kneaded eraser|A viewfinder card"],
+    ["Name something you might bring to a picnic in a public park.", "Sandwich|Water bottle|Blanket|Chips|Fruit|Napkins|Sunscreen|Hand wipes|Utensils|Reusable snack bag|Small food dome|A folding spork"],
+    ["Name something you might bring to an outdoor movie night.", "Blanket|Popcorn|Chips|Phone|Water bottle|Jacket|Gum|Flashlight|Seat cushion|Hand warmers|A red-light keychain|An inflatable seat pad"],
+    ["Name something you might put in a care package.", "Snacks|Candy|Socks|A card|Tea bags|Hand lotion|Lip balm|Puzzle book|Hot chocolate mix|Playing cards|A sleep mask|A handwritten recipe"],
+    ["Name something you might bring for a long train ride.", "Phone|Headphones|Water bottle|Snacks|Book|Charger|Jacket|Neck pillow|Crossword book|Hand wipes|Travel blanket|A window shade"],
+    ["Name something you might buy at a school book fair.", "Book|Bookmark|Pencil|Eraser|Poster|Comic|Journal|Pen|Sticker sheet|Reading light|Book cover|A pencil topper"],
+    ["Name something that can leave a ring on a table.", "Glass|Mug|Cup|Can|Water bottle|Vase|Flowerpot|Jar|Pitcher|Wet coaster|Metal mixing bowl|A damp paint tin"],
+    ["Name something people might use to decorate a backpack.", "Keychain|Pin|Sticker|Patch|Ribbon|Button|Badge|Charm|Zipper pull|Reflective tag|Beaded lanyard|Embroidered name tape"],
+    ["Name something you might find in a hotel bathroom.", "Soap|Towel|Shampoo|Sink|Mirror|Toilet paper|Shower curtain|Hair dryer|Bath mat|Shower cap|Laundry bag|A vanity kit"],
+    ["Name something you might lose between the seats of a car.", "Coins|Phone|Keys|Snack|Pen|Receipt|Sunglasses|Hair clip|Earbud|Parking ticket|Game cartridge|A tire-pressure gauge", {Phone:"plankton", Keys:"plankton"}],
+    ["Name something you might hand to a friend who is shivering.", "Blanket|Jacket|Sweater|Hot drink|Gloves|Hat|Scarf|Warm socks|Hot water bottle|Hand warmers|Heated seat pad|A microwavable rice pack"],
+  ],
+  medium:[
+    ["Name something you could use to keep loose buttons together.", "Bowl|Cup|Jar|Bag|Box|Envelope|Tray|Tin|Zipper pouch|Egg carton|Pill organizer|A folded paper packet"],
+    ["Name something you could put between fragile items when you pack a box.", "Bubble wrap|Paper|Cardboard|Foam|Towel|Cloth|Socks|Packing peanuts|Egg carton|Corrugated dividers|Felt pads|A molded pulp insert"],
+    ["Name something you could use to open a stuck jar lid.", "Towel|Rubber band|Grippy glove|Jar opener|Warm water|Silicone mat|Pliers|Rubber spatula grip|Strap wrench|Shelf liner|Mouse pad|A scrap of inner tube"],
+    ["Name something you could use to carry a few muddy garden tools.", "Bucket|Bag|Crate|Box|Wheelbarrow|Tote|Tarp|Old towel|Plastic tub|Boot tray|A folded newspaper bundle|A mesh tool caddy"],
+    ["Name something you could use to keep a loose cord coiled.", "Rubber band|Tape|Twist tie|Zip tie|String|Velcro strap|Pipe cleaner|Bungee cord|Reused bread tie|Hook and loop strip|Shoe lace|A section of cardboard tube"],
+    ["Name something you could use to move a pile of paper scraps.", "Broom|Dustpan|Hands|Bag|Box|Paper plate|Dust cloth|Tray|Cardboard flap|Folder|Squeegee|A bench scraper"],
+    ["Name something you could use to make a short sign stand upright.", "Tape|Easel|Clip|Cardboard|Box|Bookend|Clothespin|Binder clip|Picture stand|Wire coat hanger|A slotted wooden block|A fork bent into a stand"],
+    ["Name something you could use to cushion a glass jar in transit.", "Bubble wrap|Paper|Towel|Foam|Cloth|Cardboard|Sock|Plastic bag|Packing peanuts|Crinkle paper|An oven mitt|A molded pulp insert"],
+    ["Name something you could scoop up a pile of tiny objects with.", "Spoon|Cup|Hands|Dustpan|Measuring cup|Ladle|Spatula|Paper plate|Shallow bowl|Small funnel scoop|Bench scraper|A folded index card"],
+    ["Name something people use to handle a hot object safely.", "Oven mitt|Potholder|Dry towel|Tongs|Silicone grip|Welding gloves|Barbecue gloves|Baking pan gripper|Heat-resistant tweezers|Camping pot lifter|A cast-iron handle cover|Crucible tongs"],
+    ["Name something you could use to keep a book open to the same page.", "Hand|Paperweight|Rock|Clip|Pen|Binder clip|Book stand|Elastic band|Easel|Wooden spoon|Thumb page holder|A weighted book snake"],
+    ["Name something you could use to carry several drinks at once.", "Tray|Drink carrier|Bag|Box|Basket|Cooler|Tote|Crate|Picnic basket|Bottle caddy|Reusable cup holder|A divided milk crate"],
+    ["Name something you could use to stop a drawer from sliding open.", "Latch|Lock|Tape|Wedge|Doorstop|Hook|Child lock|Magnet|Bungee cord|A scrap of rubber|Magnetic cabinet catch|A spring-loaded catch"],
+    ["Name something you can use to keep a scarf from blowing away.", "Knot|Pin|Clip|Hand|Safety pin|Brooch|Hair tie|Clothespin|Scarf ring|Metal clasp|A key clip|A loop sewn onto a coat"],
+    ["Name something that can make a bag easier to spot on a luggage belt.", "Tag|Sticker|Ribbon|Bright color|Tape|Luggage strap|Patch|Bag cover|Handkerchief|Colorful zipper pull|Reflective tape|A stitched name panel"],
+    ["Name something that can catch drips before they reach the floor.", "Bucket|Bowl|Towel|Tray|Pan|Plastic tub|Rain barrel|Flowerpot saucer|Boot tray|Shop rag|Drip mat|Upside-down trash can lid/Upturned trash can lid/Trash can lid turned upside down|A washing machine drain pan", {"Upside-down trash can lid":"rare"}],
+  ],
+  challenge:[
+    ["Name something you could use to hold two small parts in place while you line them up.", "Clamp|Tape|Rubber band|Vise|Spring clamp|Magnet|Binder clip|Clothespin|Painter’s tape|Corner clamp|Temporary locating pins|A small alignment jig"],
+    ["Name something you could use to check whether a small edge is straight.", "Ruler|Light|Magnifying glass|Square|Straightedge|Camera zoom|Calipers|Feeler gauge|Inspection mirror|Engineer’s square|Machinist’s blue|A flat reference block"],
+    ["Name something that helps with reducing rattles between objects.", "Cloth|Foam|Paper|Rubber|Tape|Towel|Felt pad|Cardboard spacer|Elastic strap|Silicone bumper|Neoprene shim|Cork gasket sheet"],
+    ["Name something that helps with keeping a small container steady on a smooth table.", "Mat|Tape|Towel|Rubber pad|Clamp|Tray|Shelf liner|Felt strip|Silicone coaster|Removable mounting putty|A non-slip router mat|A soft-jaw clamp"],
+    ["Name something you could use to see into a gap you can’t look into directly.", "Flashlight|Mirror|Phone camera|Lamp|Dental mirror|Reading light|Magnifying mirror|Inspection mirror|Reflective card|Borescope|A tiny angled inspection mirror|A fiber optic light guide"],
+    ["Name something that helps with keeping track of nearly identical small parts.", "Labels|Sticky notes|Bags|Tray|Marker|Tape|Envelopes|Color stickers|Small jars|Compartment box|A grid drawn on paper|A magnetic screw mat"],
+    ["Name something that helps with making a delicate object easier to grip.", "Gloves|Cloth|Rubber band|Grip tape|Silicone pad|Tweezers|Foam pad|Nylon-jaw pliers|Friction tape|Rubber thimble|A soft-jaw vise|Micro-suction tape"],
+    ["Name something you could use to pick up small, fragile pieces one at a time.", "Tweezers|Spoon|Tongs|Chopsticks|Finger|Small scoop|Gloves|Paper funnel|Soft-tipped tweezers|Tacky pencil|A bead scoop|A vacuum pickup pen"],
+    ["Name something you could check to find out whether air is leaking.", "Tire pressure|Bubbles in soapy water|Hissing sound|A loose valve|Pressure gauge reading|A deflating seam|A cracked hose|A drop on a pressure monitor|A worn gasket|A puncture|A moving strip of tissue|An ultrasonic leak detector"],
+    ["Name something that keeps the edge of a rug from curling up.", "Tape|Rug pad|Heavy furniture|Weights|Double-sided tape|Rubber mat|Carpet gripper|Corner adhesive|Silicone corner grip|Hook-and-loop tape|A flat threshold strip|A stitched rug corner weight"],
+    ["Name something people use when they need a measurement more precise than an eyeball guess.", "Ruler|Tape measure|Scale|Calipers|Measuring cup|Thermometer|Kitchen scale|A laser distance meter|A feeler gauge|Micrometer|Dial indicator|A graduated cylinder"],
+    ["Name something that helps stop a glass panel from rattling in its frame.", "Rubber|Padding|Foam|Tape|Caulk|Felt strip|Rubber seal|Gasket|Weatherstripping|Glazing tape|A neoprene setting block|A glazing wedge"],
+    ["Name a way to tell whether an outdoor table is sloping.", "Level/Bubble level/Spirit level/Use a level/Use a bubble level/Use a spirit level|Water|Rolling ball|Marble/Roll a marble|Small wheeled toy|Phone level app|Straightedge with a level|Hang a plumb line beside a square|A digital inclinometer|A clear tube of water|A steel ball bearing|A precision machinist’s level"],
+    ["Name something that helps a rope move smoothly or stay on track.", "Pulley|Roller|Ring|Eye bolt|Carabiner|Guide|Wheel|Corner protector|Plastic sleeve|Fairlead|Cable sheave|A low-friction rigging ring"],
+    ["Name something that helps you spot damage that is hard to see.", "Flashlight|Magnifying glass|Camera zoom|Mirror|Microscope|Hand lens|Inspection light|Macro lens|A straightedge|Dye penetrant|An inspection camera|An ultrasonic flaw detector"],
+    ["Name something you can put under a loose table leg to stop it wobbling.", "Cardboard|Paper|Wedge|Coaster|Felt pad|Folded napkin|Thin wood scrap|Rubber shim|Furniture leveler|A playing card|A tapered plastic shim|A threaded leveling foot"],
+  ],
+};
+const datedBank = Object.entries(DATED_QUESTIONS).flatMap(([difficulty, prompts]) =>
+  prompts.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
+);
+
+const EXTRA_SOLO_PROMPTS = {
+  easy:[
+    ["Name a snack people eat at a sports game.", "Popcorn|Hot dog|Nachos|Pretzel|Chips|Peanuts|Sunflower seeds|Roasted chickpeas"],
+    ["Name a food sold on a stick.", "Popsicle|Corn dog|Lollipop|Kebab|Cake pop|Frozen banana|Grilled pineapple|Candied apple"],
+    ["Name a food that crumbles when you bite it.", "Cookie|Cracker|Chips|Toast|Biscuit|Scone|Shortbread|Streusel muffin"],
+    ["Name something you could stir into oatmeal.", "Sugar|Cinnamon|Milk|Banana|Raisins|Peanut butter|Chopped dates|Pumpkin purée"],
+    ["Name a food you could scoop with a spoon.", "Ice cream|Soup|Yogurt|Pudding|Mashed potatoes|Hummus|Guacamole|Polenta"],
+    ["Name something you might spread on a cracker.", "Cheese|Peanut butter|Jam|Butter|Hummus|Cream cheese|Tapenade|Fig spread"],
+    ["Name something you might put in an omelet.", "Cheese|Ham|Onion|Peppers|Mushrooms|Spinach|Feta|Sun-dried tomato"],
+    ["Name something you might add to lemonade.", "Ice|Lemon|Sugar|Mint|Strawberries|Blueberries|Ginger|Basil"],
+    ["Name a drink often served in a clear glass.", "Water|Soda|Iced tea|Lemonade|Milkshake|Juice|Sparkling water|Cold brew"],
+    ["Name a food that usually comes in slices.", "Bread|Pizza|Cheese|Ham|Cake|Pie|Watermelon|Smoked salmon"],
+    ["Name something you might keep in a lunchbox beside the food.", "Ice pack|Napkin|Fork|Spoon|Water bottle|A note|Hand wipe|Reusable straw"],
+    ["Name a food that gets softer when cooked.", "Potato|Carrot|Pasta|Rice|Onion|Apple|Cabbage|Dried lentils"],
+    ["Name something that can stain your fingers.", "Ink|Paint|Berries|Food coloring|Beets|Turmeric|Hair dye|Walnut husks"],
+    ["Name something that can smell good before you see it.", "Coffee|Pizza|Bread|Perfume|Flowers|Cookies|Popcorn|Orange peel"],
+    ["Name something you usually unwrap before sharing it.", "Candy|Chocolate|Gum|Chips|Crackers|Cookies|Gifts|A box of trading cards"],
+    ["Name a small thing you might drop in a parking lot.", "Keys|Coins|Phone|Receipt|Pen|Earbud|Hair clip|Parking stub"],
+    ["Name something that can fit inside a shoe.", "Foot|Sock|Insole|Paper|Deodorizer|Key|Coin|A lace charm"],
+    ["Name something you might put beside your bed.", "Lamp|Phone|Glasses|Alarm clock|Book|Water|Slippers|An eye mask"],
+    ["Name something you could clip onto a belt.", "Keys|Phone|Pouch|Flashlight|Tape measure|Radio|Water bottle clip|Retractable badge reel"],
+    ["Name something people store in a stack.", "Plates|Books|Paper|Boxes|Towels|Cups|Trays|Paint samples"],
+    ["Name something people hang to dry.", "Clothes|Towel|Swimsuit|Jacket|Rug|Paintbrush|Herbs|A wetsuit"],
+    ["Name something a bird could carry in its beak.", "Worm|Twig|Seed|Grass|Leaf|Feather|Berry|Short piece of yarn"],
+    ["Name something people scatter on the ground.", "Seeds|Gravel|Salt|Mulch|Confetti|Birdseed|Flower petals|Wood chips"],
+    ["Name something a kid might name after a character.", "Pet|Toy|Stuffed animal|Doll|Robot|Bike|Plant|A game avatar"],
+    ["Name something you might buy from a vending machine.", "Soda|Water|Chips|Candy|Gum|Coffee|Hand wipes|Sticker pack"],
+    ["Name something you might decorate with glitter.", "Card|Poster|Ornament|Shoes|Nails|Costume|Picture frame|Phone case"],
+    ["Name something that sometimes has a buckle.", "Belt|Backpack|Sandal|Helmet|Watch|Bracelet|Dog collar|Life jacket"],
+    ["Name something people often hold in both hands.", "Ball|Book|Box|Tray|Bag|Game controller|Bowling ball|Shopping basket"],
+    ["Name something that might be stored in a garage during winter.", "Bike|Lawn mower|Hose|Grill|Patio chairs|Scooter|Kayak|Window air conditioner"],
+    ["Name something you check before boarding a plane.", "Boarding pass|Gate|Time|Passport|Seat number|Carry-on|Battery level|Departure board"],
+    ["Name something people borrow for a camping trip.", "Tent|Sleeping bag|Cooler|Flashlight|Lantern|Camp stove|Folding chairs|Portable water filter"],
+    ["Name something a hotel guest might ask for.", "Towel|Blanket|Pillow|Room key|Wi-Fi password|Soap|Late checkout|Phone charger"],
+    ["Name something you might bring to a long outdoor game.", "Water bottle|Snacks|Hat|Sunscreen|Chair|Cooler|Seat cushion|Hand warmer"],
+    ["Name something a person might hang on the fridge.", "Photo|Drawing|Calendar|Shopping list|Magnet|Report card|Recipe|Concert ticket"],
+    ["Name something you might find by a front door on a rainy day.", "Umbrella|Mat|Boots|Raincoat|Towel|Puddle|Wet leaves|Drip tray"],
+    ["Name something that could blow into an open car window.", "Leaves|Dust|Rain|Snow|Paper|Pollen|Petals|A loose napkin"],
+    ["Name something commonly wrapped as a gift.", "Toy|Book|Clothes|Chocolate|Jewelry|Perfume|Board game|Picture frame"],
+    ["Name something you might watch spin.", "Fan|Wheel|Top|Washer|Ball|Record|Carousel|Pinwheel"],
+    ["Name something that sometimes has a zipper.", "Jacket|Pants|Bag|Suitcase|Backpack|Tent|Pillow cover|Pencil pouch"],
+    ["Name something that can be stuffed with fabric.", "Pillow|Stuffed animal|Cushion|Doll|Beanbag|Dog bed|Door draft blocker|Pin cushion"],
+    ["Name something you might find near a checkout register.", "Candy|Gum|Receipt|Bags|Card reader|Price scanner|Gift card|Roll of stickers"],
+    ["Name something you might keep in a bathroom medicine cabinet.", "Medicine|Toothpaste|Bandages|Floss|Razor|Tweezers|Thermometer|Nail clippers"],
+    ["Name something you might use to cover your eyes.", "Hands|Blindfold|Sunglasses|Eye mask|Towel|Hat|Pillow|A hood"],
+    ["Name something you could carry by a strap.", "Backpack|Purse|Camera|Duffel bag|Guitar|Water bottle|Binoculars|Roller skate bag"],
+    ["Name something people might give away at a parade.", "Candy|Beads|Stickers|Flags|T-shirts|Bracelets|Coupons|Mini foam footballs"],
+    ["Name something you might find on a playground after everyone leaves.", "Swing|Slide|Sand|Lost shoe|Water bottle|Chalk drawing|Jump rope|Hair tie"],
+    ["Name something you might find at a car wash.", "Soap|Water|Hose|Vacuum|Towel|Brush|Mat clip|Air freshener"],
+    ["Name something you might pull out of a backpack during class.", "Notebook|Pencil|Book|Folder|Calculator|Water bottle|Highlighter|Index cards"],
+    ["Name something you might put on top of a birthday cake.", "Candles|Frosting|Sprinkles|Chocolate|Fruit|Lettering|Mini figurines|Edible flowers"],
+    ["Name something you might see next to a public bike rack.", "Bicycle|Lock|Helmet|Scooter|Sign|Bench|Air pump|Repair stand"],
+  ],
+  medium:[
+    ["Name something that keeps a stack of papers together.", "Staple|Paper clip|Binder clip|Rubber band|Folder|Clipboard|String|Brass fastener"],
+    ["Name something that could loosen a knotted shoelace.", "Fingers|Pen|Tweezers|Needle|Toothpick|Pliers|Bobby pin|Blunt knitting needle"],
+    ["Name something you might use to scrape mud off a shoe.", "Stick|Brush|Scraper|Water|Old toothbrush|Paper towel|Plastic card|Shoe scraper grate"],
+    ["Name something that could help you find a missing screw on the floor.", "Magnet|Flashlight|Broom|Phone flashlight|Vacuum with mesh|Headlamp|Magnetic pickup tool|Low-angle lamp"],
+    ["Name something that can keep loose coins from rattling.", "Wallet|Pouch|Sock|Cloth|Tissue|Rubber band|Small envelope|Felt-lined tray"],
+    ["Name something that can keep a jar from sliding in a bag.", "Towel|Cloth|Bubble wrap|Cardboard|Newspaper|Sock|Rubber liner|Foam sleeve"],
+    ["Name something people use to carry hot food without spilling it.", "Container|Tray|Bag|Bowl with lid|Thermos|Insulated carrier|Locking casserole dish|Stackable lunch tin"],
+    ["Name something you might use to protect a table from a craft project.", "Newspaper|Cardboard|Tarp|Tablecloth|Plastic sheet|Old towel|Cutting mat|Old shower curtain"],
+    ["Name something you can use to pull crumbs out of a narrow gap.", "Vacuum|Brush|Toothpick|Tweezers|Cotton swab|Compressed air|Sticky note|Keyboard cleaning gel"],
+    ["Name something people might reuse as gift wrapping.", "Newspaper|Paper bag|Cloth|Leftover wrapping paper|Tissue paper|Magazine pages|Old map/Old road map/Road map/Roadmap/Map|Fabric scrap", {"Old map":"rare"}],
+    ["Name something people use to sort pieces of a jigsaw puzzle.", "Tray|Bowl|Table|Box lid|Plastic container|Cardboard|Silicone mat|Stackable sorting trays"],
+    ["Name something you could use to hold small parts during a repair.", "Bowl|Tray|Jar|Cup|Box|Magnet|Ice-cube tray|Magnetic screw dish"],
+    ["Name something that could make a room smell better without a spray.", "Open window|Candle|Potpourri|Incense|Flowers|Baking soda|Coffee grounds|Cedar blocks"],
+    ["Name something you could clip to a bag to make it easier to see at night.", "Flashlight|Reflector|Keychain light|Glow stick|Bike light|LED tag|Reflective ribbon|Running safety clip"],
+    ["Name something people use to block a draft under a door.", "Towel|Blanket|Draft stopper|Rug|Door sweep|Foam strip|Pool noodle|A long stuffed sock"],
+    ["Name something you can do to avoid slipping on a wet floor.", "Walk slowly|Wear grippy shoes|Dry the floor|Use a mat|Hold a railing|Put up a sign|Avoid the wet area|Wear non-slip shoe covers"],
+    ["Name something you could use to cover a sharp corner on a table.", "Foam|Rubber|Towel|Tape|Cushion|Corner guard|Pool noodle|Folded cardboard"],
+    ["Name something you might plug in only when you use it.", "Toaster|Hair dryer|Vacuum|Iron|Blender|Sewing machine|Soldering iron|Hand mixer"],
+    ["Name something that makes a bag easier to carry on a bike.", "Rack|Basket|Backpack straps|Bungee cord|Pannier|Saddlebag|Handlebar mount|Cargo net"],
+    ["Name something people use to turn food over while it cooks.", "Spatula|Tongs|Fork|Spoon|Chopsticks|Turner|Grill basket|Fish slice"],
+    ["Name something people put between stacked pans to avoid scratches.", "Towel|Paper|Cloth|Cardboard|Felt|Foam|Silicone mat|Cut-to-size shelf liner"],
+    ["Name something that could help keep a backpack upright.", "Chair|Wall|Hook|Box|Books|Corner|Cubby|Basket"],
+    ["Name something you could use to mark the right depth on a drill bit.", "Tape|Marker|Paint|Depth stop|Rubber band|Zip tie|Shaft collar|A narrow strip of colored vinyl"],
+    ["Name something people use to keep a hose from kinking.", "Reel|Guide|Coil|Spring guard|Swivel connector|Hose hanger|Corner protector|Anti-kink sleeve"],
+    ["Name something that helps vegetables stay fresh in a fridge.", "Drawer|Bag|Container|Paper towel|Cool temperature|Produce keeper|Vented box|Reusable mesh bag"],
+    ["Name something a photographer uses to hold a camera steady.", "Tripod|Monopod|Table|Wall|Beanbag|Gimbal|Clamp mount|Shoulder rig"],
+    ["Name something that people often tighten by hand.", "Lid|Screw|Nut|Cap|Strap|Faucet handle|Tripod knob|Thumbscrew"],
+    ["Name something designed to let air through while trapping larger items.", "Screen|Net|Mesh|Sieve|Filter|Colander|Window screen|Vacuum intake screen"],
+    ["Name something you can use to mark a page without writing on it.", "Bookmark|Sticky note|Receipt|Ribbon|Paper clip|Index tab|Photo|Magnetic page marker"],
+    ["Name something people might use to hide a cable.", "Tape|Cord cover|Rug|Desk|Baseboard|Cable sleeve|Wall channel|Under-desk tray"],
+    ["Name something a shop might use to make prices easier to change.", "Sticker|Price gun|Marker|Chalkboard|Tag|Sign holder|Digital shelf label|Magnetic price strip"],
+    ["Name something people use to keep track of borrowed items.", "List|Notebook|Spreadsheet|Receipt|Barcode|Tag|Sign-out sheet|Library loan card"],
+    ["Name something you might check to see whether a battery is low.", "Battery icon|Indicator light|Voltage|Device display|Multimeter|Tester|Warning beep|A battery test strip"],
+    ["Name something that makes a tool easier to find in a drawer.", "Label|Color|Divider|Tray|Organizer|Magnet|Bright tape|Foam tool outline"],
+    ["Name something you can do to keep glasses from fogging up.", "Wipe them|Warm them|Wash them|Improve airflow|Use anti-fog spray|Adjust mask fit|Use anti-fog cloth|Use a nose bridge strip"],
+    ["Name something you might use to keep a dog out of a garden bed.", "Fence|Gate|Net|Raised planter|Chicken wire|Plant border|Garden edging|Motion-activated sprinkler"],
+    ["Name something you could put on a chair leg to stop it scratching the floor.", "Felt|Rubber|Cork|Pad|Sock|Tape|Silicone cap|Furniture glide"],
+    ["Name something a bike rider might use to keep sweat out of their eyes.", "Headband|Cap|Bandana|Towel|Visor|Helmet pad|Sweatband|Doo-rag"],
+    ["Name something a cashier might need to open a package.", "Scissors|Box cutter|Knife|Keys|Tape cutter|Letter opener|Retractable blade|Safety carton opener"],
+    ["Name something you could use to keep drinks cold during a picnic.", "Ice|Cooler|Ice pack|Insulated bag|Frozen bottle|Thermos|Chilled sleeve|A bucket of ice"],
+    ["Name something that might stop a door from slamming.", "Doorstop|Hand|Wedge|Towel|Door closer|Felt pad|Rubber bumper|Soft-close hinge"],
+    ["Name something you can use to mark an item as yours.", "Name tag|Marker|Sticker|Tape|Paint|Ribbon|Engraving|Iron-on label"],
+    ["Name something that can help keep rain out of a backpack.", "Rain cover|Plastic bag|Poncho|Umbrella|Waterproof liner|Dry sack|Seam tape|Rain flap"],
+    ["Name something people use to keep a car windshield clear in cold weather.", "Defroster|Scraper|Brush|Cover|Heater|De-icer|Windshield cover|Heated wiper"],
+    ["Name something that makes a drawer easier to open.", "Handle|Knob|Pull|Grip|Cutout|Lubricant|Rollers|Push-to-open catch"],
+    ["Name something you could put under a hot pot to protect a table.", "Trivet|Potholder|Tile|Board|Metal rack|Silicone mat|Folded dry cloth|Cork pad"],
+    ["Name something you might notice if a freezer was left open.", "Melting ice|Frost|Ice cream softening|Warning beep|Wet floor|Warm thermometer reading|Condensation|A loose door seal"],
+    ["Name something people sometimes attach to a camera to change a picture.", "Lens|Filter|Flash|Diffuser|Lens hood|Reflector|Polarizer|Close-up attachment"],
+    ["Name something you could use to mark parts without leaving permanent marks.", "Chalk|Tape|Sticky note|String|Tag|Dry-erase marker/Dry erase pen/Whiteboard marker|Grease pencil|Removable paint marker", {"Dry-erase marker":"plankton"}],
+    ["Name something that could keep a water bottle upright in a car.", "Cup holder|Bag|Box|Towel|Seat pocket|Crate|Floor organizer|Non-slip mat"],
+  ],
+  challenge:[
+    ["Name something you can recognize by the pattern it leaves behind.", "Tire|Shoe|Stamp|Animal paw|Paint roller|Comb|Rake|Cookie press"],
+    ["Name something that tells you which way the wind is blowing without using a screen.", "Flag|Leaves|Smoke|Windsock|Grass|Bubbles|Weather vane|A ribbon tied to a pole"],
+    ["Name something that works better with a rough surface than a smooth one.", "Tire|Brake pad|Shoe sole|Sandpaper|Grip tape|Climbing hold|File|A whetstone"],
+    ["Name something that could reveal a problem before a machine actually stops.", "Noise|Vibration|Warning light|Smell|Heat|Leak|Slow startup|Pressure drop"],
+    ["Name something you can use to check whether a surface is flat.", "Ruler|Level|Straightedge|String|Rolling ball|Square|Feeler gauge|Optical flat"],
+    ["Name something that helps a moving wheel stay centered.", "Axle|Bearing|Hub|Spacer|Washer|Frame|Guide roller|Conical bushing"],
+    ["Name something people protect from fingerprints.", "Glass|Screen|Mirror|Photo|Lens|Polished metal|Evidence sample|Optical filter"],
+    ["Name something that should be replaced if it has a small crack.", "Helmet|Glass|Cup|Windshield|Tire|Hose|Electrical plug|Protective face shield"],
+    ["Name something that helps two parts slide without scraping each other.", "Oil|Grease|Roller|Bearing|Wax|Plastic slider|Felt pad|PTFE strip"],
+    ["Name something designed with a gap so a moving part can expand or shift.", "Bridge|Rail|Door|Deck|Window|Fence|Pipe joint|Expansion bearing"],
+    ["Name something where the direction of a thread or twist matters.", "Screw|Bolt|Bottle cap|Jar lid|Bike pedal|Pipe fitting|Light bulb|Turnbuckle"],
+    ["Name something that gets louder if a part works loose.", "Fan|Car|Bicycle|Washer|Chair|Dryer|Lawn mower|Exhaust heat shield"],
+    ["Name something that can tell you which direction something moved.", "Arrow|Tracks|Video|Footprints|Tire marks|Scuff marks|A wet trail|A one-way ratchet mark"],
+    ["Name something designed to bend when it takes a hit.", "Bumper|Spring|Helmet liner|Ski|Fishing rod|Rubber guard|Flexible bollard|Crushable corner protector"],
+    ["Name something that helps you line up holes in two separate pieces.", "Pin|Screw|Drill bit|Marker|Template|Clamp|Alignment punch|Tapered locating pin"],
+    ["Name something people use to reduce glare on a smooth surface.", "Shade|Curtain|Coating|Polarized glasses|Visor|Matte film|Camera polarizer|Anti-reflective spray"],
+    ["Name something that looks different underwater than it does in air.", "Coin|Hand|Stick|Rock|Light|Fabric|Hair|A reflection"],
+    ["Name something designed to change shape when it gets wet.", "Sponge|Towel|Paper|Wood|Clay|Water bead|Compressed sponge|Expanding gasket"],
+    ["Name something that can swell when it gets hot.", "Balloon|Bread|Tire|Metal|Wood|Rice|Microwave popcorn bag|Sealed air pillow"],
+    ["Name something whose weight can tell you how much is left inside.", "Fuel tank|Water bottle|Soap dispenser|Propane cylinder|Paint can|Flour bag|CO2 cartridge|A fire extinguisher"],
+    ["Name something you can inspect by shining a light behind it.", "Paper|Fabric|Film|Glass|Leaf|Egg|Photographic slide|A clear plastic seam"],
+    ["Name something that is often stored rolled so it does not crease.", "Poster|Mat|Carpet|Paper|Fabric|Canvas|Film|Architectural drawing"],
+    ["Name something people use to check whether a light is reaching the right spot.", "Eye|Phone camera|Paper|Mirror|Light meter|Target|Photodiode|Reflective alignment card"],
+    ["Name something a repairer can use to pick up something too small for fingers.", "Tweezers|Tongs|Pliers|Magnet|Vacuum pen|Tacky stick|Forceps|Spring-loaded parts gripper"],
+    ["Name something that is easier to open if you break its seal first.", "Jar|Bottle|Can|Paint tin|Food pouch|Vacuum bag|Plastic tray|Valve-sealed container"],
+    ["Name something that could soften the impact of a door closing.", "Rubber|Felt|Foam|Spring|Damper|Bumper|Soft-close hinge|Hydraulic door closer"],
+    ["Name something used to test whether a part will move freely.", "Finger|Mallet|Handle|Hand crank|Test rig|Wrench|Feeler gauge|A low-speed motor drive"],
+    ["Name something that can help you tell if a wall is hollow behind the surface.", "Knock|Stud finder|Magnet|Small drill hole|Inspection camera|Thermal image|Sound probe|Borescope"],
+    ["Name something that works partly because it traps air inside.", "Life jacket|Insulation|Air mattress|Pool float|Bubble wrap|Tire|Double-pane window|Down jacket"],
+    ["Name something you might stand on to reach a high shelf.", "Step stool|Ladder|Chair|Bench|Platform|Stair|Sturdy crate|Folding step"],
+    ["Name something that lets a part move in one direction but holds it in the other.", "Ratchet|Check valve|Zip tie|Clutch|Cam buckle|Click pen|Freewheel|One-way bearing"],
+    ["Name something that can make noise when you bend it.", "Paper|Plastic|Cardboard|Wood|Tin foil|Leather|Thin sheet metal|Frozen twig"],
+    ["Name something people use to decide on a paint color.", "Paint card|Sample pot|Swatch|Photo|Color chart|Painted test patch|Room mockup|Color wheel"],
+    ["Name something that helps a container pour neatly.", "Spout|Funnel|Lip|Handle|Nozzle|Lid|Pour-over attachment|Flow restrictor"],
+    ["Name something that helps a line stay straight while you work.", "Ruler|String|Level|Chalk line|Tape|Guide|Clamped straightedge|Laser guide"],
+    ["Name something you can use to check which way a slight slope goes.", "Water|Marble|Level/Bubble level/Spirit level|Ball|Phone level app|Rolling can|Plumb line|Digital inclinometer"],
+    ["Name something designed to bend out of the way and spring back.", "Spring|Rubber band|Doorstop|Rubber flap|Wiper blade|Flexible bollard|Brush bristle|Plastic living hinge"],
+    ["Name something that makes it easier to remove a stuck screw.", "Screwdriver|Pliers|Penetrating oil|Impact driver|Rubber band|Heat|Extractor bit|Left-handed drill bit"],
+    ["Name something that can be identified by the sound it makes when tapped.", "Glass|Wood|Metal|Ceramic|Drum|Tile|Watermelon|Hollow pipe", {Watermelon:"schooler"}],
+    ["Name something designed to stay level while you move it.", "Tray|Gimbal|Camera stabilizer|Drink holder|Leveling platform|Serving trolley|Stabilized mount|Self-leveling crane basket"],
+    ["Name something a builder would check twice before cutting.", "Length|Width|Angle|Depth|Marking line|Blade position|Grain direction|Kerf allowance"],
+    ["Name something that prevents a cable from wearing out where it bends.", "Sleeve|Guide|Boot|Spring|Wrap|Clamp|Strain relief|Fabric loom"],
+    ["Name something that helps an object become visible against a dark background.", "Light|Reflector|Bright paint|Glow sticker|Reflective tape|White clothing|Backlighting|Fluorescent thread"],
+    ["Name something that can detect movement without being touched.", "Camera|Motion detector|Radar|Sensor|Infrared sensor|Light beam|Thermal camera|Lidar"],
+    ["Name something that can break if it heats up or cools down too fast.", "Glass|Mug|Ceramic plate|Mirror|Tile|Cast iron pan|Porcelain sink|Glass baking dish"],
+    ["Name something that helps a grip stay firm in the rain.", "Rubber|Grip tape|Gloves|Texture|Grooves|Silicone sleeve|Knurling|Textured cork"],
+    ["Name something you can use to check whether an object is centered in a frame.", "Ruler|Tape measure|String|Level|Center marks|Template|Calipers|Center-finding square"],
+    ["Name something people use to see tiny features on a surface.", "Magnifying glass|Microscope|Phone zoom|Macro lens|Hand lens|Inspection camera|Jeweler’s loupe|Digital microscope"],
+    ["Name something that could prevent a loose object from vibrating against metal.", "Rubber|Foam|Cloth|Tape|Gasket|Padding|Silicone bumper|Felt-backed spacer"],
+    ["Name something that could hold a round object still while you work on it.", "Vise|Clamp|Hand|Rubber mat|Tray|Chocks|Pipe clamp|V-block"],
+  ],
+};
+
+const soloBank = [...questionBank,...datedBank,...Object.entries(EXTRA_SOLO_PROMPTS).flatMap(([difficulty,prompts]) =>
+  prompts.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
+)];
+
+function datedQuestions(day, difficulty) {
+  const questions = datedBank.filter(question => question.difficulty === difficulty);
+  return rotateBank(questions,day,4);
+}
+
+function rotateBank(questions, day, count, offset = 0) {
+  const start = ((day.number * count + offset) % questions.length + questions.length) % questions.length;
+  return Array.from({length:count}, (_,i) => questions[(start+i) % questions.length]);
+}
+
+function dailyQuestions(day) {
+  const handcrafted = ['easy','medium','challenge'].map((difficulty, index) =>
+    rotateBank(soloBank.filter(q => q.difficulty === difficulty && !datedBank.includes(q)), day, 2, index * 11));
+  const generated = ['easy','medium','challenge'].map((difficulty,index) => datedQuestions(day,difficulty)[(Math.floor(day.number / 4)+index) % 4]);
+  const warmup = [handcrafted[0][0], handcrafted[0][1]];
+  const middle = handcrafted[1];
+  const deep = handcrafted[2];
+  const sections = [warmup,middle,deep];
+  const extra = day.number % 3;
+  sections.forEach((section,index) => section.splice(1,index === extra ? 0 : 1,generated[index]));
+  return sections.flat();
+}
+
+const deckStoragePrefix = 'deep-dive-unlimited-v5:';
+let deckState;
+const DEPTH_PATTERNS = [
+  ['easy','easy','medium','easy','challenge'],
+  ['medium','easy','medium','challenge','medium'],
+  ['challenge','medium','challenge','medium','challenge']
+];
+
+function makeUnlimitedDeck(day) {
+  const dailyPrompts = new Set(dailyQuestions(day).map(q => q.prompt));
+  return shuffle(soloBank.filter(q => !dailyPrompts.has(q.prompt)));
+}
+
+function drawUnlimitedQuestion(current) {
+  const {day, deck, total, index} = current;
+  const storageKey = deckStoragePrefix + day.key;
+  let used = deckState?.day === day.key ? deckState.used : [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.day === day.key && Array.isArray(saved.used)) used = saved.used;
+  } catch {
+    // Continue with the in-memory deck.
+  }
+  const seenToday = new Set(used);
+  const available = deck.filter(q => !seenToday.has(q.prompt));
+  const fresh = available.filter(q => !current.previousPrompts.has(q.prompt));
+  const pool = fresh.length ? fresh : available;
+  if (!pool.length) return null;
+
+  const depthBand = total < 120 ? 0 : total < 300 ? 1 : 2;
+  const pattern = DEPTH_PATTERNS[depthBand];
+  const preferred = pattern[index % pattern.length];
+  // A new run starts anywhere in the shuffled pool. Later rounds still ramp up.
+  const selection = (index ? pool.find(q => q.difficulty === preferred) : null) || pool[0];
+  used = [...used,selection.prompt];
+  deckState = {day:day.key,used};
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(deckState));
+  } catch {
+    // Continue with the in-memory deck.
+  }
+  return selection;
+}
+function normalizeGuess(text) {
+  const guess = normalize(text);
+  return run.mode === 'classic' ? guess : unlimitedWords(guess);
+}
+
+let pack=clone(DEMO),draft=null,selected=0,screen='home',dirty=false,sound=true,ctx=null,run=null,timer=null,visualDepth=0,targetDepth=0,visualSurface=0,toastTimer=null,readTimer=null,descentPulse=0;
+function normalize(s){return s.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')}
+function migrate(p){if(!p||p.format!=='deep-dive'||![1,2].includes(p.version))throw Error('This is not a supported Deep Dive pack.');p=clone(p);if(p.version===1){p.categories=clone(DEFAULT_CATEGORIES);if(!Array.isArray(p.questions))throw Error('Questions must be a list.');for(const q of p.questions){if(!Array.isArray(q.answers))throw Error('Answers must be a list.');for(const a of q.answers){if(!Number.isInteger(a.points)||a.points<0||a.points>100)throw Error('Invalid points in the older pack.');let cat=p.categories.find(c=>c.points===a.points);if(!cat){cat={id:'legacy-'+a.points,name:a.points+' points',points:a.points,color:'#9bacc5'};p.categories.push(cat)}a.category=cat.id;delete a.points}}p.version=2}return p}
+function validate(input){const p=migrate(input);if(typeof p.title!=='string'||!p.title.trim()||p.title.length>120)throw Error('Add a title (up to 120 characters).');if(typeof p.description!=='string'||p.description.length>2000)throw Error('Keep the description under 2,000 characters.');if(!Number.isInteger(p.seconds)||p.seconds<5||p.seconds>180)throw Error('Set a whole-number time limit from 5 to 180 seconds.');if(!Array.isArray(p.categories)||p.categories.length<1||p.categories.length>50)throw Error('Include 1–50 scoring categories.');let ids=new Set(),names=new Set();const categories=p.categories.map(c=>{if(typeof c.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(c.id)||ids.has(c.id))throw Error('Category IDs must be unique.');if(typeof c.name!=='string'||!c.name.trim()||c.name.length>60||names.has(normalize(c.name)))throw Error('Give each category a unique name, up to 60 characters.');if(!Number.isInteger(c.points)||c.points<0||c.points>10000)throw Error('Category points must be whole numbers from 0 to 10,000.');ids.add(c.id);names.add(normalize(c.name));return{id:c.id,name:c.name.trim(),points:c.points,color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8dc8e5'}});if(!Array.isArray(p.questions)||p.questions.length<1||p.questions.length>100)throw Error('Include 1–100 questions.');return {format:'deep-dive',version:2,title:p.title.trim(),description:p.description,seconds:p.seconds,categories,questions:p.questions.map((q,i)=>{if(typeof q.prompt!=='string'||!q.prompt.trim()||q.prompt.length>500)throw Error(`Question ${i+1}: add a prompt under 500 characters.`);if(!Array.isArray(q.answers)||q.answers.length<1||q.answers.length>1000)throw Error(`Question ${i+1}: include 1–1,000 answers.`);const seen=new Set();return{prompt:q.prompt.trim(),answers:q.answers.map(a=>{if(typeof a.text!=='string'||!a.text.trim()||a.text.length>150)throw Error(`Question ${i+1}: each answer needs a name under 150 characters.`);if(!ids.has(a.category))throw Error(`Question ${i+1}: choose a category for every answer.`);if(!Array.isArray(a.aliases)||a.aliases.length>30||a.aliases.some(s=>typeof s!=='string'||!s.trim()||s.length>150))throw Error(`Question ${i+1}: invalid alternate spellings.`);for(const s of new Set([a.text,...a.aliases].map(normalize))){if(seen.has(s))throw Error(`Question ${i+1}: “${s}” belongs to more than one answer.`);seen.add(s)}return{text:a.text.trim(),category:a.category,aliases:a.aliases.map(s=>s.trim())}})}})}}
+try{const embedded=JSON.parse($('#embedded-pack').textContent);if(embedded)pack=validate(embedded)}catch(e){console.warn(e);setTimeout(()=>toast('Embedded game could not load: '+e.message),100)}
+const originalHTML='<!doctype html>\n'+document.documentElement.outerHTML;
+const category=(id,p=pack)=>p.categories.find(c=>c.id===id),pointsOf=(a,p=pack)=>category(a.category,p).points;
+function toast(s){clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,4500)}
+function tone(freq=440,dur=.16,delay=0,type='sine',vol=.065,end=freq){if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur)}catch{}}
+function splash(){if(!sound)return;tone(320,.55,0,'sine',.04,65);tone(620,.4,.08,'triangle',.015,110);try{if(!ctx)return;const n=ctx.createBuffer(1,ctx.sampleRate*.35,ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.18;const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=n;filter.type='lowpass';filter.frequency.value=700;g.gain.setValueAtTime(.45,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);src.connect(filter);filter.connect(g);g.connect(ctx.destination);src.start()}catch{}}
+function chime(points){const max=Math.max(1,...run.game.categories.map(c=>c.points));[220,330,440,points/max>.8?880:550].forEach((f,i)=>tone(f,.4,i*.1,'triangle',.04))}
+function stop(){clearInterval(timer);clearInterval(readTimer);timer=null;readTimer=null}
+function setScreen(s){screen=s;document.body.dataset.screen=s}
+function dialog(html){$('#modalBody').innerHTML=html;$('#modal').showModal()}
+function closeDialog(){$('#modal').close()}
+function home() {
+  stop();
+  if (run && run.phase !== 'done') run.phase = 'abandoned';
+  setScreen('home');
+  targetDepth = 0;
+  const day = diveDay();
+  const date = new Intl.DateTimeFormat('en-US', {
+    timeZone:'America/Chicago', month:'short', day:'numeric'
+  }).format(new Date(day.key + 'T18:00:00Z'));
+  const best = dailyBest(day);
+  app.innerHTML = `<section class="home">
+    <div class="masthead"><h1>DEEP DIVE</h1><div class="desc">Find a fitting answer that few others would think of.</div></div>
+    <div>
+      <button class="primary begin" id="daily">DAILY DIVE <span aria-hidden="true">↓</span></button>
+      <p class="mode-detail">${esc(date)} · 7 questions${best ? ' · Best '+best+' pts' : ''}</p>
+      <div class="launch-tools secondary-modes">
+        <button id="start">PLAY UNLIMITED</button>
+        <button id="practice">PRACTICE</button>
+      </div>
+      <details class="workshop-menu"><summary>Custom games</summary>
+        <div class="launch-tools"><button id="classic">PLAY CUSTOM</button><button id="edit">EDIT GAME</button><button id="import">IMPORT PACK ↑</button><button id="share">EXPORT / SHARE ↗</button></div>
+        <div class="row small-tools"><button id="new">＋ New game</button><button id="restore">Restore draft</button></div>
+      </details>
+      <button class="quiet" id="help">How to play</button>
+    </div></section>`;
+  $('#start').onclick=()=>start('unlimited');
+  $('#daily').onclick=()=>start('daily');
+  $('#practice').onclick=()=>start('practice');
+  $('#classic').onclick=()=>start();
+  $('#edit').onclick=()=>editor(false);
+  $('#new').onclick=()=>editor(true);
+  $('#import').onclick=()=>$('#fileInput').click();
+  $('#share').onclick=share;
+  $('#restore').onclick=restoreDraft;
+  $('#help').onclick=help;
+}
+
+function help() {
+  dialog(`<h2>HOW TO DIVE</h2>
+    <p>Think of a fitting answer before time runs out. Obvious answers score less. Each point takes you 10 metres deeper.</p>
+    <p><b>Unlimited</b> starts with three air tanks. Skipping or running out of time without an accepted answer costs one. Invalid guesses can be retried while there’s time. After a rejected guess you can use one Freebie per run for 10 points.</p>
+    <p><b>Practice</b> lets you keep going after any number of skips or timeouts. Each round shows a few possible answers so you can see what scores well.</p>
+    <p><b>Daily Dive</b> gives everyone the same seven prompts. Daily Dive resets at midnight Central. Unlimited reshuffles on each run and tracks questions you’ve seen in this browser.</p>
+    <p><b>Custom games</b> lets you play, edit or export a standalone question pack.</p>
+    <p><small>Rarity is estimated. When online, the game can check guesses outside its answer bank with AI.</small></p>
+    <button id="helpDone" class="primary">GOT IT</button>`);
+  $('#helpDone').onclick=closeDialog;
+}
+function restoreDraft(){try{let s=localStorage.getItem('deep-dive-draft-v2')||localStorage.getItem('deep-dive-draft');if(!s)return toast('No saved draft in this browser.');draft=migrate(JSON.parse(s));if(!Array.isArray(draft.questions)||!draft.questions.length||!Array.isArray(draft.categories)||!draft.categories.length)throw Error();selected=0;dirty=false;setScreen('editor');renderEditor();toast('Draft restored.')}catch{toast('Could not restore this draft. Import a saved pack instead.')}}
+function saveDraft(){dirty=true;try{localStorage.setItem('deep-dive-draft-v2',JSON.stringify(draft));$('#saveState').textContent='Draft saved in this browser. Export a copy to keep it.'}catch{$('#saveState').textContent='Browser saving unavailable — export to keep your work.'}}
+function blankAnswer(){return{text:'',category:draft.categories.find(c=>c.id==='schooler')?.id||draft.categories[0].id,aliases:[]}}
+function editor(fresh){stop();setScreen('editor');draft=fresh?{format:'deep-dive',version:2,title:'My custom dive',description:'How well do you know our world?',seconds:25,categories:clone(DEFAULT_CATEGORIES),questions:[]}:clone(pack);if(fresh)draft.questions.push({prompt:'',answers:[blankAnswer()]});selected=0;dirty=false;targetDepth=1800;renderEditor()}
+function options(id){return draft.categories.map(c=>`<option value="${esc(c.id)}" ${id===c.id?'selected':''}>${esc(c.name||'Unnamed category')} · ${Number.isFinite(c.points)?c.points:'?'} pts</option>`).join('')}
+function renderEditor(){const q=draft.questions[selected];app.innerHTML=`<section class="editor"><div class="row spread"><div><div class="eyebrow">THE EXPEDITION WORKSHOP</div><h2>Make it your ocean.</h2></div><div class="row"><button class="primary" id="saveGame">Save & play</button><button id="exportDraft">Export / share</button></div></div><div class="status-note" id="saveState">Your prompts. Your answers. Your rules.</div><details class="category-manager" id="categoryManager"><summary>Scoring categories <small>· ${draft.categories.length} tiers · rename, rescore, or add your own</small></summary><p class="help">Each answer belongs to one category. Changing its points updates every answer in that category. Default scores match Krillion; 1 point = 10 metres.</p><div class="category-row answer-head"><span>Color</span><span>Category name</span><span>Points</span><span></span></div><div id="categoryRows"></div><button id="addCategory">＋ Add category</button></details><div class="editor-grid"><aside class="panel"><h3>Game details</h3><label for="title">Title</label><input id="title" maxlength="120" value="${esc(draft.title)}"><label for="desc">Description</label><textarea id="desc" rows="3" maxlength="2000">${esc(draft.description)}</textarea><label for="seconds">Seconds per question</label><input id="seconds" type="number" min="5" max="180" value="${draft.seconds}"><div id="tabs" style="margin-top:24px"></div><button id="addQ">＋ Add question</button></aside><section class="panel"><div class="row spread"><span class="eyebrow">QUESTION ${selected+1} / ${draft.questions.length}</span><div class="row"><button id="up" title="Move question earlier" ${selected===0?'disabled':''}>↑</button><button id="down" title="Move question later" ${selected===draft.questions.length-1?'disabled':''}>↓</button><button id="deleteQ" class="danger">Delete</button></div></div><label for="prompt">What would you like to ask?</label><textarea id="prompt" maxlength="500" rows="2" placeholder="e.g. Name someone in our friend group.">${esc(q.prompt)}</textarea><p class="help">Choose a category for each answer. Separate alternate spellings with <b>|</b>.</p><div class="answer-row answer-head"><span>Accepted answer</span><span>Aliases (optional)</span><span>Scoring category</span><span></span></div><div id="answers"></div><button id="addA">＋ Add answer</button><details style="margin-top:24px"><summary>Bulk add answers</summary><p class="help">One per line: <b>answer ; category name ; alias | alias</b><br>Example: Neptune ; Deep Cut ; Neptun<br>You can also use a point value. If no category uses it, one is created.</p><textarea id="bulk" rows="5" placeholder="Earth ; Plankton ; Terra&#10;Neptune ; Deep Cut"></textarea><button id="bulkAdd" style="margin-top:10px">Add these answers</button></details></section></div></section>`;
+function tabs(){$('#tabs').innerHTML=draft.questions.map((v,i)=>`<button class="question-tab ${i===selected?'active':''}" data-q="${i}">${i+1}. ${esc(v.prompt||'Untitled question')}</button>`).join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.q;renderEditor()})}tabs();
+function refreshSelectors(){$('#answers').querySelectorAll('select').forEach(el=>{const a=q.answers[+el.dataset.i];el.innerHTML=options(a.category)})}
+function categories(){$('#categoryManager summary small').textContent='· '+draft.categories.length+' tiers · rename, rescore, or add your own';$('#categoryRows').innerHTML=draft.categories.map((c,i)=>`<div class="category-row"><input type="color" aria-label="Color for category ${i+1}" value="${esc(c.color)}" data-cat="${i}" data-k="color"><input aria-label="Name for category ${i+1}" value="${esc(c.name)}" maxlength="60" data-cat="${i}" data-k="name"><input aria-label="Points for category ${i+1}" type="number" min="0" max="10000" step="1" value="${Number.isFinite(c.points)?c.points:''}" data-cat="${i}" data-k="points"><button class="danger" data-delete-cat="${i}" title="Remove category ${i+1}">×</button></div>`).join('');$('#categoryRows').querySelectorAll('input').forEach(el=>el.oninput=()=>{draft.categories[+el.dataset.cat][el.dataset.k]=el.dataset.k==='points'?(el.value===''?null:Number(el.value)):el.value;refreshSelectors();saveDraft()});$('#categoryRows').querySelectorAll('button').forEach(el=>el.onclick=()=>{const c=draft.categories[+el.dataset.deleteCat];if(draft.categories.length===1)return toast('Keep at least one category.');const count=draft.questions.reduce((n,q)=>n+q.answers.filter(a=>a.category===c.id).length,0);if(count)return toast(`“${c.name}” is used by ${count} answers. Reassign those answers before deleting it.`);draft.categories.splice(+el.dataset.deleteCat,1);categories();refreshSelectors();saveDraft()})}categories();
+function answers(){$('#answers').innerHTML=q.answers.map((a,i)=>`<div class="answer-row"><input aria-label="Answer ${i+1}" maxlength="150" value="${esc(a.text)}" data-i="${i}" data-k="text"><input aria-label="Aliases for answer ${i+1}" value="${esc(a.aliases.join(' | '))}" data-i="${i}" data-k="aliases"><select aria-label="Category for answer ${i+1}" data-i="${i}" data-k="category">${options(a.category)}</select><button class="danger" title="Remove answer ${i+1}" data-remove="${i}">×</button></div>`).join('');$('#answers').querySelectorAll('input,select').forEach(el=>el.oninput=()=>{q.answers[+el.dataset.i][el.dataset.k]=el.dataset.k==='aliases'?el.value.split('|').map(s=>s.trim()).filter(Boolean):el.value;saveDraft()});$('#answers').querySelectorAll('button').forEach(el=>el.onclick=()=>{q.answers.splice(+el.dataset.remove,1);answers();saveDraft()})}answers();
+$('#addCategory').onclick=()=>{if(draft.categories.length>=50)return toast('Maximum 50 categories.');let n=1;while(draft.categories.some(c=>normalize(c.name)===normalize('Custom '+n)))n++;draft.categories.push({id:'custom-'+Date.now().toString(36)+'-'+n,name:'Custom '+n,points:100,color:'#f4d77b'});categories();refreshSelectors();saveDraft();$('#categoryRows').lastElementChild.querySelector('[data-k=name]').focus()};
+['title','desc','seconds'].forEach(id=>$('#'+id).oninput=e=>{draft[id==='desc'?'description':id]=id==='seconds'?(e.target.value===''?null:Number(e.target.value)):e.target.value;saveDraft()});$('#prompt').oninput=e=>{q.prompt=e.target.value;tabs();saveDraft()};$('#addA').onclick=()=>{if(q.answers.length>=1000)return toast('Maximum 1,000 answers per question.');q.answers.push(blankAnswer());answers();saveDraft();$('#answers').lastElementChild.querySelector('input').focus()};$('#addQ').onclick=()=>{if(draft.questions.length>=100)return toast('Maximum 100 questions.');draft.questions.push({prompt:'',answers:[blankAnswer()]});selected=draft.questions.length-1;renderEditor();saveDraft()};$('#deleteQ').onclick=()=>{if(draft.questions.length===1)return toast('Keep at least one question.');if(!confirm('Delete this question and its answers?'))return;draft.questions.splice(selected,1);selected=Math.min(selected,draft.questions.length-1);renderEditor();saveDraft()};for(const [id,delta] of [['up',-1],['down',1]])$('#'+id).onclick=()=>{let j=selected+delta;[draft.questions[selected],draft.questions[j]]=[draft.questions[j],draft.questions[selected]];selected=j;renderEditor();saveDraft()};
+$('#bulkAdd').onclick=()=>{try{const lines=$('#bulk').value.split('\n').filter(s=>s.trim());if(!lines.length)throw Error('Paste some answers first.');const nextCats=clone(draft.categories);const add=lines.map((line,i)=>{const parts=line.split(';').map(s=>s.trim());if(parts.length<2||parts.length>3||!parts[0]||!parts[1])throw Error(`Line ${i+1}: use answer ; category ; optional aliases.`);let c=nextCats.find(c=>normalize(c.name)===normalize(parts[1]));if(!c&&/^\d+$/.test(parts[1])){const pts=Number(parts[1]);if(pts>10000)throw Error(`Line ${i+1}: maximum 10,000 points.`);const matches=nextCats.filter(c=>c.points===pts);if(matches.length>1)throw Error(`Line ${i+1}: more than one category has ${pts} points. Use its name.`);c=matches[0];if(!c){c={id:'points-'+pts+'-'+Date.now().toString(36),name:pts+' points',points:pts,color:'#9fb8df'};nextCats.push(c)}}if(!c)throw Error(`Line ${i+1}: category “${parts[1]}” not found.`);return{text:parts[0],category:c.id,aliases:(parts[2]||'').split('|').map(s=>s.trim()).filter(Boolean)}});if(nextCats.length>50)throw Error('Maximum 50 categories.');const next=q.answers.filter(a=>a.text.trim()||a.aliases.length).concat(add);if(next.length>1000)throw Error('Maximum 1,000 answers per question.');draft.categories=nextCats;q.answers=next;categories();answers();$('#bulk').value='';saveDraft();toast(`${add.length} answers added.`)}catch(e){toast(e.message)}};$('#saveGame').onclick=()=>{try{pack=validate(draft);dirty=false;home();toast('Game ready. Begin descent to play.')}catch(e){toast(e.message)}};$('#exportDraft').onclick=()=>{try{pack=validate(draft);dirty=false;share()}catch(e){toast(e.message)}}}
+function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+function slug(){return pack.title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,70)||'custom-dive'}
+function portableHTML(){const safe=JSON.stringify(pack).replace(/</g,'\\u003c');return originalHTML.replace(/(<script id="embedded-pack" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+safe+b)}
+function share(){dialog(`<div class="eyebrow">SEND AN EXPEDITION</div><h2>GOOD QUESTIONS TRAVEL.</h2><p><b>Portable HTML</b> includes your game, editor, art, font, and sound. Your friend downloads the file and opens it in a desktop browser.</p><button class="primary" id="htmlExport">DOWNLOAD PORTABLE HTML</button><p><b>Game pack</b> is a small JSON file containing your prompts, answers, and custom categories. Import it into this version of Deep Dive.</p><button id="jsonExport">DOWNLOAD GAME PACK</button><p><small>Older packs still import with their original points. If a service blocks HTML attachments, ZIP the file first. Exported packs include answer lists.</small></p><button class="quiet" id="closeShare">DONE</button>`);$('#closeShare').onclick=closeDialog;$('#jsonExport').onclick=()=>download(JSON.stringify(pack,null,2),slug()+'.deepdive.json','application/json');$('#htmlExport').onclick=()=>{download(portableHTML(),slug()+'.html','text/html');toast('Portable game exported.')}}
+$('#fileInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>5*1024*1024)return toast('Choose a game pack smaller than 5 MB.');try{pack=validate(JSON.parse(await f.text()));dirty=false;home();toast('Imported: '+pack.title)}catch(err){toast('Import failed: '+err.message)}};
+const FREEBIE = {id:'freebie', name:'Freebie', points:10, color:'#bdb3ff'};
+const UNLIMITED_TIER_NAMES = {
+  plankton:'Plankton',
+  'too-clever':'Too Clever',
+  schooler:'Schooler',
+  rare:'Rare',
+  'deep-cut':'Deep Cut',
+  krillion:'One in a Deep Dive'
+};
+const UNLIMITED_CATEGORIES = [
+  ...DEMO.categories.map(tier => ({...tier, name:UNLIMITED_TIER_NAMES[tier.id]})),
+  FREEBIE
+];
+const AI_CATEGORY = {
+  common:'plankton', familiar:'too-clever', uncommon:'schooler',
+  rare:'rare', obscure:'deep-cut', exceptional:'krillion'
+};
+const TIER_HINTS = {
+  plankton:'One of the first answers most players would think of.',
+  'too-clever':'A clever pick a lot of other players think of too.',
+  schooler:'A good answer that takes a little thought.',
+  rare:'Few players would think of that answer here.',
+  'deep-cut':'A surprisingly specific answer that fits.',
+  krillion:'An answer almost nobody would think to give.'
+};
+
+const LOCAL_SYNONYMS = [
+  'sweat|perspiration', 'saliva|spit', 'stomach acid|gastric acid|gastric juice',
+  'telephone|mobile|mobile phone|cell|cellphone|cell phone|smartphone|phone',
+  'headphones|earphones|headset', 'earbud|earbuds|earpiece|earpieces',
+  'sneaker|sneakers|trainer|trainers|tennis shoe|tennis shoes',
+  'airplane|aeroplane|plane|aircraft', 'garbage can|trash can|rubbish bin|trash bin|wastebasket',
+  'flashlight|torch', 'refrigerator|fridge', 'keycard|key card', 'water bottle|drink bottle|bottle of water',
+  'takeout box|take-out box|takeaway container|to go box', 'coin|change|loose change',
+  'hair tie|hair elastic|ponytail holder', 'piece of paper|sheet of paper|paper',
+  'couch|sofa|settee', 'car|automobile', 'garbage truck|trash truck|bin lorry',
+  'rain boots|rainboots|wellies|wellington boots', 'flip flops|flip-flops|thongs',
+  'swimsuit|swimming suit|bathing suit|swimwear',
+  'handbag|purse', 'wallet|billfold', 'pen|ballpoint|ballpoint pen',
+  'sticky tape|adhesive tape|tape', 'grocery cart|shopping cart|shopping trolley|cart',
+  'first aid kit|first-aid kit|medical kit', 'seashell|sea shell|shell',
+  'backpack|rucksack|knapsack|school bag', 'notepad|notebook',
+  'glasses|eyeglasses|spectacles', 'power cord|power cable|power lead',
+  'windshield|windscreen', 'hair dryer|hairdryer|blow dryer',
+  'soft drink|soda|fizzy drink|pop', 'chessman|chess piece',
+  'television|tv|tv set', 'candy|sweets|sugar candy', 'cookie|biscuit',
+  'pencil eraser|eraser|rubber', 'garbage|trash|rubbish', 'lamp|light fixture',
+  'swim goggles|goggles|swimming goggles', 'wet wipes|wet towels|moist towelettes',
+  'yard chair|lawn chair|outdoor chair', 'fire extinguisher|extinguisher',
+  'sun block|sunblock|sunscreen|sun cream', 'ping pong ball|table tennis ball',
+  'mobile charger|phone charger|cell phone charger', 'bike|bicycle|pushbike',
+  'tire|tyre', 'garden hose|hose pipe|hosepipe', 'newspaper|newsprint',
+  'lip balm|chapstick|lip salve', 'skillet|frying pan|fry pan', 'pantry|larder',
+  'roly poly|rollie pollie|pill bug|woodlouse', 'sidewalk|pavement|footpath',
+  'goosebumps|goose bumps|goose pimples', 'eyelash|lash'
+];
+const synonymLookup = new Map();
+for (const group of LOCAL_SYNONYMS) {
+  const words = group.split('|');
+  for (const word of words) synonymLookup.set(unlimitedWords(word), unlimitedWords(words[0]));
+}
+
+function unlimitedWords(text) {
+  return normalize(text).replace(/^(?:a|an|the)\s+/, '')
+    .replace(/[’']/g, '').replace(/[-–—]/g, ' ')
+    .replace(/[.!?,]+$/, '').replace(/\s+/g, ' ').trim();
+}
+
+function answerForms(text) {
+  const words = unlimitedWords(text);
+  const forms = new Set([words]);
+  const singular = words.endsWith('ies') ? words.slice(0, -3) + 'y' :
+    /(?:[sxz]es|ches|shes)$/.test(words) ? words.slice(0, -2) :
+    /[^sui]s$/.test(words) ? words.slice(0, -1) : words;
+  forms.add(singular);
+  for (const form of [...forms]) forms.add(synonymLookup.get(form) || form);
+  return forms;
+}
+
+function matchesAnswer(guess, answer) {
+  if (run.mode === 'classic') return [answer.text, ...answer.aliases].some(word => normalize(word) === guess);
+  const forms = answerForms(guess);
+  return [answer.text, ...answer.aliases].some(word =>
+    [...answerForms(word)].some(form => forms.has(form))
+  );
+}
+
+function giveGuessMoreTime(current) {
+  current.phase = 'answer';
+  current.deadline = performance.now() + current.remaining;
+  timer = setInterval(tick, 80);
+  $('#guess').disabled = false;
+  $('#submitAnswer').disabled = false;
+}
+
+function retryUnmatchedGuess(current, raw, message, lastChance) {
+  if (lastChance) {
+    current.phase = 'answer';
+    return finish(null, 'Time ran out');
+  }
+  giveGuessMoreTime(current);
+  if (current.freebieAvailable) $('#freebie').hidden = false;
+  invalid(raw, message);
+}
+
+function useFreebie() {
+  if (run.phase !== 'answer' || !run.freebieAvailable || $('#freebie').hidden) return;
+  if (performance.now() >= run.deadline) return finish(null, 'Time ran out');
+
+  const {answers} = run.game.questions[run.index];
+  const answer = answers.find(item => item.category === 'plankton') || answers[0];
+  run.freebieAvailable = false;
+  finish({text:answer.text, category:FREEBIE.id}, answer.text);
+}
+
+async function fetchJudgment(question, answer, timeout = 6500) {
+  const anchors = Object.fromEntries(Object.entries(AI_CATEGORY).map(([rarity,tier]) => [
+    rarity,question.answers.find(item => item.category === tier)?.text ?? null
+  ]));
+  const response = await fetch('/api/check-answer',{
+    method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt:question.prompt,answer,anchors}), signal:AbortSignal.timeout(timeout)
+  });
+  if (!response.ok) throw new Error('Answer check failed');
+  return response.json();
+}
+
+async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
+  const current = run;
+  if (!fromSuggestion) current.remaining = Math.max(0, current.deadline - performance.now());
+  clearInterval(timer);
+  timer = null;
+  current.phase = 'checking';
+  $('#guess').disabled = true;
+  $('#submitAnswer').disabled = true;
+
+  const unavailable = "Couldn’t verify that answer. Try another guess.";
+  if (!/^https?:$/.test(location.protocol) || !navigator.onLine || current.answerChecks >= 3) {
+    retryUnmatchedGuess(current, raw, unavailable, lastChance);
+    return;
+  }
+
+  current.answerChecks++;
+  $('#answerError').textContent = 'Checking your answer with AI…';
+  try {
+    const question = current.game.questions[current.index];
+    const judgment = await fetchJudgment(question,raw);
+    if (run !== current || current.phase !== 'checking') return;
+    const category = AI_CATEGORY[judgment.rarity];
+    if (judgment.fits === true && Object.hasOwn(AI_CATEGORY, judgment.rarity)) {
+      current.phase = 'confirm';
+      finish({text:raw, category}, raw);
+    } else if (judgment.fits === false) {
+      retryUnmatchedGuess(current, raw, 'That answer didn’t fit the prompt. Try another.', lastChance);
+    } else {
+      retryUnmatchedGuess(current, raw, unavailable, lastChance);
+    }
+  } catch {
+    if (run === current && current.phase === 'checking') retryUnmatchedGuess(current, raw, unavailable, lastChance);
+  }
+}
+
+function oneOff(a,b){a=Array.from(a);b=Array.from(b);if(Math.abs(a.length-b.length)>1)return false;if(a.length===b.length){const dif=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])dif.push(i);return dif.length===1||(dif.length===2&&dif[1]===dif[0]+1&&a[dif[0]]===b[dif[1]]&&a[dif[1]]===b[dif[0]])}if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,miss=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{miss++;j++;if(miss>1)return false}}return true}
+function dailyBest(day, score) {
+  try {
+    const key = 'deep-dive-daily-best';
+    const previous = JSON.parse(localStorage.getItem(key));
+    const best = previous?.date === day.key && typeof previous.score === 'number' ? previous.score : 0;
+    if (score !== undefined && score > best) localStorage.setItem(key, JSON.stringify({date:day.key,score}));
+    return Math.max(best,score ?? 0);
+  } catch {
+    return score || 0;
+  }
+}
+
+function drawPracticeQuestion(current) {
+  if (!current.practiceDeck.length) {
+    current.practiceDeck = shuffle([...soloBank]);
+    const last = current.game.questions.at(-1);
+    if (current.practiceDeck.at(-1) === last) {
+      current.practiceDeck.unshift(current.practiceDeck.pop());
+    }
+  }
+  const band = current.total < 120 ? 0 : current.total < 300 ? 1 : 2;
+  const pattern = DEPTH_PATTERNS[band];
+  const difficulty = pattern[current.index % pattern.length];
+  const match = current.practiceDeck.findLastIndex(question => question.difficulty === difficulty);
+  return match < 0 ? current.practiceDeck.pop() : current.practiceDeck.splice(match,1)[0];
+}
+
+function practiceReview(question, answer) {
+  const examples = ['plankton','schooler','rare','deep-cut','krillion'].flatMap(id => {
+    const example = question.answers.find(item => item.category === id && item.text !== answer?.text);
+    return example ? [example] : [];
+  }).slice(0,3);
+  return `<div class="practice-review"><b>Other answers that fit</b><ul>${examples.map(example =>
+    `<li>${esc(example.text)} · ${pointsOf(example,run.game)} pts</li>`).join('')}</ul></div>`;
+}
+
+function roundLabel() {
+  const round = run.index + 1;
+  return run.endless ? `PROMPT ${round} · ${run.unlimited ? 'UNLIMITED' : 'PRACTICE'}` :
+    `PROMPT ${round} OF ${run.game.questions.length}`;
+}
+
+function hud() {
+  const n = run.game.questions.length;
+  const tanks = run.unlimited ? `<div class="air" aria-label="${run.lives} of 3 lives remaining">
+    <span>AIR</span>${Array.from({length:3}, (_,i) => `<i class="${i < run.lives ? 'full' : ''}" aria-hidden="true"></i>`).join('')}
+    <b>${run.lives}/3</b></div>` : run.mode === 'practice' ? '<div class="air">∞ LIVES</div>' : '';
+  return `<div class="hud">
+    <div class="hud-box"><div class="hud-label">DEPTH</div><div class="depth" id="depth">${(run.total*10).toLocaleString()}m</div></div>
+    <div class="rounds"><div class="round-blocks">${Array.from({length:run.endless?0:Math.min(n,30)},(_,i)=>`<i class="${i<run.index?'done':i===run.index?'active':''}"></i>`).join('')}</div>${roundLabel()}${tanks}</div>
+    <div class="hud-box"><div class="hud-label">SCORE</div><div class="score" id="score">${run.total.toLocaleString()}</div></div>
+  </div>`;
+}
+
+function start(mode = 'classic') {
+  stop();
+  const day = diveDay();
+  const unlimited = mode === 'unlimited';
+  const game = mode === 'classic' ? pack : {
+    ...DEMO,
+    title:{unlimited:'Unlimited Descent',practice:'Practice',daily:'Daily Dive'}[mode],
+    categories:UNLIMITED_CATEGORIES,
+    questions:mode === 'daily' ? dailyQuestions(day) : []
+  };
+  const endless = unlimited || mode === 'practice';
+  run={game,mode,day,unlimited,endless,index:0,total:0,results:[],phase:'reading',attempts:0,
+    freebieAvailable:unlimited,lives:unlimited ? 3 : null,deck:unlimited ? makeUnlimitedDeck(day) : null,previousPrompts:new Set()};
+  if (unlimited) {
+    try {
+      const expiration = new Date((day.number-30)*dayMilliseconds);
+      const oldest = expiration.toISOString().slice(0,10);
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith(deckStoragePrefix)) continue;
+        const date = key.slice(deckStoragePrefix.length);
+        if (date <= oldest) {
+          localStorage.removeItem(key);
+        } else if (date < day.key) {
+          const past = JSON.parse(localStorage.getItem(key));
+          if (Array.isArray(past?.used)) past.used.forEach(prompt => run.previousPrompts.add(prompt));
+        }
+      }
+    } catch {
+      // Continue when storage is unavailable.
+    }
+    const first = drawUnlimitedQuestion(run);
+    if (!first) {
+      home();
+      toast('You’ve played today’s entire deck. Fresh prompts arrive at midnight Central.');
+      return;
+    }
+    game.questions.push(first);
+  }
+  if (mode === 'practice') {
+    run.practiceDeck = [];
+    game.questions.push(drawPracticeQuestion(run));
+  }
+  targetDepth=0;
+  setScreen('play');
+  splash();
+  question();
+}
+function question(){stop();run.phase='reading';run.attempts=0;run.answerChecks=0;const q=run.game.questions[run.index];app.innerHTML=`<section class="play"><div class="dive-stage">${hud()}<div class="question-card pixel-panel"><div class="eyebrow">${roundLabel()}</div>${run.mode!=='classic'?`<span class="prompt-difficulty" data-difficulty="${q.difficulty}">${DIFFICULTY_LABELS[q.difficulty]}</span>`:''}<h2 class="prompt">${esc(q.prompt)}</h2><small>▼ rarer answers sink deeper ▼</small></div><div id="countdown" class="countdown-panel pixel-panel">Read the prompt · answer timer starts in <b id="readCount">5</b> s</div><div class="play-controls" id="playControls" hidden><form id="answerForm"><div class="input-row"><div class="clock" id="clock" aria-label="Seconds remaining">${run.game.seconds}</div><input id="guess" class="answer-input" autocomplete="off" spellcheck="false" maxlength="150" aria-label="Your answer" placeholder="type one answer…" disabled><button class="pink" id="submitAnswer" type="submit">DIVE</button></div><div class="progress"><i id="bar"></i></div><p class="inline-error" id="answerError" role="status" aria-live="polite"></p>${run.unlimited?'<div class="freebie-action"><button type="button" id="freebie" hidden>USE FREEBIE · 10 PTS</button></div>':''}<div class="below-input"><small>Invalid answers? Keep trying until time runs out.</small><button type="button" id="skip">skip round →</button></div></form></div></div></section>`;$('#answerForm').onsubmit=e=>{e.preventDefault();submit()};$('#skip').onclick=()=>finish(null,'Skipped');if(run.unlimited)$('#freebie').onclick=useFreebie;startReadingCountdown($('#readCount'),beginAnswer)}
+function startReadingCountdown(display, ready) {
+  const end = performance.now() + 5000;
+  readTimer = setInterval(() => {
+    const left = Math.ceil((end-performance.now())/1000);
+    if (left > 0) {
+      display.textContent = left;
+      return;
+    }
+    clearInterval(readTimer);
+    readTimer = null;
+    ready();
+  },80);
+}
+function beginAnswer(){if(run.phase!=='reading')return;run.phase='answer';run.deadline=performance.now()+run.game.seconds*1000;run.lastTick=-1;$('#countdown').hidden=true;$('#playControls').hidden=false;$('#guess').disabled=false;if(run.mode==='classic'||matchMedia('(pointer:fine)').matches)$('#guess').focus();tone(440,.13);timer=setInterval(tick,80)}
+function tick(){if(run?.phase!=='answer')return;const ms=run.deadline-performance.now(),s=Math.max(0,Math.ceil(ms/1000));$('#clock').textContent=s;$('#clock').classList.toggle('urgent',s<=5);$('#bar').style.width=Math.max(0,ms/(run.game.seconds*10))+'%';if(s<=5&&s>0&&s!==run.lastTick){tone(650,.06,0,'sine',.02);run.lastTick=s}if(ms<=0){if(run.endless||run.mode==='classic')finish(null,'Time ran out');else submit(true)}}
+function invalid(raw,message){if(run.phase==='confirm'){closeDialog();run.phase='answer';run.deadline=performance.now()+run.remaining;timer=setInterval(tick,80)}if(run.phase!=='answer')return;run.attempts++;$('#answerError').textContent=message||`“${raw}” isn't in this game's answer list. Try again.`;$('#guess').setAttribute('aria-invalid','true');$('#guess').classList.remove('shake');void $('#guess').offsetWidth;$('#guess').classList.add('shake');$('#guess').focus();$('#guess').select();tone(150,.16,0,'triangle',.035,95)}
+function submit(lastChance=false){if(run.phase!=='answer')return;if(!lastChance&&performance.now()>=run.deadline)return run.endless||run.mode==='classic'?finish(null,'Time ran out'):submit(true);const raw=$('#guess').value.trim();if(!raw)return lastChance?finish(null,'Time ran out'):toast('Type an answer, or skip this round.');const n=normalizeGuess(raw),answers=run.game.questions[run.index].answers,exact=answers.find(a=>[a.text,...a.aliases].some(word=>normalizeGuess(word)===n))||answers.find(a=>matchesAnswer(n,a));if(exact)return finish(exact,raw);if(lastChance)return checkUnknownGuess(raw,false,true);const matches=answers.filter(a=>[a.text,...a.aliases].some(s=>oneOff(n,normalizeGuess(s))));if(!matches.length)return run.mode!=='classic'?checkUnknownGuess(raw):invalid(raw);run.remaining=Math.max(0,run.deadline-performance.now());run.phase='confirm';clearInterval(timer);timer=null;dialog(`<div class="eyebrow">A TINY COURSE CORRECTION</div><h2>DID YOU MEAN…?</h2><p>You typed “${esc(raw)}”. The clock is paused while you choose.</p><div id="suggestions" style="display:grid;gap:10px">${matches.map((a,i)=>`<button class="primary" data-match="${i}">${esc(a.text)}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button id="retry">KEEP TYPING</button><button class="quiet" id="asTyped">SUBMIT AS TYPED</button></div>`);$('#suggestions').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeDialog();finish(matches[+b.dataset.match],raw,true)});$('#retry').onclick=resume;$('#asTyped').onclick=()=>{if(run.mode==='classic')return invalid(raw);closeDialog();checkUnknownGuess(raw,true)}}
+function resume(){closeDialog();if(run?.phase==='confirm'){giveGuessMoreTime(run);$('#answerError').textContent='';$('#guess').focus()}}
+$('#modal').addEventListener('cancel',e=>{if(run?.phase==='confirm'){e.preventDefault();resume()}});
+function icon(c){return `<div class="glyph-icon" aria-hidden="true">${c?.id==='plankton'?'·°·':c?.id==='too-clever'?'¿?':c?.id==='schooler'?'≋':c?.id==='deep-cut'?'✦':c?'◈':'×'}</div>`}
+function finish(answer, raw, corrected=false) {
+  if (!run || !['answer','confirm'].includes(run.phase)) return;
+  stop();
+  run.phase = 'result';
+  const cat = answer ? category(answer.category,run.game) : null;
+  const points = cat?.points || 0;
+  if (run.unlimited && !answer) run.lives--;
+  const noAir = run.unlimited && run.lives === 0;
+  const finished = noAir || (!run.endless && run.index + 1 === run.game.questions.length);
+  run.total += points;
+  targetDepth = run.total * 10;
+  descentPulse = 1;
+  run.results.push({
+    prompt:run.game.questions[run.index].prompt,raw,answer:answer?.text || null,
+    category:cat?.id || null,points,corrected,attempts:run.attempts
+  });
+  if (answer) {chime(points);splash()} else tone(110,.45,0,'triangle');
+  const note = noAir ? 'You used your last air tank.' :
+    run.unlimited && !answer ? 'One air tank lost.' :
+    corrected ? 'Typo corrected. Answer locked.' :
+    cat?.id === FREEBIE.id ? 'Freebie used. Down we go.' :
+    answer && run.mode !== 'classic' ? TIER_HINTS[cat?.id] :
+    answer ? 'Answer locked.' : 'No points this round.';
+  app.innerHTML = `<section class="play"><div class="dive-stage">${hud()}
+    <div class="reward pixel-panel" style="--tier:${cat?.color || '#8ea5c2'}">
+      ${icon(cat)}<div class="tier-name">${esc(cat?.name || (noAir ? 'OUT OF AIR' : 'MISSED'))}</div>
+      <div class="locked-answer">${answer ? '“'+esc(answer.text)+'”' : esc(raw)}</div>
+      <div class="gain">${answer ? '+'+points+' PTS · SINK '+(points*10).toLocaleString()+'m' : 'NO DESCENT THIS ROUND'}</div>
+      <p>${esc(note || '')}</p>
+    </div>${run.mode === 'practice' ? practiceReview(run.game.questions[run.index],answer) : ''}
+    <div class="descend-action">
+      <button id="next" class="primary">${finished ? 'VIEW RESULTS ↑' : 'DESCEND ↓'}</button>
+      ${run.endless && !finished ? '<button id="surface">SURFACE &amp; VIEW RESULTS ↑</button>' : ''}
+    </div></div></section>`;
+  $('#next').onclick = () => {
+    if (finished) return results();
+    if (run.unlimited) {
+      const next = drawUnlimitedQuestion({...run,index:run.index+1});
+      if (!next) {
+        results();
+        toast('You cleared today’s entire deck. Fresh prompts arrive at midnight Central.');
+        return;
+      }
+      run.game.questions.push(next);
+    }
+    run.index++;
+    if (run.mode === 'practice') run.game.questions.push(drawPracticeQuestion(run));
+    question();
+  };
+  if ($('#surface')) $('#surface').onclick = results;
+  $('#next').focus();
+}
+function results(){stop();setScreen('results');run.phase='done';targetDepth=0;splash();const best=run.mode==='daily'?dailyBest(run.day,run.total):0;const max=run.game.questions.reduce((s,q)=>s+Math.max(...q.answers.map(a=>pointsOf(a,run.game))),0);app.innerHTML=`<section class="results"><div class="panel results-head"><div class="eyebrow">${esc(run.game.title)}</div><h1 style="margin-top:18px">YOU SURFACED.</h1><div class="big-depth">${(run.total*10).toLocaleString()}<span> m</span></div><p>${run.total.toLocaleString()} / ${max.toLocaleString()} points · ${run.results.filter(r=>r.answer).length} / ${run.game.questions.length} accepted</p>${run.mode==='daily' ? `<p class="daily-best">Best today: ${best} points</p>` : ''}<div class="row results-actions"><button id="copyResults" class="primary">COPY RESULTS</button><button id="saveResults">SAVE RESULTS</button><button id="replay">DIVE AGAIN</button></div></div><p style="text-align:center;margin:25px 0 15px">▼ Click a question to explore built-in answers ▼</p><div class="log">${run.results.map((r,i)=>{const cat=r.category?category(r.category,run.game):null;return `<details class="log-question" data-question="${i}" style="--tier:${cat?.color||'#91a4be'}"><summary><span class="log-number">${i+1}</span><span>${esc(r.prompt)}<small>${esc(r.answer||r.raw)}${r.corrected?' · typo corrected':''}</small></span><span class="log-score">${r.points} pts<small>${esc(cat?.name||'No answer')} ▾</small></span></summary><div class="answer-browser"><input class="answer-filter" aria-label="Search answers for question ${i+1}" placeholder="search all answers…"><div class="answer-scroll" tabindex="0" aria-label="Possible answers for question ${i+1}"></div></div></details>`}).join('')}</div><div class="row" style="justify-content:center;margin-top:22px"><button id="back">BACK TO SURFACE</button></div></section>`;
+app.querySelectorAll('.log-question').forEach(el=>{const i=+el.dataset.question,q=run.game.questions[i],r=run.results[i];function reveal(filter=''){const n=normalize(filter);const groups=run.game.categories.slice().sort((a,b)=>b.points-a.points).map(cat=>{const list=q.answers.filter(a=>a.category===cat.id&&[a.text,...a.aliases].some(s=>normalize(s).includes(n))).sort((a,b)=>a.text.localeCompare(b.text));if(!list.length)return '';return `<section class="reveal-category" style="--tier:${cat.color}"><h3><span>${esc(cat.name)} (${list.length})</span><span>${cat.points} pts</span></h3>${list.map(a=>`<div class="reveal-answer ${r.answer===a.text?'mine':''}"><span>${esc(a.text)}</span>${r.answer===a.text?'<small>YOUR ANSWER ✓</small>':''}</div>`).join('')}</section>`}).join('');el.querySelector('.answer-scroll').innerHTML=groups||'<p>No matching answers.</p>'}el.addEventListener('toggle',()=>{if(el.open&&!el.dataset.loaded){reveal();el.dataset.loaded='true'}});el.querySelector('input').oninput=e=>reveal(e.target.value)});
+$('#replay').onclick=()=>start(run.mode);$('#back').onclick=home;const txt=()=>`DEEP DIVE — ${run.game.title}\n${run.total*10} m • ${run.total}/${max} points\n`+run.results.map((r,i)=>`${i+1}. ${r.answer?'◆':'◇'} ${r.points} pts${r.category?' · '+category(r.category,run.game).name:''}`).join('\n');$('#saveResults').onclick=()=>download(txt(),slug()+'-results.txt','text/plain');$('#copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Results copied.')}catch{dialog(`<h2>COPY YOUR RESULTS</h2><textarea id="copyText" rows="12" readonly>${esc(txt())}</textarea><p>Press Ctrl+C (or Cmd+C).</p><button id="copyDone">DONE</button>`);$('#copyText').select();$('#copyDone').onclick=closeDialog}}}
+$('#homeBtn').onclick=()=>{if(screen==='play'&&!confirm('Leave this game? Your current run will end.'))return;if(screen==='editor'&&dirty&&!confirm('Leave the editor? Export first for a reliable copy. Your browser draft is kept when storage is available.'))return;home()};$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';$('#soundBtn').setAttribute('aria-pressed',String(sound));if(sound)tone(440)};$('#creditsBtn').onclick=()=>{dialog(`<h2>DEEP DIVE · CUSTOM EDITION</h2><p class="credits">An independent word game inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>. Not affiliated with its creator.</p><p class="credits">Pixel font: VT323 by Peter Hull (SIL Open Font License). Ocean scene, workshop, game logic, and synthesized sounds are built for this custom edition.</p><button id="creditsDone">DONE</button>`);$('#creditsDone').onclick=closeDialog};window.addEventListener('beforeunload',e=>{if(screen==='editor'&&dirty){e.preventDefault();e.returnValue=''}});
+// Pixel ocean renderer. All art is embedded; the game makes no network requests.
+const canvas=$('#ocean'),c=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w=0,h=0,last=0,sceneTime=0,surfaceY=0;const bubbles=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.016+.005,r:Math.random()<.7?1:2})),fish=Array.from({length:25},()=>({x:Math.random(),y:Math.random()*1500,s:Math.random()*.014+.009,size:Math.floor(Math.random()*3)+2,dir:Math.random()<.5?-1:1}));
+function resize(){w=Math.ceil(innerWidth/3);h=Math.ceil(innerHeight/3);canvas.width=w;canvas.height=h;c.imageSmoothingEnabled=false;if(!surfaceY)surfaceY=h*.53}window.addEventListener('resize',resize);resize();
+function rect(x,y,width,height,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(width),Math.round(height))}
+function cloud(x,y,s){c.save();c.translate(Math.round(x),Math.round(y));c.scale(s,s);c.fillStyle='#e9f2f0';const blocks=[[0,12,70,6],[7,7,54,7],[18,0,21,10],[13,4,36,10],[34,5,17,9],[48,10,16,7]];blocks.forEach(b=>c.fillRect(...b));c.fillStyle='#d0e0e5';c.fillRect(0,15,52,3);c.restore()}
+function boat(x,y,t){c.save();c.translate(Math.round(x),Math.round(y+(reduced?0:Math.sin(t*.001)*1.3)));c.fillStyle='#082b3b';[[0,0,40,3],[2,3,35,3],[6,6,27,2],[14,-9,16,10],[16,-11,18,2],[18,-25,2,17],[35,-3,9,3]].forEach(b=>c.fillRect(...b));c.fillStyle='#b9ddea';c.fillRect(17,-7,3,5);c.fillRect(23,-7,3,5);c.fillStyle='#fa4e89';c.fillRect(10,-25,8,5);c.fillRect(8,-23,3,2);c.restore()}
+function fishSprite(x,y,s,dir,color){c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir,1);rect(-s,-s/2,s*3,s,color);rect(0,-s,s,s*2,color);rect(-s*2,-s,s/2,s*2,color);rect(-s*1.5,-s/2,s,s,color);c.restore()}
+function jelly(x,y,t,color){c.save();c.translate(Math.round(x),Math.round(y));rect(-5,-3,10,3,color);rect(-7,0,14,5,color);rect(-4,-5,8,2,color);for(let j=-5;j<=5;j+=3){let bend=reduced?0:Math.sin(t*.002+j)*2;rect(j,5,1,6,color);rect(j+bend,11,1,5,color)}c.restore()}
+function frame(t){let dt=Math.min(40,t-last||16);last=t;if(!reduced)sceneTime+=dt;visualDepth+=(targetDepth-visualDepth)*(reduced?1:.035);if(Math.abs(targetDepth-visualDepth)<.05)visualDepth=targetDepth;if(screen==='play'){const counter=$('#depth');if(counter)counter.textContent=Math.round(visualDepth).toLocaleString()+'m';}const mode=screen,desiredSurface=mode==='home'?h*.54:mode==='results'?h*.35:mode==='editor'?-h:h*.23-Math.min(visualDepth,20000)*.35;surfaceY+=(desiredSurface-surfaceY)*(reduced?1:.045);descentPulse*=.97;const deep=Math.min(1,visualDepth/3500);c.clearRect(0,0,w,h);
+const ocean=c.createLinearGradient(0,0,0,h);ocean.addColorStop(0,`rgb(${Math.round(10-deep*7)},${Math.round(69-deep*52)},${Math.round(105-deep*72)})`);ocean.addColorStop(1,`rgb(3,${Math.round(31-deep*22)},${Math.round(52-deep*30)})`);c.fillStyle=ocean;c.fillRect(0,0,w,h);
+if(mode==='editor'){rect(0,0,w,h,'#040d18a0')}else{
+if(surfaceY>0){const sky=c.createLinearGradient(0,0,0,Math.max(1,surfaceY));sky.addColorStop(0,'#91c9da');sky.addColorStop(1,'#e0f3f5');c.fillStyle=sky;c.fillRect(0,0,w,surfaceY+2);const sy=surfaceY-h*.50;rect(w*.79,sy+17,34,31,'#f2d47c');rect(w*.79-3,sy+23,40,20,'#f2d47c');rect(w*.79+6,sy+13,21,40,'#f2d47c');cloud(w*.09+(reduced?0:Math.sin(sceneTime*.000015)*5),sy+26,1.5);cloud(w*.55,sy+21,1);cloud(w*.39,sy+67,1.05);cloud(w*.88,sy+75,1.15);boat(w*.28,surfaceY-4,sceneTime);c.beginPath();c.moveTo(0,surfaceY);for(let x=0;x<=w+3;x+=3)c.lineTo(x,surfaceY+(reduced?0:Math.sin(x*.05+sceneTime*.0008)*1.2));c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fillStyle=ocean;c.fill();}
+if(surfaceY<h*.4&&deep<.5){for(let i=0;i<4;i++){c.fillStyle=`rgba(96,180,192,${.022*(1-deep)})`;c.beginPath();c.moveTo(w*(i*.25+.10),Math.max(0,surfaceY));c.lineTo(w*(i*.25+.3),h);c.lineTo(w*(i*.25+.47),h);c.closePath();c.fill()}}
+for(const f of fish){const yy=((f.y-visualDepth*.06)%(h+80)+(h+80))%(h+80)-20;if(yy<surfaceY+28)continue;let xx=(f.x*w+(reduced?0:sceneTime*f.s*f.dir))%(w+30);if(xx< -15)xx+=w+30;fishSprite(xx,yy,f.size,f.dir,deep>.4?'#093042':'#03283b')}
+if(visualDepth>800&&visualDepth<4000)for(let j=0;j<3;j++){const jy=(h*.4+j*47-visualDepth*.05+h*10)%h;jelly(w*(j%2?.82:.17),jy,sceneTime+j*900,j===1?'#8e6bb680':'#59d5d066')}
+for(const b of bubbles){if(!reduced){b.y-=b.s*dt/h;if(b.y<0)b.y=1}let by=b.y*h;if(by<surfaceY+3)continue;const bx=b.x*w;c.fillStyle='#b2f3f039';if(b.r===1)c.fillRect(bx,by,1,1);else{c.strokeStyle='#9fe5f34d';c.strokeRect(Math.round(bx),Math.round(by),1,1)}}
+// Depth ruler tracks the same world coordinates as the surface.
+const rx=w-Math.max(14,(w-330)/2);c.strokeStyle='#acd9e84d';c.beginPath();c.moveTo(rx,Math.max(0,surfaceY));c.lineTo(rx,h-18);c.stroke();c.font='4px monospace';c.textAlign='right';for(let i=0;i<14;i++){const step=100,first=Math.max(0,Math.floor(visualDepth/step)-3),d=(first+i)*step,y=surfaceY+d*.35;if(y<0||y>h-18)continue;c.strokeStyle='#98ccdd44';c.beginPath();c.moveTo(rx-(i%2?2:4),y);c.lineTo(rx,y);c.stroke();if(d%200===0){c.fillStyle='#a1c3d17a';c.fillText(d+'m',rx-6,y+1)}}
+const landmark=visualDepth<200?'':visualDepth<1000?'SUNLIGHT FADES ABOVE':visualDepth<4000?'THE MIDNIGHT ZONE':visualDepth<6000?'THE ABYSSAL ZONE':'THE HADAL ZONE';if(mode==='play'&&landmark){c.textAlign='left';c.font='4px monospace';c.fillStyle='#c1d7e04f';c.fillText(landmark,12,h*.50)}
+const vignette=c.createLinearGradient(0,h*.73,0,h);vignette.addColorStop(0,'#030b1700');vignette.addColorStop(1,'#030b17ec');c.fillStyle=vignette;c.fillRect(0,h*.73,w,h*.27);
+}requestAnimationFrame(frame)}requestAnimationFrame(frame);home();
+</script></body></html>
