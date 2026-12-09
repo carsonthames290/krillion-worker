@@ -133,7 +133,7 @@ const SCENES = [
   ['a grocery store', 'Food|Cart/Shopping cart|Cashier|Milk|Bread|Produce|Shelf|Checkout|Shopping basket|Price tag|Frozen pizza|Floral display|Coupon|Scale|Spray mister|Bagging station'],
   ['a library', 'Books/Book|Shelves/Shelf|Librarian|Computer|Desk|Chair|Bookmark|Book cart|Library card|Printer|Newspaper|Globe|Reading lamp|Return slot|Microfilm reader|Bookend'],
   ['a bike shop', 'Bike/Bicycle|Helmet|Tire/Tyre|Pump|Wheel|Handlebar|Chain|Lock|Pedals/Pedal|Seat/Saddle|Gloves|Chain lube|Spoke wrench|Repair stand|Derailleur|Valve cap'],
-  ['a stadium', 'Seats/Seat|Field|Scoreboard|Fans|Players|Referee|Concession stand|Goalpost|Tickets/Ticket|Jumbotron|Mascot|Press box|Turnstile|Chain crew|Yard marker|T-shirt cannon'],
+  ['a stadium', 'Seats/Seat|Field|Scoreboard|Fans|Players|Referee|Concession stand|Goalpost|Tickets/Ticket|Jumbotron|Mascot|Press box|Turnstile|Chain crew|Yard marker|T-shirt cannon', {Field:'plankton', Scoreboard:'plankton'}],
   ['a kitchen', 'Fridge/Refrigerator|Stove|Sink|Oven|Plate|Food|Pan|Microwave|Spoon|Dish towel|Cutting board|Colander|Trivet|Basting brush|Zester|Bench scraper'],
   ['a garage', 'Car|Tools/Tool|Bike/Bicycle|Ladder|Box|Workbench|Paint|Toolbox|Tire/Tyre|Extension cord|Shop vacuum|Socket|Jack stand|Stud finder|Pegboard|Oil drain pan'],
   ['an aquarium', 'Fish|Water|Tank|Shark|Turtle|Glass|Coral|Jellyfish|Octopus|Ray|Filter|Kelp|Seahorse|Anemone|Touch pool|Feeding tongs'],
@@ -253,7 +253,7 @@ const QUESTION_GROUPS = {
   easy:[...OPEN_PROMPTS,...QUICK_PROMPTS,...EXTRA_PROMPTS.easy],
   medium:[
     ...CHOICE_PROMPTS,
-    ...SCENES.map(([place, choices]) => [`Name something you might see at ${place}.`,choices]),
+    ...SCENES.map(([place, choices, categories]) => [`Name something you might see at ${place}.`,choices,categories]),
     ...EXTRA_PROMPTS.medium
   ],
   challenge:[...THINK_PROMPTS,...EXTRA_PROMPTS.challenge]
@@ -263,14 +263,14 @@ const questionBank = Object.entries(QUESTION_GROUPS).flatMap(([difficulty, quest
   questions.map(prompt => ({...makeLocalQuestion(prompt),difficulty}))
 );
 
-function makeLocalQuestion([prompt, choices]) {
+function makeLocalQuestion([prompt, choices, categories = {}]) {
   const ordered = choices.split('|');
   const answers = ordered.map((choice, index) => {
     const [text, ...aliases] = choice.split('/');
     const rank = index / Math.max(1, ordered.length - 1);
     const tier = index === 0 ? 0 : index <= (ordered.length >= 12 ? 2 : 1) ? 1 :
       rank <= 0.35 ? 2 : rank <= 0.65 ? 3 : rank <= 0.90 ? 4 : 5;
-    return {text, aliases, category: DEFAULT_CATEGORIES[tier].id};
+    return {text, aliases, category: categories[text] ?? DEFAULT_CATEGORIES[tier].id};
   });
   return {prompt, answers};
 }
@@ -311,7 +311,7 @@ const DATED_QUESTIONS = {
     ["Name something that can leave a ring on a table.", "Glass|Mug|Cup|Can|Water bottle|Vase|Flowerpot|Jar|Pitcher|Wet coaster|Metal mixing bowl|A damp paint tin"],
     ["Name something people might use to decorate a backpack.", "Keychain|Pin|Sticker|Patch|Ribbon|Button|Badge|Charm|Zipper pull|Reflective tag|Beaded lanyard|Embroidered name tape"],
     ["Name something you might find in a hotel bathroom.", "Soap|Towel|Shampoo|Sink|Mirror|Toilet paper|Shower curtain|Hair dryer|Bath mat|Shower cap|Laundry bag|A vanity kit"],
-    ["Name something you might lose between the seats of a car.", "Coins|Phone|Keys|Snack|Pen|Receipt|Sunglasses|Hair clip|Earbud|Parking ticket|Game cartridge|A tire-pressure gauge"],
+    ["Name something you might lose between the seats of a car.", "Coins|Phone|Keys|Snack|Pen|Receipt|Sunglasses|Hair clip|Earbud|Parking ticket|Game cartridge|A tire-pressure gauge", {Phone:"plankton", Keys:"plankton"}],
     ["Name something you might hand to a friend who is shivering.", "Blanket|Jacket|Sweater|Hot drink|Gloves|Hat|Scarf|Warm socks|Hot water bottle|Hand warmers|Heated seat pad|A microwavable rice pack"],
   ],
   medium:[
@@ -330,7 +330,7 @@ const DATED_QUESTIONS = {
     ["Name something you could use to stop a drawer from sliding open.", "Latch|Lock|Tape|Wedge|Doorstop|Hook|Child lock|Magnet|Bungee cord|A scrap of rubber|Magnetic cabinet catch|A spring-loaded catch"],
     ["Name something you can use to keep a scarf from blowing away.", "Knot|Pin|Clip|Hand|Safety pin|Brooch|Hair tie|Clothespin|Scarf ring|Metal clasp|A key clip|A loop sewn onto a coat"],
     ["Name something that can make a bag easier to spot on a luggage belt.", "Tag|Sticker|Ribbon|Bright color|Tape|Luggage strap|Patch|Bag cover|Handkerchief|Colorful zipper pull|Reflective tape|A stitched name panel"],
-    ["Name something that can catch drips before they reach the floor.", "Bucket|Bowl|Towel|Tray|Pan|Plastic tub|Rain barrel|Flowerpot saucer|Boot tray|Shop rag|A drip mat|A washing machine drain pan"],
+    ["Name something that can catch drips before they reach the floor.", "Bucket|Bowl|Towel|Tray|Pan|Plastic tub|Rain barrel|Flowerpot saucer|Boot tray|Shop rag|Drip mat|Upside-down trash can lid/Upturned trash can lid/Trash can lid turned upside down|A washing machine drain pan", {"Upside-down trash can lid":"rare"}],
   ],
   challenge:[
     ["Name something you could use to hold two small parts in place while you line them up.", "Clamp|Tape|Rubber band|Vise|Spring clamp|Magnet|Binder clip|Clothespin|Painter’s tape|Corner clamp|Temporary locating pins|A small alignment jig"],
@@ -345,7 +345,7 @@ const DATED_QUESTIONS = {
     ["Name something that keeps the edge of a rug from curling up.", "Tape|Rug pad|Heavy furniture|Weights|Double-sided tape|Rubber mat|Carpet gripper|Corner adhesive|Silicone corner grip|Hook-and-loop tape|A flat threshold strip|A stitched rug corner weight"],
     ["Name something people use when they need a measurement more precise than an eyeball guess.", "Ruler|Tape measure|Scale|Calipers|Measuring cup|Thermometer|Kitchen scale|A laser distance meter|A feeler gauge|Micrometer|Dial indicator|A graduated cylinder"],
     ["Name something that helps stop a glass panel from rattling in its frame.", "Rubber|Padding|Foam|Tape|Caulk|Felt strip|Rubber seal|Gasket|Weatherstripping|Glazing tape|A neoprene setting block|A glazing wedge"],
-    ["Name a way to tell whether an outdoor table is sloping.", "Level|Water|Rolling ball|Marble|Bubble level|Phone level app|Straightedge with a level|A spirit level|A digital inclinometer|A clear tube of water|A steel ball bearing|A precision machinist’s level"],
+    ["Name a way to tell whether an outdoor table is sloping.", "Level/Bubble level/Spirit level/Use a level/Use a bubble level/Use a spirit level|Water|Rolling ball|Marble/Roll a marble|Small wheeled toy|Phone level app|Straightedge with a level|Hang a plumb line beside a square|A digital inclinometer|A clear tube of water|A steel ball bearing|A precision machinist’s level"],
     ["Name something that helps a rope move smoothly or stay on track.", "Pulley|Roller|Ring|Eye bolt|Carabiner|Guide|Wheel|Corner protector|Plastic sleeve|Fairlead|Cable sheave|A low-friction rigging ring"],
     ["Name something that helps you spot damage that is hard to see.", "Flashlight|Magnifying glass|Camera zoom|Mirror|Microscope|Hand lens|Inspection light|Macro lens|A straightedge|Dye penetrant|An inspection camera|An ultrasonic flaw detector"],
     ["Name something you can put under a loose table leg to stop it wobbling.", "Cardboard|Paper|Wedge|Coaster|Felt pad|Folded napkin|Thin wood scrap|Rubber shim|Furniture leveler|A playing card|A tapered plastic shim|A threaded leveling foot"],
@@ -418,7 +418,7 @@ const EXTRA_SOLO_PROMPTS = {
     ["Name something people use to carry hot food without spilling it.", "Container|Tray|Bag|Bowl with lid|Thermos|Insulated carrier|Locking casserole dish|Stackable lunch tin"],
     ["Name something you might use to protect a table from a craft project.", "Newspaper|Cardboard|Tarp|Tablecloth|Plastic sheet|Old towel|Cutting mat|Old shower curtain"],
     ["Name something you can use to pull crumbs out of a narrow gap.", "Vacuum|Brush|Toothpick|Tweezers|Cotton swab|Compressed air|Sticky note|Keyboard cleaning gel"],
-    ["Name something people might reuse as gift wrapping.", "Newspaper|Paper bag|Cloth|Leftover wrapping paper|Tissue paper|Magazine pages|Old map|Fabric scrap"],
+    ["Name something people might reuse as gift wrapping.", "Newspaper|Paper bag|Cloth|Leftover wrapping paper|Tissue paper|Magazine pages|Old map/Old road map/Road map/Roadmap/Map|Fabric scrap", {"Old map":"rare"}],
     ["Name something people use to sort pieces of a jigsaw puzzle.", "Tray|Bowl|Table|Box lid|Plastic container|Cardboard|Silicone mat|Stackable sorting trays"],
     ["Name something you could use to hold small parts during a repair.", "Bowl|Tray|Jar|Cup|Box|Magnet|Ice-cube tray|Magnetic screw dish"],
     ["Name something that could make a room smell better without a spray.", "Open window|Candle|Potpourri|Incense|Flowers|Baking soda|Coffee grounds|Cedar blocks"],
@@ -457,7 +457,7 @@ const EXTRA_SOLO_PROMPTS = {
     ["Name something you could put under a hot pot to protect a table.", "Trivet|Potholder|Tile|Board|Metal rack|Silicone mat|Folded dry cloth|Cork pad"],
     ["Name something you might notice if a freezer was left open.", "Melting ice|Frost|Ice cream softening|Warning beep|Wet floor|Warm thermometer reading|Condensation|A loose door seal"],
     ["Name something people sometimes attach to a camera to change a picture.", "Lens|Filter|Flash|Diffuser|Lens hood|Reflector|Polarizer|Close-up attachment"],
-    ["Name something you could use to mark parts without leaving permanent marks.", "Chalk|Tape|Sticky note|String|Tag|Dry-erase marker|Grease pencil|Removable paint marker"],
+    ["Name something you could use to mark parts without leaving permanent marks.", "Chalk|Tape|Sticky note|String|Tag|Dry-erase marker/Dry erase pen/Whiteboard marker|Grease pencil|Removable paint marker", {"Dry-erase marker":"plankton"}],
     ["Name something that could keep a water bottle upright in a car.", "Cup holder|Bag|Box|Towel|Seat pocket|Crate|Floor organizer|Non-slip mat"],
   ],
   challenge:[
@@ -496,10 +496,10 @@ const EXTRA_SOLO_PROMPTS = {
     ["Name something people use to decide on a paint color.", "Paint card|Sample pot|Swatch|Photo|Color chart|Painted test patch|Room mockup|Color wheel"],
     ["Name something that helps a container pour neatly.", "Spout|Funnel|Lip|Handle|Nozzle|Lid|Pour-over attachment|Flow restrictor"],
     ["Name something that helps a line stay straight while you work.", "Ruler|String|Level|Chalk line|Tape|Guide|Clamped straightedge|Laser guide"],
-    ["Name something you can use to check which way a slight slope goes.", "Water|Marble|Level|Ball|Phone level app|Rolling can|Plumb line|Digital inclinometer"],
+    ["Name something you can use to check which way a slight slope goes.", "Water|Marble|Level/Bubble level/Spirit level|Ball|Phone level app|Rolling can|Plumb line|Digital inclinometer"],
     ["Name something designed to bend out of the way and spring back.", "Spring|Rubber band|Doorstop|Rubber flap|Wiper blade|Flexible bollard|Brush bristle|Plastic living hinge"],
     ["Name something that makes it easier to remove a stuck screw.", "Screwdriver|Pliers|Penetrating oil|Impact driver|Rubber band|Heat|Extractor bit|Left-handed drill bit"],
-    ["Name something that can be identified by the sound it makes when tapped.", "Glass|Wood|Metal|Ceramic|Drum|Tile|Watermelon|Hollow pipe"],
+    ["Name something that can be identified by the sound it makes when tapped.", "Glass|Wood|Metal|Ceramic|Drum|Tile|Watermelon|Hollow pipe", {Watermelon:"schooler"}],
     ["Name something designed to stay level while you move it.", "Tray|Gimbal|Camera stabilizer|Drink holder|Leveling platform|Serving trolley|Stabilized mount|Self-leveling crane basket"],
     ["Name something a builder would check twice before cutting.", "Length|Width|Angle|Depth|Marking line|Blade position|Grain direction|Kerf allowance"],
     ["Name something that prevents a cable from wearing out where it bends.", "Sleeve|Guide|Boot|Spring|Wrap|Clamp|Strain relief|Fabric loom"],
