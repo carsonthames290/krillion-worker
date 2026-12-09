@@ -839,27 +839,10 @@ async function checkUnknownGuess(raw, fromSuggestion=false, lastChance=false) {
 function oneOff(a,b){a=Array.from(a);b=Array.from(b);if(Math.abs(a.length-b.length)>1)return false;if(a.length===b.length){const dif=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])dif.push(i);return dif.length===1||(dif.length===2&&dif[1]===dif[0]+1&&a[dif[0]]===b[dif[1]]&&a[dif[1]]===b[dif[0]])}if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,miss=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{miss++;j++;if(miss>1)return false}}return true}
 const RALLY_PLAYERS = [
   {name:'You', color:'#a3ffe0'},
-  {name:'Scout', color:'#6cdfff', approach:1, pace:880, slip:.28},
-  {name:'Drift', color:'#ffd295', approach:2, pace:1280, slip:.17},
-  {name:'Glint', color:'#e8adff', approach:3, pace:1690, slip:.22}
+  {name:'Scout', color:'#6cdfff', pace:850, taste:1.3},
+  {name:'Drift', color:'#ffd295', pace:1040, taste:1.6},
+  {name:'Glint', color:'#e8adff', pace:1190, taste:1.9}
 ];
-// Clear near-misses for specific categories. Accepted guesses still use the
-// same answer bank and AI judge for the human player.
-const RALLY_NEAR_MISSES = {
-  'Name a fluid your body produces.':'Water from a bottle',
-  'Name something people fill with air.':'A cup filled with juice',
-  'Name an animal that can climb a tree.':'Dolphin',
-  'Name an animal that has a hard shell.':'Octopus',
-  'Name a food you peel before eating.':'Bread crust',
-  'Name something made to fold.':'A regular piano',
-  'Name a fruit that has seeds.':'Potato',
-  'Name a kind of footwear.':'Knee pad',
-  'Name something with wheels that’s usually pushed by hand.':'Kayak',
-  'Name something useful for moving several objects that doesn’t have wheels.':'Shopping cart',
-  'Name a place where people often check the time before they leave.':'A wristwatch',
-  'Name a small part that helps keep a connection from coming loose.':'An entire toolbox',
-  'Name something that can keep moving briefly after its power is turned off.':'Unplugged desk lamp'
-};
 const RALLY_HEARTS = 2;
 const RALLY_CHARGE = 100;
 const RALLY_GRACE_MS = 8000;
@@ -872,12 +855,13 @@ document.addEventListener('visibilitychange', () => {
   const now = performance.now();
   if (document.hidden) {
     rally.hiddenAt ??= now;
+    if (rally.holder && rally.turn.pausedAt === undefined) rally.turn.pausedAt = now;
   } else if (rally.hiddenAt !== undefined) {
     rally.deadline += now - rally.hiddenAt;
     rally.hiddenAt = undefined;
     if (rally.holder) {
       clearTimeout(readTimer);
-      scheduleRallyBot(rally,rally.turn);
+      scheduleRallyBot(rally,rally.turn,true);
     }
   }
 });
@@ -885,7 +869,7 @@ document.addEventListener('visibilitychange', () => {
 function startRally() {
   stop();
   const current = {
-    players:RALLY_PLAYERS.map(player => ({...player, hearts:RALLY_HEARTS, charge:0})),
+    players:RALLY_PLAYERS.map(player => ({...player, hearts:RALLY_HEARTS, charge:0, form:Math.random()-.5})),
     round:0, holder:0, passes:0, deck:[], source:'local'
   };
   rally = current;
@@ -942,6 +926,7 @@ function nextRallyCategory(current) {
   current.round++;
   current.answers = [];
   current.misses = [];
+  current.familiarity = current.players.map(() => Math.random());
   current.fuse = 19000 + Math.random()*12000;
   current.deadline = undefined;
   current.hiddenAt = undefined;
@@ -969,7 +954,8 @@ function rallySeats(current) {
 function rallyAnswers(current) {
   if (!current.answers.length) return '';
   return `<div class="rally-used"><h3>Already used</h3><ul>${current.answers.map(entry =>
-    `<li><small>${current.players[entry.player].name}</small> ${esc(entry.answer.text)}</li>`).join('')}</ul></div>`;
+    `<li><small>${current.players[entry.player].name}</small> ${esc(entry.answer.text)}${entry.rarity.points >= 60 ?
+      ` <small class="rally-rare" style="color:${entry.rarity.color}">${esc(entry.rarity.name)}</small>` : ''}</li>`).join('')}</ul></div>`;
 }
 
 function rallyMisses(current) {
@@ -986,7 +972,7 @@ function rallyPuffer(popped = false) {
 function showRallyTurn(current, reading = false) {
   stop();
   current.phase = reading ? 'reading' : 'turn';
-  const turn = current.turn = {previousMisses:current.misses.length};
+  const turn = current.turn = {};
   const yours = current.holder === 0;
   const holder = current.players[current.holder];
   app.innerHTML = `<section class="rally">
@@ -1083,69 +1069,73 @@ async function submitRallyAnswer(current, turn) {
   input.select();
 }
 
-function scheduleRallyBot(current, turn) {
-  const bot = current.players[current.holder];
-  const pressure = Math.min(.36,current.answers.length*.032);
-  const difficulty = {easy:0,medium:.035,challenge:.08}[current.card.question.difficulty] || 0;
+function planRallyBot(current) {
+  const {holder,card,answers} = current;
+  const bot = current.players[holder];
+  const familiarity = current.familiarity[holder];
   const left = current.deadline - performance.now();
-  turn.stress = pressure + difficulty + (left < 9000 ? .04 : 0);
-  turn.confidence = Math.random();
-  const thinking = turn.confidence > .77 ? 550 + Math.random()*1050 :
-    bot.pace + Math.random()*2100 + pressure*3600 + difficulty*2800;
-  readTimer = setTimeout(() => playRallyBot(current,turn), thinking);
+  const used = new Set(answers.flatMap(entry => [entry.answer.text,...entry.answer.aliases]
+    .flatMap(text => [...answerForms(text)])));
+  const available = card.question.answers.filter(answer => !rallyAnswerMatches(answer,used));
+  const crowded = 1 - available.length/card.question.answers.length;
+  const difficulty = {easy:0,medium:.08,challenge:.15}[card.question.difficulty] || 0;
+  const confidence = .38*familiarity + .52*Math.random() + .1*bot.form + .08;
+  const pressure = Math.min(.87,crowded*.72 + difficulty);
+  const preferred = card.options[card.choices?.[holder-1]];
+  const reach = bot.taste + (confidence-.49)*4.9 - (left<9000 ? .85 : 0);
+  const shortlist = available.map(answer => {
+    const tier = UNLIMITED_CATEGORIES.findIndex(category => category.id === answer.category);
+    const weight = Math.exp(-Math.abs(tier-reach)*.74) * (answer === preferred ? 1.65 : 1);
+    return {answer, rank:-Math.log(1-Math.random())/weight};
+  }).sort((a,b) => a.rank-b.rank);
+  const answer = shortlist[0]?.answer;
+  const blank = !answer || Math.random() < Math.max(.008,pressure*.27-confidence*.18);
+  const delay = bot.pace + Math.random()*2400 + pressure*2350 + (1-confidence)*850;
+  // A repeat comes from forgetting an earlier guess in a crowded category.
+  // Keep it rare, and never repeat the immediately preceding answer.
+  const earlier = answers.slice(0,-1).filter(entry => entry.player !== holder);
+  const repeated = !blank && !current.misses.some(entry => entry.player === bot.name) &&
+    earlier.length >= 3 && Math.random() < pressure*.16*(1.15-confidence)
+    ? earlier[Math.floor(Math.random()*earlier.length)].answer : null;
+  const rallying = !blank && !repeated && confidence < .37 && Math.random() < .24;
+  return {
+    answer:blank ? null : answer,
+    repeated,
+    delay:rallying ? Math.max(delay,left-250-Math.random()*1250) : delay,
+    retry:1200+Math.random()*2500+pressure*1200
+  };
 }
 
-function rallyBotError(current, bot, answer, reason) {
-  current.misses.push({player:bot.name,answer,reason});
-  $('#rallyMisses').innerHTML = rallyMisses(current);
-  $('#rallyTurn').textContent = bot.name+' is trying again…';
+function scheduleRallyBot(current, turn, resume = false) {
+  const now = performance.now();
+  if (resume && turn.plan) {
+    turn.due = now+Math.max(0,turn.due-(turn.pausedAt ?? now));
+    turn.pausedAt = undefined;
+  } else {
+    turn.plan = planRallyBot(current);
+    turn.due = now+turn.plan.delay;
+    if (document.hidden) turn.pausedAt = now;
+  }
+  readTimer = setTimeout(() => playRallyBot(current,turn),Math.max(0,turn.due-now));
 }
 
-function playRallyBot(current, turn, retry = false) {
+function playRallyBot(current, turn) {
   if (rally !== current || screen !== 'party' || current.phase !== 'turn' ||
       current.turn !== turn || !current.holder || document.hidden) return;
   if (performance.now() >= current.deadline) return rallyBurst(current);
-  const {card,holder} = current;
-  const bot = current.players[holder];
-  if (!retry && turn.confidence < .035 + turn.stress*.37) {
-    $('#rallyTurn').textContent = bot.name+' is stuck…';
+  const bot = current.players[current.holder];
+  const {answer,repeated,retry} = turn.plan;
+  if (repeated) {
+    current.misses.push({player:bot.name,answer:repeated.text,reason:'Already used'});
+    $('#rallyMisses').innerHTML = rallyMisses(current);
+    $('#rallyTurn').textContent = bot.name+' is thinking again…';
+    turn.plan.repeated = null;
+    turn.due = performance.now()+retry;
+    readTimer = setTimeout(() => playRallyBot(current,turn),retry);
     return;
   }
-
-  const preferred = card.options[card.choices?.[holder-1]];
-  const alreadyUsed = preferred && rallyHasAnswer(current,answerForms(preferred.text));
-  if (!retry) {
-    const mistake = Math.random();
-    const nearMiss = RALLY_NEAR_MISSES[card.question.prompt];
-    const duplicate = alreadyUsed ? preferred.text : current.answers.at(-1)?.answer.text;
-    if (nearMiss && mistake < bot.slip*.48) {
-      rallyBotError(current,bot,nearMiss,'Doesn’t fit');
-    } else if (duplicate && mistake < bot.slip + turn.stress*.34) {
-      rallyBotError(current,bot,duplicate,'Already used');
-    }
-    if (current.misses.length > turn.previousMisses) {
-      readTimer = setTimeout(() => playRallyBot(current,turn,true), 900 + Math.random()*2500 + turn.stress*2400);
-      return;
-    }
-  }
-
-  const choices = card.question.answers.filter(answer => !rallyHasAnswer(current,answerForms(answer.text)));
-  if (!choices.length || (retry && Math.random() < .07 + turn.stress*.50)) {
-    $('#rallyTurn').textContent = bot.name+' is stuck…';
-    return;
-  }
-  // The AI pick is a preference. Familiar, rushed and inspired turns can
-  // override it, and available answers shrink as the category fills up.
-  const flash = turn.confidence > .84;
-  const rushed = turn.confidence < .26 || retry;
-  if (preferred && !alreadyUsed && !flash && !rushed && Math.random() < .68) {
-    return passRallyPuffer(current,preferred);
-  }
-  const target = flash ? Math.min(5,bot.approach+2) : rushed ? Math.max(0,bot.approach-1) : bot.approach;
-  const ranked = choices.map(answer => ({
-    answer, distance:Math.abs(UNLIMITED_CATEGORIES.findIndex(tier => tier.id === answer.category)-target) + Math.random()*2.3
-  })).sort((a,b) => a.distance - b.distance);
-  passRallyPuffer(current,ranked[0].answer);
+  if (answer) passRallyPuffer(current,answer);
+  else $('#rallyTurn').textContent = bot.name+' is searching for an answer…';
 }
 
 function passRallyPuffer(current, answer) {
@@ -1158,7 +1148,7 @@ function passRallyPuffer(current, answer) {
     player.hearts++;
     player.charge = 0;
   }
-  current.answers.push({answer,player:current.holder});
+  current.answers.push({answer,player:current.holder,rarity});
   current.passes++;
   current.notice = recovered ? `${player.name === 'You' ? 'You recovered' : player.name+' recovered'} a life.` : '';
   current.holder = nextRallyPlayer(current);
