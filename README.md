@@ -1,6 +1,6 @@
 # Krillion Worker
 
-The Cloudflare Worker is `krillionfun`. Choose **File Krillion → Play Unlimited** for Deep Dive and its built-in question bank. **Plain** and **Regular** open the hosted Krillion embed.
+The Cloudflare Worker is `krillionfun`. Open **File Krillion** or visit [Deep Dive](https://krillionfun.mathfun.workers.dev/Deep-Dive1). Start with **Daily Dive**, or choose **Play Unlimited** or **Practice**. **Plain** and **Regular** open the hosted Krillion embed.
 
 ## Deploy
 
